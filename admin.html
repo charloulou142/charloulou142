@@ -239,7 +239,12 @@ main > section:not(#v-admin){animation:arrivee .8s cubic-bezier(.2,.8,.2,1) back
     msg('m-login', '');
     try {
       const j = await appel('admin_login', { identifiant: $('l-id').value, motdepasse: $('l-mdp').value, appareil: idAppareil(), app: true });
-      if (!j.ok) { msg('m-login', 'Connexion refusée : ' + j.erreur + '.'); if (j.parMail) { $('l-mdp').value = ''; $('f-login-mail').hidden = false; $('f-login-mail').scrollIntoView({ block: 'nearest' }); } return; }
+      if (!j.ok) {
+        msg('m-login', (j.codeEnvoye ? '🔐 ' : 'Connexion refusée : ') + j.erreur + '.');
+        if (j.parMail) { $('l-mdp').value = ''; $('f-login-mail').hidden = false;
+          if (j.codeEnvoye) { msg('m-lmail', 'Code envoyé ! Regarde ta boîte audioloc13@gmail.com (et les spams).', true); $('lc-zone').hidden = false; $('lc-code').focus(); }
+          $('f-login-mail').scrollIntoView({ block: 'nearest' }); }
+        return; }
       garder(j.token); $('l-mdp').value = ''; await ouvrir(b, j.app);
     } catch (err) { msg('m-login', err.message || 'Erreur réseau.'); }
   }); });
