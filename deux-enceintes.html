@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Relier 2 enceintes · Mistraloc</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Les étapes pour relier deux enceintes JBL PartyBox Mistraloc : bouton TWS pour les 710, bouton Auracast pour la 320 et l'Ultimate.">
+<meta name="description" content="Les étapes pour relier deux enceintes JBL PartyBox Mistraloc : choisis ton enceinte, puis bouton TWS pour les 710, bouton Auracast pour la 320 et l'Ultimate.">
 <meta name="theme-color" content="#0B0714">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -62,26 +62,48 @@ p.expl b{color:var(--txt);font-weight:600}
 /* ===== commun : deux enceintes ===== */
 .d-lien{stroke-dasharray:10 8;animation:dlien 1s linear infinite}
 @keyframes dlien{to{stroke-dashoffset:-18}}
-.d-hp{transform-box:fill-box;transform-origin:center;animation:dhp .5s ease-in-out infinite alternate}
-@keyframes dhp{from{transform:scale(.9)}to{transform:scale(1.05)}}
+/* ===== Ce qui dépend de l'enceinte choisie (classe enc-710 / enc-320 / enc-ult / enc-aura sur <body>) ===== */
+body:not(.enc-710) .si-710,body:not(.enc-320) .si-320,body:not(.enc-ult) .si-ult,body:not(.enc-aura) .si-aura{display:none!important}
+/* ===== Étape 1 : quelle enceinte ? ===== */
+.choix-enc{display:grid;gap:10px}
+.ce{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px 10px 10px;color:var(--txt);font:inherit;cursor:pointer;min-height:86px;transition:border-color .2s,background .2s,transform .12s}
+.ce:active{transform:scale(.98)}
+.ce svg{flex:0 0 62px;width:62px;height:72px;display:block;border-radius:12px;background:var(--bg2)}
+.ce .ce-t{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.ce .ce-nom{font-weight:800;font-size:19px;line-height:1.15}
+.ce .ce-info{font-size:14.5px;color:var(--mut);line-height:1.3}
+.ce .ce-fl{flex:0 0 auto;font-size:22px;font-weight:800;color:var(--mut)}
+.ce[aria-pressed="true"]{border-color:var(--or);background:linear-gradient(90deg,rgba(255,122,26,.16),rgba(255,122,26,.04))}
+.ce[aria-pressed="true"] .ce-fl{color:var(--or)}
+.ce[aria-pressed="true"] .ce-fl::before{content:"✓ "}
+@media (hover:hover){.ce:hover{border-color:rgba(255,122,26,.6)}}
+#suiv:disabled{opacity:.4;box-shadow:none;cursor:default}
+/* ===== Rappel de l'enceinte choisie + « Changer d'enceinte » ===== */
+.choisie{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:rgba(255,122,26,.08);border:1px solid rgba(255,122,26,.3);border-radius:16px;padding:6px 6px 6px 14px;font-size:14.5px;color:var(--mut)}
+.choisie b{color:var(--txt)}
+.changer-enc{background:none;border:0;font:700 14.5px Outfit,system-ui,sans-serif;color:var(--cy);cursor:pointer;padding:6px 10px;border-radius:999px}
+.changer-enc:active{transform:scale(.97)}
+button.lien-lum{width:100%;background:none;border:0;font:700 17px Outfit,system-ui,sans-serif;cursor:pointer}
 /* ===== Étape 2 : le téléphone sur une seule ===== */
 .p-onde{opacity:0;animation:ponde 1.8s ease-out infinite}
 @keyframes ponde{0%{opacity:0;transform:translateX(0)}20%{opacity:1}100%{opacity:0;transform:translateX(70px)}}
 .p-barre{opacity:.25}
-/* ===== Étapes 3 et 4 : appuyer sur A puis sur B ===== */
+/* ===== Étape 3 : appuyer sur A puis sur B ===== */
 .a-doigt{animation:adoigt 5s cubic-bezier(.5,0,.3,1) infinite}
-@keyframes adoigt{0%,6%{transform:translate(0,-70px);opacity:0}16%,24%{transform:translate(0,0);opacity:1}32%{transform:translate(0,-40px);opacity:1}42%{transform:translate(150px,-40px);opacity:1}50%,58%{transform:translate(150px,0);opacity:1}68%,100%{transform:translate(150px,-70px);opacity:0}}
+@keyframes adoigt{0%,6%{transform:translate(0,-70px);opacity:0}16%,24%{transform:translate(0,0);opacity:1}32%{transform:translate(0,-40px);opacity:1}42%{transform:translate(var(--dx,150px),-40px);opacity:1}50%,58%{transform:translate(var(--dx,150px),0);opacity:1}68%,100%{transform:translate(var(--dx,150px),-70px);opacity:0}}
 .a-btnA{animation:abtnA 5s infinite}
 @keyframes abtnA{0%,18%{fill:#2a2140}20%,100%{fill:var(--c,#22D3EE)}}
 .a-btnB{animation:abtnB 5s infinite}
 @keyframes abtnB{0%,52%{fill:#2a2140}54%,100%{fill:var(--c,#22D3EE)}}
+.a-btnZ{animation:abtnZ 5s infinite}
+@keyframes abtnZ{0%,18%{fill:#2a2140}20%,36%{fill:var(--c,#22D3EE)}38%,52%{fill:#2a2140}54%,100%{fill:var(--c,#22D3EE)}}
 .a-lien{opacity:0;stroke-dasharray:10 8;animation:alien 5s infinite,dlien 1s linear infinite}
 @keyframes alien{0%,60%{opacity:0}66%,96%{opacity:1}100%{opacity:0}}
 .a-note{opacity:0;animation:alien 5s infinite}
 .a-hp{transform-box:fill-box;transform-origin:center;animation:ahp 5s infinite}
 @keyframes ahp{0%,64%{transform:scale(1)}68%,72%,76%,80%,84%,88%,92%{transform:scale(1.12)}70%,74%,78%,82%,86%,90%{transform:scale(.94)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
-  .a-lien,.p-onde,.a-note{opacity:1}.a-doigt{opacity:0}}
+  .a-lien,.p-onde,.a-note{opacity:1}.a-doigt{opacity:0}.a-btnA,.a-btnB,.a-btnZ{fill:var(--c,#22D3EE)}}
 </style>
 </head>
 <body>
@@ -89,33 +111,53 @@ p.expl b{color:var(--txt);font-weight:600}
   <a class="logo" href="./" aria-label="Mistraloc, accueil"><svg xmlns="http://www.w3.org/2000/svg" viewBox="26 54 638 102" aria-hidden="true" aria-label="mistraloc"><g transform="translate(25.00 12.20) scale(2.0000)"><path d="M8 56 C22 30 36 30 46 50 S70 70 82 44" fill="none" stroke="#FF7A1A" stroke-width="10" stroke-linecap="round"/><circle cx="92" cy="30" r="6.5" fill="#22D3EE"/></g><g fill="currentColor"><path transform="translate(263.00 140.50) scale(0.10000 -0.10000)" d="M61 0V480H171V0ZM380 0V286Q380 334 350.0 360.5Q320 387 276 387Q246 387 222.5 375.0Q199 363 185.0 340.5Q171 318 171 286L128 310Q128 365 152.0 405.0Q176 445 217.0 467.5Q258 490 309 490Q360 490 401.0 468.0Q442 446 466.0 406.0Q490 366 490 310V0ZM699 0V286Q699 334 669.0 360.5Q639 387 595 387Q566 387 542.0 375.0Q518 363 504.0 340.5Q490 318 490 286L428 310Q433 365 460.0 405.0Q487 445 529.5 467.5Q572 490 623 490Q675 490 717.0 468.0Q759 446 784.0 406.0Q809 366 809 310V0Z"/><path transform="translate(346.10 140.50) scale(0.10000 -0.10000)" d="M61 0V480H171V0Z"/><path transform="translate(366.30 140.50) scale(0.10000 -0.10000)" d="M218 -10Q178 -10 141.0 0.5Q104 11 73.0 30.5Q42 50 19 78L89 148Q114 119 146.5 104.5Q179 90 220 90Q257 90 276.0 101.0Q295 112 295 133Q295 155 277.0 167.0Q259 179 230.5 187.5Q202 196 170.5 205.0Q139 214 110.5 229.5Q82 245 64.0 272.0Q46 299 46 342Q46 388 67.5 421.0Q89 454 128.5 472.0Q168 490 223 490Q281 490 325.5 469.5Q370 449 400 408L330 338Q309 364 282.0 377.0Q255 390 220 390Q187 390 169.0 380.0Q151 370 151 351Q151 331 169.0 320.0Q187 309 215.5 301.0Q244 293 275.5 283.5Q307 274 335.5 257.5Q364 241 382.0 213.5Q400 186 400 142Q400 72 351.0 31.0Q302 -10 218 -10Z"/><path transform="translate(406.30 140.50) scale(0.10000 -0.10000)" d="M134 0V680H244V0ZM19 380V480H359V380Z"/><path transform="translate(441.10 140.50) scale(0.10000 -0.10000)" d="M61 0V480H171V0ZM171 267 133 286Q133 377 173.5 433.5Q214 490 296 490Q332 490 361.0 477.0Q390 464 415 435L343 361Q330 375 314.0 381.0Q298 387 277 387Q231 387 201.0 358.0Q171 329 171 267Z"/><path transform="translate(480.60 140.50) scale(0.10000 -0.10000)" d="M262 -10Q197 -10 144.5 23.0Q92 56 61.5 112.5Q31 169 31 239Q31 310 61.5 366.5Q92 423 144.5 456.5Q197 490 262 490Q317 490 359.5 466.5Q402 443 427.0 402.0Q452 361 452 309V171Q452 119 427.5 78.0Q403 37 360.0 13.5Q317 -10 262 -10ZM280 94Q341 94 378.5 135.0Q416 176 416 240Q416 283 399.0 316.0Q382 349 351.5 367.5Q321 386 280 386Q240 386 209.5 367.5Q179 349 161.5 316.0Q144 283 144 240Q144 197 161.5 164.0Q179 131 209.5 112.5Q240 94 280 94ZM409 0V129L428 246L409 362V480H519V0Z"/><path transform="translate(535.60 140.50) scale(0.10000 -0.10000)" d="M61 0V720H171V0Z"/><path transform="translate(555.80 140.50) scale(0.10000 -0.10000)" d="M281 -10Q211 -10 154.0 23.5Q97 57 63.5 114.0Q30 171 30 241Q30 311 63.5 367.0Q97 423 154.0 456.5Q211 490 281 490Q352 490 409.0 457.0Q466 424 499.5 367.5Q533 311 533 241Q533 171 499.5 114.0Q466 57 409.0 23.5Q352 -10 281 -10ZM281 96Q322 96 353.5 114.5Q385 133 402.5 166.0Q420 199 420 241Q420 283 402.0 315.0Q384 347 353.0 365.5Q322 384 281 384Q241 384 209.5 365.5Q178 347 160.5 315.0Q143 283 143 241Q143 199 160.5 166.0Q178 133 209.5 114.5Q241 96 281 96Z"/><path transform="translate(609.10 140.50) scale(0.10000 -0.10000)" d="M282 -10Q211 -10 153.5 23.0Q96 56 63.0 113.0Q30 170 30 240Q30 311 63.0 367.5Q96 424 153.5 457.0Q211 490 282 490Q338 490 386.5 468.5Q435 447 469 407L397 334Q376 359 346.5 371.5Q317 384 282 384Q241 384 209.5 365.5Q178 347 160.5 315.0Q143 283 143 240Q143 198 160.5 165.5Q178 133 209.5 114.5Q241 96 282 96Q317 96 346.5 108.5Q376 121 397 146L469 73Q435 33 386.5 11.5Q338 -10 282 -10Z"/></g><circle cx="357.80" cy="77.10" r="6.50" fill="#22D3EE"/></svg></a>
   <a class="menu-aide" href="aide.html" aria-label="Menu de l'aide : tous les guides"><span aria-hidden="true">☰</span> Menu aide</a>
 </header>
-<div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
 <main>
-  <!-- 1 -->
+  <!-- 1 : quelle enceinte ? -->
   <section class="etape active" aria-labelledby="t1">
-    <p class="num">Étape 1 sur 5</p>
-    <h1 id="t1">2 enceintes, <em>2 fois plus</em> de son</h1>
-    <div class="anim" aria-hidden="true">
-      <svg viewBox="0 0 320 170">
-        <defs><linearGradient id="gL" x1="0" x2="1"><stop offset="0" stop-color="#FF7A1A"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs>
-        <g><rect x="20" y="20" width="90" height="140" rx="16" fill="#17102a" stroke="#3b2a5c" stroke-width="3"/><circle cx="65" cy="65" r="26" fill="#0e0a18"/><circle class="d-hp" cx="65" cy="65" r="12" fill="#3b2a5c"/><circle cx="65" cy="124" r="20" fill="#0e0a18"/><circle class="d-hp" cx="65" cy="124" r="9" fill="#3b2a5c"/></g>
-        <g><rect x="210" y="20" width="90" height="140" rx="16" fill="#17102a" stroke="#3b2a5c" stroke-width="3"/><circle cx="255" cy="65" r="26" fill="#0e0a18"/><circle class="d-hp" cx="255" cy="65" r="12" fill="#3b2a5c" style="animation-delay:-.25s"/><circle cx="255" cy="124" r="20" fill="#0e0a18"/><circle class="d-hp" cx="255" cy="124" r="9" fill="#3b2a5c" style="animation-delay:-.25s"/></g>
-        <path class="d-lien" d="M114 90 C 150 60, 170 60, 206 90" fill="none" stroke="url(#gL)" stroke-width="5" stroke-linecap="round"/>
-      </svg>
+    <p class="num">Étape 1 sur 4</p>
+    <h1 id="t1">Quelle enceinte as-tu <em>louée</em> ?</h1>
+    <p class="expl">Touche ton enceinte : on te montre <b>le bon bouton</b> pour relier les deux.</p>
+    <div class="choix-enc" role="group" aria-label="Ton enceinte">
+      <button class="ce" type="button" data-enc="710" aria-pressed="false">
+        <svg viewBox="0 0 64 84" aria-hidden="true">
+          <rect x="22" y="5" width="20" height="10" rx="5" fill="none" stroke="#3b2a5c" stroke-width="3.5"/>
+          <rect x="10" y="13" width="44" height="66" rx="9" fill="#17102a" stroke="#FF7A1A" stroke-width="2"/>
+          <circle cx="32" cy="34" r="12" fill="#0e0a18" stroke="#FF7A1A" stroke-opacity=".55" stroke-width="1.5"/><circle cx="32" cy="34" r="5" fill="#3b2a5c"/>
+          <circle cx="32" cy="62" r="10" fill="#0e0a18" stroke="#22D3EE" stroke-opacity=".55" stroke-width="1.5"/><circle cx="32" cy="62" r="4" fill="#3b2a5c"/>
+        </svg>
+        <span class="ce-t"><span class="ce-nom">PartyBox 710</span><span class="ce-info">Grande enceinte, sur prise</span></span>
+        <span class="ce-fl" aria-hidden="true">›</span>
+      </button>
+      <button class="ce" type="button" data-enc="320" aria-pressed="false">
+        <svg viewBox="0 0 64 84" aria-hidden="true">
+          <rect x="23" y="20" width="18" height="9" rx="4.5" fill="none" stroke="#3b2a5c" stroke-width="3.5"/>
+          <rect x="13" y="27" width="38" height="52" rx="9" fill="#17102a" stroke="#FF7A1A" stroke-width="2"/>
+          <circle cx="32" cy="38" r="4" fill="#0e0a18"/>
+          <circle cx="32" cy="60" r="12" fill="#0e0a18" stroke="#8B5CF6" stroke-opacity=".6" stroke-width="1.5"/><circle cx="32" cy="60" r="5" fill="#3b2a5c"/>
+        </svg>
+        <span class="ce-t"><span class="ce-nom">PartyBox 320</span><span class="ce-info">La plus petite, sur batterie</span></span>
+        <span class="ce-fl" aria-hidden="true">›</span>
+      </button>
+      <button class="ce" type="button" data-enc="ult" aria-pressed="false">
+        <svg viewBox="0 0 64 84" aria-hidden="true">
+          <rect x="5" y="5" width="54" height="70" rx="10" fill="#17102a" stroke="#FF7A1A" stroke-width="2"/>
+          <circle cx="32" cy="28" r="15" fill="#0e0a18" stroke="#8B5CF6" stroke-opacity=".6" stroke-width="1.5"/><circle cx="32" cy="28" r="6" fill="#3b2a5c"/>
+          <circle cx="32" cy="57" r="12" fill="#0e0a18" stroke="#22D3EE" stroke-opacity=".55" stroke-width="1.5"/><circle cx="32" cy="57" r="5" fill="#3b2a5c"/>
+          <circle cx="15" cy="78" r="4" fill="#3b2a5c"/><circle cx="49" cy="78" r="4" fill="#3b2a5c"/>
+        </svg>
+        <span class="ce-t"><span class="ce-nom">PartyBox Ultimate</span><span class="ce-info">La plus grosse, sur prise</span></span>
+        <span class="ce-fl" aria-hidden="true">›</span>
+      </button>
     </div>
-    <p class="expl">Tu peux relier <b>2 enceintes</b> : la même musique sort des deux. Ça marche avec <b>2 enceintes compatibles</b> :</p>
-    <div class="liste">
-      <div><span class="ic">710</span><span><b>2 PartyBox 710</b> ensemble : avec le bouton <b>TWS</b> (étape 3).</span></div>
-      <div><span class="ic">320</span><span>La <b>PartyBox 320</b> et l'<b>Ultimate</b> (entre elles, ou 320 + Ultimate) : avec le bouton <b>Auracast</b> (étape 4).</span></div>
-      <div><span class="ic">✕</span><span>Une <b>710</b> ne se relie pas à une 320 ou une Ultimate.</span></div>
-    </div>
-    <p class="astuce">En livraison, <b>on relie les enceintes pour toi</b>. Ce guide sert si elles se sont déconnectées.</p>
+    <p class="astuce">Pour relier 2 enceintes, il faut <b>le même type</b> : <b>2 × 710</b>, ou <b>320 et Ultimate</b> entre elles. Une 710 ne se relie pas à une 320 ou une Ultimate.</p>
   </section>
 
-  <!-- 2 -->
+  <!-- 2 : le téléphone sur une seule -->
   <section class="etape" aria-labelledby="t2">
-    <p class="num">Étape 2 sur 5</p>
+    <p class="num">Étape 2 sur 4</p>
+    <div class="choisie"><span>🔊 Ton enceinte : <b class="si-710">PartyBox 710</b><b class="si-320">PartyBox 320</b><b class="si-ult">PartyBox Ultimate</b></span><button class="changer-enc" type="button">Changer d'enceinte</button></div>
     <h1 id="t2">Connecte ton téléphone à <em>une seule</em> enceinte</h1>
     <div class="anim" aria-hidden="true">
       <svg viewBox="0 0 320 170">
@@ -134,102 +176,164 @@ p.expl b{color:var(--txt);font-weight:600}
     <a class="lien-lum" href="enceinte.html">🔊 Comment connecter mon téléphone ? →</a>
   </section>
 
-  <!-- 3 -->
+  <!-- 3 : le bouton qui relie (selon l'enceinte choisie) -->
   <section class="etape" aria-labelledby="t3">
-    <p class="num">Étape 3 sur 5 · PartyBox 710</p>
-    <h1 id="t3">710 : le bouton <em>TWS</em> derrière</h1>
-    <div class="anim" aria-hidden="true">
-      <svg viewBox="0 0 320 236" style="--c:#22D3EE">
-        <g>
-          <rect x="55" y="12" width="50" height="24" rx="12" fill="none" stroke="#3b2a5c" stroke-width="6"/>
-          <rect x="25" y="28" width="110" height="178" rx="20" fill="#17102a" stroke="#FF7A1A" stroke-width="3"/>
-          <text x="80" y="58" text-anchor="middle" font-size="9" font-weight="700" fill="#7d7296" font-family="Outfit,sans-serif">VUE DE DERRIÈRE</text>
-          <rect x="39" y="68" width="82" height="66" rx="10" fill="#241a39"/>
-          <rect class="a-btnA" x="58" y="80" width="44" height="26" rx="8" fill="#2a2140" stroke="#5b4a7c" stroke-width="2"/>
-          <text x="80" y="98" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Outfit,sans-serif">TWS</text>
-          <circle cx="62" cy="120" r="4.5" fill="#0e0a18"/><circle cx="80" cy="120" r="4.5" fill="#0e0a18"/><circle cx="98" cy="120" r="4.5" fill="#0e0a18"/>
-          <g stroke="#2a2140" stroke-width="4" stroke-linecap="round"><path d="M45 152 H115 M45 166 H115 M45 180 H115"/></g>
-          <rect x="37" y="204" width="22" height="7" rx="3" fill="#3b2a5c"/><rect x="101" y="204" width="22" height="7" rx="3" fill="#3b2a5c"/>
-          <text x="80" y="228" text-anchor="middle" font-size="12" font-weight="800" fill="#FF7A1A" font-family="Outfit,sans-serif">Principale</text>
-        </g>
-        <g>
-          <rect x="205" y="12" width="50" height="24" rx="12" fill="none" stroke="#3b2a5c" stroke-width="6"/>
-          <rect x="175" y="28" width="110" height="178" rx="20" fill="#17102a" stroke="#3b2a5c" stroke-width="3"/>
-          <text x="230" y="58" text-anchor="middle" font-size="9" font-weight="700" fill="#7d7296" font-family="Outfit,sans-serif">VUE DE DERRIÈRE</text>
-          <rect x="189" y="68" width="82" height="66" rx="10" fill="#241a39"/>
-          <rect class="a-btnB" x="208" y="80" width="44" height="26" rx="8" fill="#2a2140" stroke="#5b4a7c" stroke-width="2"/>
-          <text x="230" y="98" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Outfit,sans-serif">TWS</text>
-          <circle cx="212" cy="120" r="4.5" fill="#0e0a18"/><circle cx="230" cy="120" r="4.5" fill="#0e0a18"/><circle cx="248" cy="120" r="4.5" fill="#0e0a18"/>
-          <g stroke="#2a2140" stroke-width="4" stroke-linecap="round"><path d="M195 152 H265 M195 166 H265 M195 180 H265"/></g>
-          <rect x="187" y="204" width="22" height="7" rx="3" fill="#3b2a5c"/><rect x="251" y="204" width="22" height="7" rx="3" fill="#3b2a5c"/>
-          <text x="230" y="228" text-anchor="middle" font-size="12" font-weight="800" fill="#B9AECF" font-family="Outfit,sans-serif">2e enceinte</text>
-        </g>
-        <path class="a-lien" d="M137 150 C 152 132, 168 132, 173 150" fill="none" stroke="#22D3EE" stroke-width="4" stroke-linecap="round"/>
-        <g class="a-note" font-family="Outfit,sans-serif" font-size="20" font-weight="800"><text x="64" y="24" fill="#FF7A1A">♪</text><text x="214" y="24" fill="#22D3EE">♫</text></g>
-        <g class="a-doigt"><path d="M73 -80 V 86 a7 7 0 0 0 14 0 V -80 Z" fill="#F3C9A6" stroke="#C98E66" stroke-width="2"/></g>
+    <p class="num">Étape 3 sur 4 · <span class="si-710">PartyBox 710</span><span class="si-320">PartyBox 320</span><span class="si-ult">PartyBox Ultimate</span></p>
+
+    <!-- 3a : PartyBox 710 → bouton rond TWS, derrière (vue de dos d'après la photo du vrai dos) -->
+    <h1 id="t3" class="si-710">Le bouton rond <em>TWS</em>, derrière</h1>
+    <div class="anim si-710" aria-hidden="true">
+      <svg viewBox="0 0 320 306" style="--c:#22D3EE;--dx:196px">
+        <defs>
+          <pattern id="ray" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.3" height="3" fill="#57506a"/></pattern>
+          <!-- ===== VUE DE DOS DE LA PARTYBOX 710 (repère 100 × 270, coin haut gauche = 0,0) =====
+               Posée en (12,10) pour la principale et (208,10) pour la 2e ; le contour prend la couleur « color » du <use>.
+               Bouton TWS : (50,147) dans ce repère = (62,157) et (258,157) sur l'image (dessiné à part pour l'animation). -->
+          <g id="dos710">
+            <rect x="-4" y="20" width="9" height="34" rx="4.5" fill="#FF6A13"/><rect x="95" y="20" width="9" height="34" rx="4.5" fill="#FF6A13"/>
+            <rect x="0" y="6" width="100" height="264" rx="24" fill="#131019" stroke="currentColor" stroke-width="2.5"/>
+            <rect x="8" y="8" width="84" height="8" rx="4" fill="#0a080e"/>
+            <path d="M21 24 H79 Q90 24 89 35 L85 82 Q84 93 73 93 H27 Q16 93 15 82 L11 35 Q10 24 21 24 Z" fill="#2a2633"/>
+            <path d="M37 32 H63 L53 52 H47 Z" fill="url(#ray)"/>
+            <circle cx="50" cy="71" r="12" fill="url(#ray)"/>
+            <rect x="9" y="100" width="82" height="122" rx="12" fill="#1a1722"/>
+            <rect x="15" y="106" width="70" height="82" rx="7" fill="#0b0a0f" stroke="#4a4552" stroke-width="1.2"/>
+            <g font-family="Outfit,sans-serif" font-size="4.4" font-weight="700" fill="#8b84a0" text-anchor="middle"><text x="26" y="114">GAIN 1</text><text x="74" y="114">GAIN 2</text><text x="50" y="185">DAISY CHAIN</text></g>
+            <circle cx="26" cy="126" r="7" fill="#050407" stroke="#5a5466" stroke-width="1.2"/><rect x="25.2" y="119.5" width="1.6" height="4" rx=".8" fill="#FF6A13"/>
+            <circle cx="74" cy="126" r="7" fill="#050407" stroke="#5a5466" stroke-width="1.2"/><rect x="73.2" y="119.5" width="1.6" height="4" rx=".8" fill="#FF6A13"/>
+            <circle cx="26" cy="150" r="5.5" fill="#050407" stroke="#77708a" stroke-width="1.2"/><circle cx="26" cy="150" r="2" fill="#2a2633"/>
+            <circle cx="74" cy="150" r="5.5" fill="#050407" stroke="#77708a" stroke-width="1.2"/><circle cx="74" cy="150" r="2" fill="#2a2633"/>
+            <rect x="39" y="116" width="22" height="46" rx="3" fill="none" stroke="#4a4552" stroke-width="1"/>
+            <rect x="44" y="120" width="12" height="4.5" rx="1" fill="#2a2633" stroke="#77708a" stroke-width=".8"/>
+            <circle cx="50" cy="132" r="3.2" fill="#050407" stroke="#77708a" stroke-width="1"/>
+            <text x="50" y="160" text-anchor="middle" font-family="Outfit,sans-serif" font-size="5" font-weight="800" fill="#d9d3e8">TWS</text>
+            <circle cx="45" cy="175" r="3" fill="#050407" stroke="#77708a" stroke-width="1"/><circle cx="55" cy="175" r="3" fill="#050407" stroke="#77708a" stroke-width="1"/>
+            <rect x="69" y="172" width="9" height="6" rx="1.5" fill="#2a2633" stroke="#77708a" stroke-width=".8"/>
+            <rect x="22" y="195" width="56" height="20" rx="5" fill="#2a2633"/><rect x="47" y="197.5" width="6" height="4" rx="1" fill="#FF6A13"/>
+            <g stroke="#57506a" stroke-width="1.4" stroke-linecap="round"><path d="M30 206 H70 M34 210.5 H66"/></g>
+            <rect x="26" y="232" width="48" height="22" rx="11" fill="#2a2633"/>
+          </g>
+          <!-- ===== fin de la vue de dos ===== -->
+          <g id="tws2"><rect x="-4.3" y="-3" width="3.4" height="6" rx="1" fill="#fff"/><rect x="0.9" y="-3" width="3.4" height="6" rx="1" fill="#fff"/></g>
+        </defs>
+        <use href="#dos710" x="12" y="10" style="color:#FF7A1A"/>
+        <use href="#dos710" x="208" y="10" style="color:#4a3e66"/>
+        <!-- Bouton TWS ROND au centre du panneau de prises (principale puis 2e) -->
+        <circle class="a-btnA" cx="62" cy="157" r="6" fill="#2a2140" stroke="#9a92b0" stroke-width="1.2"/><use href="#tws2" x="62" y="157"/>
+        <circle class="a-btnB" cx="258" cy="157" r="6" fill="#2a2140" stroke="#9a92b0" stroke-width="1.2"/><use href="#tws2" x="258" y="157"/>
+        <!-- Loupe sur le bouton TWS -->
+        <g fill="none" stroke="#22D3EE" stroke-width="1.6" stroke-dasharray="2.5 2"><circle cx="62" cy="157" r="9.5"/><circle cx="258" cy="157" r="9.5"/></g>
+        <circle cx="160" cy="157" r="38" fill="#0b0a0f" stroke="#22D3EE" stroke-width="2.5"/>
+        <circle class="a-btnZ" cx="160" cy="150" r="17" fill="#2a2140" stroke="#9a92b0" stroke-width="2"/>
+        <g transform="translate(160 150) scale(2.6)"><use href="#tws2"/></g>
+        <text x="160" y="182" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" font-weight="800" fill="#fff">TWS</text>
+        <text x="62" y="298" text-anchor="middle" font-size="12" font-weight="800" fill="#FF7A1A" font-family="Outfit,sans-serif">Principale</text>
+        <text x="258" y="298" text-anchor="middle" font-size="12" font-weight="800" fill="#B9AECF" font-family="Outfit,sans-serif">2e enceinte</text>
+        <path class="a-lien" d="M116 262 C 140 240, 180 240, 204 262" fill="none" stroke="#22D3EE" stroke-width="4" stroke-linecap="round"/>
+        <g class="a-note" font-family="Outfit,sans-serif" font-size="20" font-weight="800"><text x="138" y="104" fill="#FF7A1A">♪</text><text x="166" y="100" fill="#22D3EE">♫</text></g>
+        <g class="a-doigt"><path d="M55 -80 V 150 a7 7 0 0 0 14 0 V -80 Z" fill="#F3C9A6" stroke="#C98E66" stroke-width="2"/></g>
       </svg>
     </div>
-    <div class="liste">
-      <div><span class="ic">1</span><span>Derrière l'enceinte <b>principale</b>, appuie sur le bouton <b>TWS</b>.</span></div>
-      <div><span class="ic">2</span><span>Puis appuie sur le bouton <b>TWS</b> derrière la <b>2e enceinte</b>.</span></div>
+    <div class="liste si-710">
+      <div><span class="ic">1</span><span>Derrière l'enceinte <b>principale</b>, au milieu du <b>panneau des prises</b>, appuie sur le <b>bouton rond TWS</b> (petite icône de 2 enceintes, « TWS » écrit dessous).</span></div>
+      <div><span class="ic">2</span><span>Puis appuie sur le <b>bouton rond TWS</b> derrière la <b>2e enceinte</b>.</span></div>
       <div><span class="ic">3</span><span>Attends quelques secondes : quand elles sont reliées, <b>la musique sort des deux</b>.</span></div>
     </div>
-    <p class="astuce">Tu as une <b>320 ou une Ultimate</b> ? Passe à l'étape suivante.</p>
-  </section>
 
-  <!-- 4 -->
-  <section class="etape" aria-labelledby="t4">
-    <p class="num">Étape 4 sur 5 · PartyBox 320 et Ultimate</p>
-    <h1 id="t4">320 et Ultimate : le bouton <em>Auracast</em></h1>
-    <div class="anim" aria-hidden="true">
-      <svg viewBox="0 0 320 236" style="--c:#8B5CF6">
-        <g>
-          <rect x="25" y="28" width="110" height="178" rx="20" fill="#17102a" stroke="#FF7A1A" stroke-width="3"/>
-          <rect x="35" y="36" width="90" height="26" rx="9" fill="#241a39"/>
-          <circle cx="50" cy="49" r="6" fill="#2a2140"/><circle cx="110" cy="49" r="6" fill="#2a2140"/>
-          <rect class="a-btnA" x="66" y="39" width="28" height="20" rx="6" fill="#2a2140" stroke="#5b4a7c" stroke-width="1.5"/>
-          <path d="M80 42.5 L87 55 H73 Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M77 54 L80 49.5 L83 54" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
-          <circle cx="80" cy="108" r="32" fill="#0e0a18"/><circle class="a-hp" cx="80" cy="108" r="14" fill="#241a39"/>
-          <circle cx="80" cy="168" r="24" fill="#0e0a18"/><circle class="a-hp" cx="80" cy="168" r="10" fill="#241a39"/>
-          <rect x="37" y="204" width="22" height="7" rx="3" fill="#3b2a5c"/><rect x="101" y="204" width="22" height="7" rx="3" fill="#3b2a5c"/>
-          <text x="80" y="228" text-anchor="middle" font-size="12" font-weight="800" fill="#FF7A1A" font-family="Outfit,sans-serif">Principale</text>
+    <!-- 3b : PartyBox 320 / Ultimate → touche Auracast (triangle), sur le dessus (vues de dessus d'après les photos) -->
+    <h1 class="si-aura">Le triangle <em>Auracast</em>, sur le dessus</h1>
+    <div class="anim si-aura" aria-hidden="true">
+      <svg viewBox="0 0 320 206" style="--c:#8B5CF6;--dx:196px">
+        <defs>
+          <!-- ===== VUES DE DESSUS (repère 100 × 140, coin haut gauche = 0,0) ; touche Auracast (triangle) en (50,95) =====
+               Posées en (12,40) et (208,40) : triangle = (62,135) et (258,135) sur l'image. -->
+          <g id="tri"><path d="M0 -2.6 L2.6 2 H-2.6 Z" fill="none" stroke="#fff" stroke-width=".9" stroke-linejoin="round"/></g>
+          <g id="dessusBase">
+            <rect x="26" y="1" width="48" height="15" rx="7.5" fill="#131019" stroke="#3b3546" stroke-width="1.5"/>
+            <rect x="30" y="3" width="40" height="4.5" rx="2.2" fill="#FF6A13"/>
+            <ellipse cx="50" cy="11" rx="5" ry="2.4" fill="none" stroke="#FF6A13" stroke-width="1"/>
+            <path d="M24 19 Q50 12 76 19 Q99 27 98 70 L96 118 Q95 137 76 139 H24 Q5 137 4 118 L2 70 Q1 27 24 19 Z" fill="#131019" stroke="currentColor" stroke-width="2.5"/>
+            <rect x="46" y="20" width="8" height="1.6" rx=".8" fill="#FF6A13"/>
+            <rect x="11" y="26" width="78" height="104" rx="15" fill="#25222c"/>
+            <rect x="15" y="31" width="70" height="20" rx="6" fill="none" stroke="#4a4552" stroke-width="1"/>
+            <g fill="#0b0a0f" stroke="#5a5466" stroke-width="1"><circle cx="24" cy="41" r="5.2"/><circle cx="41" cy="41" r="5.2"/><circle cx="59" cy="41" r="5.2"/><circle cx="76" cy="41" r="5.2"/></g>
+            <rect x="44" y="104" width="12" height="1.2" rx=".6" fill="#e8e3f2"/>
+            <circle cx="50" cy="114" r="5" fill="#0b0a0f" stroke="#5a5466" stroke-width="1"/>
+            <path d="M48 111.8 A3 3 0 1 0 52 111.8 M50 110.4 V113.6" fill="none" stroke="#fff" stroke-width=".9" stroke-linecap="round"/>
+          </g>
+          <g id="dessus320">
+            <use href="#dessusBase"/>
+            <rect x="34" y="58" width="32" height="10" rx="4" fill="#0b0a0f"/>
+            <circle cx="41" cy="63" r="2.3" fill="#3B82F6"/><circle cx="50" cy="63" r="2.3" fill="#8B5CF6"/><circle cx="59" cy="63" r="2.3" fill="#22C55E"/>
+            <circle cx="25" cy="94" r="11.5" fill="#0b0a0f" stroke="#5a5466" stroke-width="1.2"/><path d="M25 89 V99 M20.7 91.5 L29.3 96.5 M20.7 96.5 L29.3 91.5" stroke="#fff" stroke-width="1" stroke-linecap="round"/>
+            <circle cx="75" cy="94" r="11.5" fill="#0b0a0f" stroke="#5a5466" stroke-width="1.2"/><path d="M72.5 89.5 L79 94 L72.5 98.5 Z" fill="none" stroke="#fff" stroke-width="1" stroke-linejoin="round"/>
+            <rect x="39" y="90" width="22" height="10" rx="3" fill="#0b0a0f" stroke="#4a4552" stroke-width=".8"/>
+            <text x="43" y="96.8" text-anchor="middle" font-size="5.5" font-weight="800" fill="#fff" font-family="Outfit,sans-serif">ᛒ</text>
+            <text x="57" y="96.4" text-anchor="middle" font-size="3" font-weight="800" fill="#fff" font-family="Outfit,sans-serif">BB</text>
+          </g>
+          <g id="dessusUlt">
+            <use href="#dessusBase"/>
+            <rect x="31" y="56" width="11" height="13" rx="3" fill="#FF7A1A"/><rect x="44.5" y="56" width="11" height="13" rx="3" fill="#FACC15"/><rect x="58" y="56" width="11" height="13" rx="3" fill="#EC4899"/>
+            <circle cx="22" cy="94" r="10.5" fill="#0b0a0f" stroke="#5a5466" stroke-width="1.2"/><path d="M22 89.5 V98.5 M18.1 91.7 L25.9 96.3 M18.1 96.3 L25.9 91.7" stroke="#fff" stroke-width="1" stroke-linecap="round"/>
+            <circle cx="79" cy="94" r="10.5" fill="#0b0a0f" stroke="#5a5466" stroke-width="1.2"/><path d="M76.5 89.8 L82.5 94 L76.5 98.2 Z" fill="none" stroke="#fff" stroke-width="1" stroke-linejoin="round"/>
+            <rect x="37" y="90" width="31" height="10" rx="3" fill="#0b0a0f" stroke="#4a4552" stroke-width=".8"/>
+            <text x="42.5" y="96.8" text-anchor="middle" font-size="5.5" font-weight="800" fill="#fff" font-family="Outfit,sans-serif">ᛒ</text>
+            <text x="57" y="96.8" text-anchor="middle" font-size="5" fill="#fff" font-family="Outfit,sans-serif">♥</text>
+            <text x="64" y="96.4" text-anchor="middle" font-size="3" font-weight="800" fill="#fff" font-family="Outfit,sans-serif">BB</text>
+          </g>
+          <!-- ===== fin des vues de dessus ===== -->
+        </defs>
+        <g class="si-320"><use href="#dessus320" x="12" y="40" style="color:#FF7A1A"/><use href="#dessus320" x="208" y="40" style="color:#4a3e66"/></g>
+        <g class="si-ult"><use href="#dessusUlt" x="12" y="40" style="color:#FF7A1A"/><use href="#dessusUlt" x="208" y="40" style="color:#4a3e66"/></g>
+        <!-- Touche Auracast (triangle), principale puis 2e -->
+        <rect class="a-btnA" x="58" y="131" width="8" height="8" rx="2" fill="#2a2140"/><use href="#tri" transform="translate(62 135)"/>
+        <rect class="a-btnB" x="254" y="131" width="8" height="8" rx="2" fill="#2a2140"/><use href="#tri" transform="translate(258 135)"/>
+        <!-- Loupe sur la barre Bluetooth / Auracast / Bass Boost -->
+        <g fill="none" stroke="#A78BFA" stroke-width="1.6" stroke-dasharray="2.5 2"><circle cx="62" cy="135" r="7.5"/><circle cx="258" cy="135" r="7.5"/></g>
+        <circle cx="160" cy="135" r="42" fill="#0b0a0f" stroke="#8B5CF6" stroke-width="2.5"/>
+        <g class="si-320">
+          <rect x="122" y="121" width="76" height="26" rx="7" fill="#1a1722" stroke="#4a4552" stroke-width="1.2"/>
+          <text x="134" y="140" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Outfit,sans-serif">ᛒ</text>
+          <text x="186" y="133" text-anchor="middle" font-size="5.5" font-weight="800" fill="#cfc8e0" font-family="Outfit,sans-serif">BASS</text><text x="186" y="140.5" text-anchor="middle" font-size="5.5" font-weight="800" fill="#cfc8e0" font-family="Outfit,sans-serif">BOOST</text>
         </g>
-        <g>
-          <rect x="175" y="28" width="110" height="178" rx="20" fill="#17102a" stroke="#3b2a5c" stroke-width="3"/>
-          <rect x="185" y="36" width="90" height="26" rx="9" fill="#241a39"/>
-          <circle cx="200" cy="49" r="6" fill="#2a2140"/><circle cx="260" cy="49" r="6" fill="#2a2140"/>
-          <rect class="a-btnB" x="216" y="39" width="28" height="20" rx="6" fill="#2a2140" stroke="#5b4a7c" stroke-width="1.5"/>
-          <path d="M230 42.5 L237 55 H223 Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M227 54 L230 49.5 L233 54" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
-          <circle cx="230" cy="108" r="32" fill="#0e0a18"/><circle class="a-hp" cx="230" cy="108" r="14" fill="#241a39"/>
-          <circle cx="230" cy="168" r="24" fill="#0e0a18"/><circle class="a-hp" cx="230" cy="168" r="10" fill="#241a39"/>
-          <rect x="187" y="204" width="22" height="7" rx="3" fill="#3b2a5c"/><rect x="251" y="204" width="22" height="7" rx="3" fill="#3b2a5c"/>
-          <text x="230" y="228" text-anchor="middle" font-size="12" font-weight="800" fill="#B9AECF" font-family="Outfit,sans-serif">2e enceinte</text>
+        <g class="si-ult">
+          <rect x="122" y="121" width="76" height="26" rx="7" fill="#1a1722" stroke="#4a4552" stroke-width="1.2"/>
+          <text x="134" y="140" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Outfit,sans-serif">ᛒ</text>
+          <text x="186" y="139.5" text-anchor="middle" font-size="13" fill="#fff" font-family="Outfit,sans-serif">♥</text>
         </g>
-        <path class="a-lien" d="M137 150 C 152 132, 168 132, 173 150" fill="none" stroke="#8B5CF6" stroke-width="4" stroke-linecap="round"/>
-        <g class="a-note" font-family="Outfit,sans-serif" font-size="20" font-weight="800"><text x="64" y="24" fill="#FF7A1A">♪</text><text x="214" y="24" fill="#22D3EE">♫</text></g>
-        <g class="a-doigt"><path d="M73 -80 V 43 a7 7 0 0 0 14 0 V -80 Z" fill="#F3C9A6" stroke="#C98E66" stroke-width="2"/></g>
+        <rect class="a-btnZ" x="147" y="122" width="26" height="24" rx="6" fill="#2a2140" stroke="#9a92b0" stroke-width="1.5"/>
+        <g transform="translate(160 134.5) scale(3.6)"><use href="#tri"/></g>
+        <text x="160" y="164" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" font-weight="800" fill="#fff">Auracast</text>
+        <text x="62" y="198" text-anchor="middle" font-size="12" font-weight="800" fill="#FF7A1A" font-family="Outfit,sans-serif">Principale</text>
+        <text x="258" y="198" text-anchor="middle" font-size="12" font-weight="800" fill="#B9AECF" font-family="Outfit,sans-serif">2e enceinte</text>
+        <path class="a-lien" d="M96 40 C 130 8, 190 8, 224 40" fill="none" stroke="#8B5CF6" stroke-width="4" stroke-linecap="round"/>
+        <g class="a-note" font-family="Outfit,sans-serif" font-size="20" font-weight="800"><text x="20" y="30" fill="#FF7A1A">♪</text><text x="284" y="30" fill="#22D3EE">♫</text></g>
+        <g class="a-doigt"><path d="M55 -80 V 128 a7 7 0 0 0 14 0 V -80 Z" fill="#F3C9A6" stroke="#C98E66" stroke-width="2"/></g>
       </svg>
     </div>
-    <div class="liste">
-      <div><span class="ic">1</span><span>Sur l'enceinte <b>principale</b>, appuie sur le bouton <b>Auracast</b> (le logo en forme de <b>triangle</b> <span aria-hidden="true">▲</span>).</span></div>
-      <div><span class="ic">2</span><span>Puis appuie sur le bouton <b>Auracast</b> de la <b>2e enceinte</b>.</span></div>
+    <div class="liste si-aura">
+      <div><span class="ic">1</span><span>Sur le dessus de l'enceinte <b>principale</b>, entre les <b>2 gros boutons ronds</b>, appuie sur la touche <b>Auracast</b> : le <b>triangle</b> <span aria-hidden="true">▲</span>, juste à côté du Bluetooth.</span></div>
+      <div><span class="ic">2</span><span>Puis appuie sur le <b>triangle Auracast</b> de la <b>2e enceinte</b>.</span></div>
       <div><span class="ic">3</span><span>Attends quelques secondes : <b>la musique sort des deux</b>.</span></div>
     </div>
+    <p class="astuce si-aura">Ça marche avec <b>2 × 320</b>, <b>2 × Ultimate</b>, ou <b>une 320 + une Ultimate</b>.</p>
+    <div class="choisie"><span>Pas la bonne enceinte ?</span><button class="changer-enc" type="button">Changer d'enceinte</button></div>
   </section>
 
-  <!-- 5 -->
-  <section class="etape" aria-labelledby="t5">
-    <p class="num">Étape 5 sur 5</p>
-    <h1 id="t5">Ça ne marche pas ? <em>Pas de panique</em></h1>
+  <!-- 4 : si ça ne marche pas -->
+  <section class="etape" aria-labelledby="t4">
+    <p class="num">Étape 4 sur 4</p>
+    <h1 id="t4">Ça ne marche pas ? <em>Pas de panique</em></h1>
     <div class="liste">
-      <div><span class="ic">1</span><span>Vérifie que tes 2 enceintes sont <b>compatibles</b> (710 + 710, ou 320 / Ultimate ensemble) et <b>allumées</b>.</span></div>
+      <div class="si-710"><span class="ic">1</span><span>Vérifie que tu as bien <b>2 PartyBox 710</b>, toutes les deux <b>allumées</b> (une 710 ne se relie pas à une 320 ou une Ultimate).</span></div>
+      <div class="si-aura"><span class="ic">1</span><span>Vérifie que tes 2 enceintes sont des <b>320 ou des Ultimate</b> (pas de 710) et qu'elles sont <b>allumées</b>.</span></div>
       <div><span class="ic">2</span><span>Rapproche-les à <b>moins de 10 mètres</b> l'une de l'autre pendant qu'elles se relient.</span></div>
-      <div><span class="ic">3</span><span>Réappuie sur le bouton <b>de la principale</b>, puis <b>de la 2e</b> (TWS ou Auracast).</span></div>
+      <div class="si-710"><span class="ic">3</span><span>Réappuie sur le <b>bouton rond TWS</b> derrière la <b>principale</b>, puis derrière la <b>2e</b>.</span></div>
+      <div class="si-aura"><span class="ic">3</span><span>Réappuie sur le <b>triangle Auracast</b> <span aria-hidden="true">▲</span> (sur le dessus, à côté du Bluetooth) de la <b>principale</b>, puis de la <b>2e</b>.</span></div>
       <div><span class="ic">4</span><span>Toujours rien ? <b>Éteins les deux</b>, attends 10 secondes, rallume-les et recommence à l'étape 2.</span></div>
     </div>
     <p class="astuce">Rien ne marche ? <b>Écris-nous sur WhatsApp</b> (lien en bas), on t'aide tout de suite.</p>
+    <button class="lien-lum changer-enc" type="button">🔄 Changer d'enceinte</button>
     <a class="lien-lum" href="aide.html">← Tous les guides</a>
   </section>
 </main>
@@ -240,6 +344,48 @@ p.expl b{color:var(--txt);font-weight:600}
   <button id="suiv" type="button">Étape suivante →</button>
 </nav>
 
+<script>
+// Choix de l'enceinte louée : décide quelle étape « bouton » est montrée (TWS pour la 710, Auracast pour la 320 / l'Ultimate).
+(function(){
+  var CLE_ENC = 'mistraloc_deux_enceinte', CLE = 'mistraloc_deux_etape', NOMS = { '710': 1, '320': 1, 'ult': 1 }, enc = null;
+  try { var m = JSON.parse(localStorage.getItem(CLE_ENC) || 'null');
+        if (m && NOMS[m.e] && Date.now() - m.t < 6 * 3600e3) enc = m.e; } catch (e) {}
+  // Pas d'enceinte choisie : on repart du choix (même si une étape plus loin était mémorisée)
+  if (!enc) { try { localStorage.setItem(CLE, JSON.stringify({ n: 0, t: Date.now() })); } catch (e) {} }
+  var etapes = [].slice.call(document.querySelectorAll('.etape')), etape1 = etapes[0];
+  var suiv = document.getElementById('suiv'), prec = document.getElementById('prec');
+  var boutons = [].slice.call(document.querySelectorAll('.ce'));
+  function appliquer(){
+    var b = document.body;
+    ['710', '320', 'ult', 'aura'].forEach(function(k){ b.classList.remove('enc-' + k); });
+    if (enc) { b.classList.add('enc-' + enc); if (enc !== '710') b.classList.add('enc-aura'); }
+    boutons.forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.enc === enc ? 'true' : 'false'); });
+  }
+  function majSuiv(){
+    if (etape1.classList.contains('active') && !enc) { suiv.disabled = true; suiv.textContent = 'Choisis ton enceinte ↑'; }
+    else suiv.disabled = false;
+  }
+  appliquer();
+  boutons.forEach(function(x){
+    x.addEventListener('click', function(){
+      enc = x.dataset.enc;
+      try { localStorage.setItem(CLE_ENC, JSON.stringify({ e: enc, t: Date.now() })); } catch (e) {}
+      appliquer(); suiv.disabled = false; suiv.click();   // passe tout de suite à l'étape suivante
+    });
+  });
+  // Pas de glissement du doigt vers la suite tant que rien n'est choisi
+  etape1.addEventListener('touchend', function(e){ if (!enc) e.stopPropagation(); });
+  // « Changer d'enceinte » : revient au choix (étape 1)
+  [].slice.call(document.querySelectorAll('.changer-enc')).forEach(function(a){
+    a.addEventListener('click', function(){
+      var k = etapes.findIndex(function(e){ return e.classList.contains('active'); });
+      for (var i = 0; i < k; i++) prec.click();
+    });
+  });
+  new MutationObserver(majSuiv).observe(etape1, { attributes: true, attributeFilter: ['class'] });
+  setTimeout(majSuiv, 0);   // après le premier affichage fait par le script de navigation
+})();
+</script>
 <script>
 (function(){
   var etapes = [].slice.call(document.querySelectorAll('.etape'));
