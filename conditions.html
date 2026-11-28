@@ -212,6 +212,22 @@
 <script>
   // Compteur de visites anonyme (sans cookie) — voir la politique de confidentialité
   (() => {
+    // 28/11 : d'où vient ce visiteur ? 1re source + dernière source + nombre de visites, gardés 90 jours SUR SON APPAREIL
+    // (pas d'identifiant, rien n'est envoyé ici) ; envoyés seulement avec une demande de réservation → CRM « Venu par »
+    try {
+      const q = new URLSearchParams(location.search); let k = (q.get('src') || '').toLowerCase();
+      if (!k && (q.get('gclid') || q.get('gbraid') || q.get('wbraid'))) k = 'gads';
+      k = /^(gads|fb|ig|tt|gbp)$/.test(k) ? 'src.' + k : '';
+      let r = ''; try { r = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+      if ((k || !/^(mistraloc|audioloc)\.fr$/.test(r)) && !sessionStorage.getItem('mistraloc_ovu')) {
+        sessionStorage.setItem('mistraloc_ovu', '1');
+        const t = Date.now(), s0 = (k || r).slice(0, 80);
+        let o = null; try { o = JSON.parse(localStorage.getItem('mistraloc_origine') || 'null'); } catch (e) {}
+        if (!o || !(t - o.d < 90 * 864e5)) o = { p: s0, d: t, n: 0 };
+        o.n = (o.n || 0) + 1; o.l = s0; o.ld = t;
+        localStorage.setItem('mistraloc_origine', JSON.stringify(o));
+      }
+    } catch (e) {}
     try { if (new URLSearchParams(location.search).get('moi') === 'mx7k2p') { localStorage.setItem('audioloc_moi', '1'); history.replaceState(null, '', location.pathname + location.hash); } if (localStorage.getItem('audioloc_moi')) return; } catch (e) {}   // lien secret du propriétaire : cet appareil n'est plus compté
     if (navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|inspectiontool|facebookexternalhit|phantom|selenium|puppeteer|playwright/i.test(navigator.userAgent || '')) return;   // robots et navigateurs automatiques (tests) : pas comptés
     let nv = '0'; try { const d = +localStorage.getItem('mistraloc_deja') || 0; if (!d || Date.now() - d > 395 * 864e5) { nv = '1'; localStorage.setItem('mistraloc_deja', String(Date.now())); } } catch (e) {}   // nouveau visiteur ? (repère sans identifiant, 13 mois max)

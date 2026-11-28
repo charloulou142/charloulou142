@@ -2763,6 +2763,7 @@
                    fete:$('bk-fete').value, message:(window.sansPrise ? '[Pas de prise électrique sur place] ' : '') + (window.avecFumee && window.parfum ? '[Fumée parfumée : ' + window.parfum + '] ' : '') + $('bk-message').value.trim(), date:p.start, nuits:p.nuits, veille:p.veille, heure, offre:offreSel.value,
                    consentement:true, site:$('bk-site').value, code: promoActif ? promoActif.code : '',
                    src: (() => { try { return sessionStorage.getItem('mistraloc_src') || ''; } catch (e) { return ''; } })(),
+                   origine: (() => { try { return JSON.parse(localStorage.getItem('mistraloc_origine') || 'null'); } catch (e) { return null; } })(),
                    creerCompte: !$('bk-compte-zone').hidden && $('bk-compte').checked, offres: $('bk-offres').checked };
     const wa = 'https://wa.me/33622123963?text='+encodeURIComponent('Bonjour Mistraloc, je voudrais réserver le '+data.offre+' : '+(l.retrait?'retrait':'livraison')+' le '+new Date(p.start+'T12:00').toLocaleDateString('fr-FR')+' à '+heure.replace(':','h')+', '+p.nuits+' soirée'+(p.nuits>1?'s':'')+(l.retrait?', retrait à '+villeRetrait():', à '+l.nom)+'. '+nom);
     if (!API.startsWith('https://')) return message('La réservation en ligne arrive bientôt. En attendant, <a href="'+wa+'" target="_blank" rel="noopener">envoie ta demande sur WhatsApp</a>.');
@@ -3509,6 +3510,22 @@
       if (!src && (q.get('gclid') || q.get('gbraid') || q.get('wbraid'))) src = 'gads';
       if (!/^(gads|fb|ig|tt|gbp)$/.test(src)) src = '';
       if (src) sessionStorage.setItem('mistraloc_src', src);
+    } catch (e) {}
+    // 28/11 : d'où vient ce visiteur ? 1re source + dernière source + nombre de visites, gardés 90 jours SUR SON APPAREIL
+    // (pas d'identifiant, rien n'est envoyé ici) ; envoyés seulement avec une demande de réservation → CRM « Venu par »
+    try {
+      const q = new URLSearchParams(location.search); let k = (q.get('src') || '').toLowerCase();
+      if (!k && (q.get('gclid') || q.get('gbraid') || q.get('wbraid'))) k = 'gads';
+      k = /^(gads|fb|ig|tt|gbp)$/.test(k) ? 'src.' + k : '';
+      let r = ''; try { r = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+      if ((k || !/^(mistraloc|audioloc)\.fr$/.test(r)) && !sessionStorage.getItem('mistraloc_ovu')) {
+        sessionStorage.setItem('mistraloc_ovu', '1');
+        const t = Date.now(), s0 = (k || r).slice(0, 80);
+        let o = null; try { o = JSON.parse(localStorage.getItem('mistraloc_origine') || 'null'); } catch (e) {}
+        if (!o || !(t - o.d < 90 * 864e5)) o = { p: s0, d: t, n: 0 };
+        o.n = (o.n || 0) + 1; o.l = s0; o.ld = t;
+        localStorage.setItem('mistraloc_origine', JSON.stringify(o));
+      }
     } catch (e) {}
     try { if (new URLSearchParams(location.search).get('moi') === 'mx7k2p') { localStorage.setItem('audioloc_moi', '1'); history.replaceState(null, '', location.pathname + location.hash); } if (localStorage.getItem('audioloc_moi')) return; } catch (e) {}   // lien secret du propriétaire : cet appareil n'est plus compté
     if (navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|inspectiontool|facebookexternalhit|phantom|selenium|puppeteer|playwright/i.test(navigator.userAgent || '')) return;   // robots et navigateurs automatiques (tests) : pas comptés
