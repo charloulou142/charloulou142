@@ -59,21 +59,26 @@ p.expl b{color:var(--txt);font-weight:600}
 .aide a{color:var(--cy);font-weight:600;text-decoration:none}
 .lien-lum{display:block;text-align:center;font-weight:700;color:var(--cy);text-decoration:none;padding:6px}
 
-/* ===== Étape 1 : allumer l'enceinte ===== */
+/* ===== Étape 1 : allumer l'enceinte (dessin vectoriel, boucle 4 s) ===== */
 .e-fiche{animation:efiche 4s cubic-bezier(.6,0,.3,1) infinite}
 @keyframes efiche{0%,10%{transform:translateX(-40px)}34%,86%{transform:translateX(0)}98%,100%{transform:translateX(-40px)}}
 .e-doigt{animation:edoigt 4s cubic-bezier(.5,0,.3,1) infinite}
 @keyframes edoigt{0%,36%{transform:translateY(-60px);opacity:0}48%{transform:translateY(-8px);opacity:1}54%,58%{transform:translateY(0);opacity:1}70%,100%{transform:translateY(-60px);opacity:0}}
-.e-marche{animation:emarche 4s infinite}
-@keyframes emarche{0%,55%{fill:#3b2a5c}58%,92%{fill:#FFFFFF}100%{fill:#3b2a5c}}
+.e-marche{stroke:#8f7fb0;animation:emarche 4s infinite}
+@keyframes emarche{0%,55%{stroke:#8f7fb0}58%,92%{stroke:#FFFFFF}100%{stroke:#8f7fb0}}
+.e-bouton{opacity:0;animation:ebouton 4s infinite}
+@keyframes ebouton{0%,55%{opacity:0}58%,88%{opacity:1}100%{opacity:0}}
+.e-voyant{animation:evoyant 4s infinite}
+@keyframes evoyant{0%,57%{fill:#3b2a5c}60%,92%{fill:#22D3EE}100%{fill:#3b2a5c}}
 .e-anneau{opacity:0;animation:eanneau 4s infinite}
 @keyframes eanneau{0%,58%{opacity:0}66%,90%{opacity:1}100%{opacity:0}}
 .e-tourne{transform-box:fill-box;transform-origin:center;animation:etourne 2.4s linear infinite}
-.e-jbl{opacity:0;animation:ejbl 4s infinite}
-@keyframes ejbl{0%,56%{opacity:0}64%,90%{opacity:1}100%{opacity:0}}
-.e-bouton{opacity:0;animation:ebouton 4s infinite}
-@keyframes ebouton{0%,55%{opacity:0}58%,88%{opacity:1}100%{opacity:0}}
+.e-inverse{animation-direction:reverse}
 @keyframes etourne{to{transform:rotate(360deg)}}
+.e-membrane{transform-box:fill-box;transform-origin:center;animation:emembrane 4s linear infinite}
+@keyframes emembrane{0%,62%{transform:scale(1)}64%{transform:scale(1.06)}66%{transform:scale(.97)}68%{transform:scale(1.06)}70%{transform:scale(.97)}72%{transform:scale(1.06)}74%{transform:scale(.97)}76%{transform:scale(1.06)}78%{transform:scale(.97)}80%{transform:scale(1.06)}82%{transform:scale(.97)}84%{transform:scale(1.06)}86%{transform:scale(.97)}88%{transform:scale(1.05)}90%,100%{transform:scale(1)}}
+.e-son{opacity:0;animation:eson 4s infinite}
+@keyframes eson{0%,64%{opacity:0;transform:translateX(-6px)}72%,88%{opacity:1;transform:none}96%,100%{opacity:0;transform:translateX(4px)}}
 /* ===== Étape 2 : bouton Bluetooth ===== */
 .b-doigt{animation:bdoigt 3.6s cubic-bezier(.5,0,.3,1) infinite}
 @keyframes bdoigt{0%,8%{transform:translateY(-70px);opacity:0}24%{transform:translateY(-12px);opacity:1}32%,40%{transform:translateY(0);opacity:1}56%,100%{transform:translateY(-70px);opacity:0}}
@@ -102,9 +107,9 @@ p.expl b{color:var(--txt);font-weight:600}
 .m-vol{transform-box:fill-box;transform-origin:left center;animation:mvol 4s ease-in-out infinite}
 @keyframes mvol{0%,15%{transform:scaleX(.5)}55%,100%{transform:scaleX(1)}}
 /* ===== Étape 5 : si ça ne marche pas ===== */
-.r-fleche{transform-box:fill-box;transform-origin:center;animation:etourne 2.6s linear infinite}
+.r-fleche{transform-box:view-box;transform-origin:160px 75px;animation:etourne 2.6s linear infinite}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
-  .e-anneau,.e-jbl,.t-coche,.m-note{opacity:1}.e-doigt,.b-doigt,.t-doigt,.t-attente,.b-onde{opacity:0}.e-fiche{transform:none}}
+  .e-anneau,.e-son,.e-bouton,.t-coche,.m-note{opacity:1}.e-doigt,.b-doigt,.t-doigt,.t-attente,.b-onde{opacity:0}.e-fiche{transform:none}.e-marche{stroke:#FFFFFF}.e-voyant{fill:#22D3EE}}
 </style>
 </head>
 <body>
@@ -121,24 +126,82 @@ p.expl b{color:var(--txt);font-weight:600}
     <h1 id="t1">Allume <em>l'enceinte</em></h1>
     <div class="anim" aria-hidden="true">
       <svg viewBox="0 0 320 200">
-        <defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7A1A"/><stop offset=".5" stop-color="#FF5E8A"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs>
+        <defs>
+          <linearGradient id="eAn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7A1A"/><stop offset=".35" stop-color="#FF5E8A"/><stop offset=".68" stop-color="#8B5CF6"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>
+          <linearGradient id="eCorps" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#241a39"/><stop offset=".18" stop-color="#17102a"/><stop offset=".85" stop-color="#120c22"/><stop offset="1" stop-color="#0e0a18"/></linearGradient>
+          <linearGradient id="eDessus" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a5c"/><stop offset="1" stop-color="#241a39"/></linearGradient>
+          <radialGradient id="eCone" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#2c2146"/><stop offset=".55" stop-color="#140e24"/><stop offset="1" stop-color="#07050d"/></radialGradient>
+          <radialGradient id="eCache" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#5a4880"/><stop offset=".5" stop-color="#241a39"/><stop offset="1" stop-color="#0e0a18"/></radialGradient>
+          <radialGradient id="gB"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".4" stop-color="#22D3EE" stop-opacity=".9"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
+          <filter id="eFlou" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+        </defs>
         <!-- prise murale + câble -->
         <rect x="0" y="120" width="26" height="80" fill="#2a2140"/>
         <rect x="18" y="138" width="14" height="40" rx="5" fill="#E9E4F2"/>
         <g class="e-fiche">
-          <path d="M70 158 C 110 168, 150 186, 200 178" fill="none" stroke="#FF7A1A" stroke-width="7" stroke-linecap="round"/>
+          <path d="M70 158 C 110 168, 150 188, 236 174" fill="none" stroke="#FF7A1A" stroke-width="7" stroke-linecap="round"/>
           <rect x="40" y="146" width="34" height="24" rx="7" fill="#3b2a5c" stroke="#FF7A1A" stroke-width="2.5"/>
           <rect x="30" y="151" width="12" height="4" rx="2" fill="#C9C2D6"/><rect x="30" y="161" width="12" height="4" rx="2" fill="#C9C2D6"/>
         </g>
-        <!-- l'enceinte -->
-        <!-- 28/11 : la vraie JBL PartyBox 710 (photo du site) : éteinte, puis ses lumières s'allument quand le doigt appuie -->
-        <image href="images/partybox-710-eteinte.webp" x="165" y="8" width="91" height="184"/>
-        <image class="e-jbl" href="images/partybox-710.webp" x="165" y="8" width="91" height="184"/>
-        <defs><radialGradient id="gB"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity=".8"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient></defs>
-        <circle class="e-bouton" cx="210" cy="15" r="9" fill="url(#gB)"/>
-        <g transform="translate(36 -16)"><g class="e-doigt">
-          <path d="M166 30 V -30 a8 8 0 0 1 16 0 V 30 Z" fill="#F3C9A6" stroke="#C98E66" stroke-width="2"/>
-          <path d="M169 25 a5 5 0 0 1 10 0 v3 h-10 z" fill="#FBE3D2"/>
+        <!-- l'enceinte (dessin Mistraloc, 28/11) : éteinte, puis ses anneaux de lumière s'allument quand le doigt appuie sur ⏻ -->
+        <ellipse cx="228" cy="193" rx="60" ry="4" fill="#000" opacity=".45"/>
+        <rect x="186" y="182" width="16" height="9" rx="3" fill="#0e0a18" stroke="#3b2a5c" stroke-width="1.5"/>
+        <rect x="254" y="182" width="16" height="9" rx="3" fill="#0e0a18" stroke="#3b2a5c" stroke-width="1.5"/>
+        <!-- poignée -->
+        <path d="M206 30 V15 a7 7 0 0 1 7 -7 H257 a7 7 0 0 1 7 7 V30" fill="none" stroke="#3b2a5c" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M206 30 V15 a7 7 0 0 1 7 -7 H257 a7 7 0 0 1 7 7 V30" fill="none" stroke="#17102a" stroke-width="3" stroke-linejoin="round"/>
+        <!-- caisson -->
+        <rect x="176" y="30" width="104" height="155" rx="18" fill="url(#eCorps)" stroke="#3b2a5c" stroke-width="2.5"/>
+        <path d="M184 33 H272 a8 8 0 0 1 6 6 V42 H178 V39 a8 8 0 0 1 6 -6 Z" fill="url(#eDessus)"/>
+        <path d="M181 50 V166" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".07"/>
+        <!-- commandes du dessus -->
+        <circle cx="192" cy="37.5" r="5" fill="#0e0a18" stroke="#3b2a5c" stroke-width="1.2"/>
+        <g class="e-marche" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M192 34.6 v2.6"/><path d="M189.8 35.8 a3.1 3.1 0 1 0 4.4 0"/></g>
+        <circle class="e-bouton" cx="192" cy="37.5" r="11" fill="url(#gB)"/>
+        <rect x="222" y="35.5" width="7" height="4" rx="2" fill="#0e0a18"/><rect x="233" y="35.5" width="7" height="4" rx="2" fill="#0e0a18"/><rect x="244" y="35.5" width="7" height="4" rx="2" fill="#0e0a18"/>
+        <circle class="e-voyant" cx="266" cy="37.5" r="2" fill="#3b2a5c"/>
+        <!-- haut-parleurs + anneaux lumineux -->
+        <g>
+          <circle cx="228" cy="80" r="36" fill="none" stroke="#241a39" stroke-width="5"/>
+          <circle cx="228" cy="145" r="36" fill="none" stroke="#241a39" stroke-width="5"/>
+          <g class="e-anneau">
+            <circle cx="228" cy="80" r="36" fill="none" stroke="url(#eAn)" stroke-width="9" filter="url(#eFlou)" opacity=".75"/>
+            <circle cx="228" cy="145" r="36" fill="none" stroke="url(#eAn)" stroke-width="9" filter="url(#eFlou)" opacity=".75"/>
+            <circle class="e-tourne" cx="228" cy="80" r="36" fill="none" stroke="url(#eAn)" stroke-width="4.5"/>
+            <circle class="e-tourne e-inverse" cx="228" cy="145" r="36" fill="none" stroke="url(#eAn)" stroke-width="4.5"/>
+          </g>
+          <g transform="translate(228 80)">
+              <circle r="30" fill="#0e0a18" stroke="#3b2a5c" stroke-width="2"/>
+              <circle r="26.5" fill="url(#eCone)"/>
+              <g class="e-membrane">
+                <circle r="21" fill="none" stroke="#241a39" stroke-width="1.4"/>
+                <circle r="15" fill="none" stroke="#241a39" stroke-width="1.2"/>
+                <circle r="9.5" fill="url(#eCache)" stroke="#3b2a5c" stroke-width="1"/>
+                <ellipse cx="-3.2" cy="-3.6" rx="3.4" ry="2" fill="#FFFFFF" opacity=".22" transform="rotate(-35 -3.2 -3.6)"/>
+              </g>
+              <path d="M-20 -14 A 24 24 0 0 1 -6 -23" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".14"/>
+            
+          </g>
+          <g transform="translate(228 145)">
+              <circle r="30" fill="#0e0a18" stroke="#3b2a5c" stroke-width="2"/>
+              <circle r="26.5" fill="url(#eCone)"/>
+              <g class="e-membrane">
+                <circle r="21" fill="none" stroke="#241a39" stroke-width="1.4"/>
+                <circle r="15" fill="none" stroke="#241a39" stroke-width="1.2"/>
+                <circle r="9.5" fill="url(#eCache)" stroke="#3b2a5c" stroke-width="1"/>
+                <ellipse cx="-3.2" cy="-3.6" rx="3.4" ry="2" fill="#FFFFFF" opacity=".22" transform="rotate(-35 -3.2 -3.6)"/>
+              </g>
+              <path d="M-20 -14 A 24 24 0 0 1 -6 -23" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".14"/>
+            
+          </g>
+        </g>
+        <!-- ondes de son -->
+        <g class="e-son" fill="none" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round">
+          <path d="M290 98 a 22 22 0 0 1 0 28"/><path d="M299 90 a 32 32 0 0 1 0 44" opacity=".6"/><path d="M308 82 a 42 42 0 0 1 0 60" opacity=".3"/>
+        </g>
+        <g transform="translate(18 4)"><g class="e-doigt">
+          <path d="M166 -46 V 22 a8 8 0 0 0 16 0 V -46 Z" fill="#F3C9A6" stroke="#C98E66" stroke-width="2"/>
+          <path d="M169 15 h10 v5 a5 5 0 0 1 -10 0 z" fill="#FBE3D2"/>
         </g></g>
       </svg>
     </div>
@@ -243,7 +306,7 @@ p.expl b{color:var(--txt);font-weight:600}
       <svg viewBox="0 0 320 150">
         <g class="r-fleche"><path d="M160 22 a53 53 0 1 1 -46 27" fill="none" stroke="url(#gR)" stroke-width="7" stroke-linecap="round"/><path d="M102.7 50.7 L116.9 43.8 L118.3 59.5" fill="none" stroke="#FF7A1A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
         <defs><linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7A1A"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs>
-        <path d="M150 63 L170 83 L160 93 L160 53 L170 63 L150 83" fill="none" stroke="#3B82F6" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M150 65 L170 85 L160 95 L160 55 L170 65 L150 85" fill="none" stroke="#3B82F6" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
       </svg>
     </div>
     <div class="liste">
