@@ -59,9 +59,11 @@ p.expl b{color:var(--txt);font-weight:600}
 .r-cle{animation:rcle 3.8s cubic-bezier(.6,0,.3,1) infinite}
 @keyframes rcle{0%,12%{transform:translateX(-70px)}40%,86%{transform:translateX(0)}98%,100%{transform:translateX(-70px)}}
 .r-led{animation:rled 3.8s infinite}
-@keyframes rled{0%,42%{fill:#3b2a5c}48%,90%{fill:#22D3EE}100%{fill:#3b2a5c}}
+@keyframes rled{0%,60%{fill:#3b2a5c}64%,92%{fill:#22D3EE}100%{fill:#3b2a5c}}
+.r-doigt{animation:rdoigt 3.8s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes rdoigt{0%,40%{transform:translateY(-70px);opacity:0}52%{transform:translateY(-6px);opacity:1}56%,62%{transform:translateY(0);opacity:1}74%,100%{transform:translateY(-70px);opacity:0}}
 .r-halo{opacity:0;animation:rhalo 3.8s infinite}
-@keyframes rhalo{0%,42%{opacity:0}50%,88%{opacity:.6}100%{opacity:0}}
+@keyframes rhalo{0%,62%{opacity:0}68%,90%{opacity:.6}100%{opacity:0}}
 /* ===== Étape 2 : allumer les micros ===== */
 .m-doigt{animation:mdoigt 3.6s cubic-bezier(.5,0,.3,1) infinite}
 @keyframes mdoigt{0%,8%{transform:translateX(50px);opacity:0}20%{transform:translateX(0);opacity:1}70%{transform:translateX(0);opacity:1}82%,100%{transform:translateX(50px);opacity:0}}
@@ -85,7 +87,7 @@ p.expl b{color:var(--txt);font-weight:600}
 .l-barre{opacity:1;animation:lbarre 1.4s ease-in-out infinite}
 @keyframes lbarre{0%,100%{opacity:1}50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
-  .r-cle{transform:none}.r-halo,.c-coche{opacity:1}.m-doigt,.c-onde,.c-onde2,.v-onde{opacity:0}.m-jauge{stroke-dashoffset:0}}
+  .r-cle{transform:none}.r-halo,.c-coche{opacity:1}.r-doigt,.m-doigt,.c-onde,.c-onde2,.v-onde{opacity:0}.m-jauge{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
@@ -99,7 +101,7 @@ p.expl b{color:var(--txt);font-weight:600}
   <!-- 1 -->
   <section class="etape active" aria-labelledby="t1">
     <p class="num">Étape 1 sur 5</p>
-    <h1 id="t1">Branche le <em>petit boîtier</em> derrière l'enceinte</h1>
+    <h1 id="t1">Branche le <em>petit boîtier</em> et allume-le</h1>
     <div class="anim" aria-hidden="true">
       <svg viewBox="0 0 320 180">
         <!-- arrière de l'enceinte -->
@@ -114,12 +116,17 @@ p.expl b{color:var(--txt);font-weight:600}
         <g class="r-cle">
           <rect x="120" y="82" width="80" height="28" rx="10" fill="#3b2a5c" stroke="#FF7A1A" stroke-width="2.5"/>
           <rect x="198" y="92" width="14" height="8" rx="3" fill="#C9C2D6"/>
-          <circle class="r-led" cx="136" cy="96" r="5" fill="#3b2a5c"/>
-          <text x="166" y="100" text-anchor="middle" font-size="10" font-weight="800" fill="#F4EEFF" font-family="Outfit,sans-serif">JBL</text>
+          <circle class="r-led" cx="132" cy="96" r="4.5" fill="#3b2a5c"/>
+          <circle cx="160" cy="96" r="8" fill="#241a39" stroke="#C9C2D6" stroke-width="1.5"/>
+          <path d="M160 92 v3.5" stroke="#F4EEFF" stroke-width="1.6" stroke-linecap="round"/><path d="M156.5 94 a4.6 4.6 0 1 0 7 0" fill="none" stroke="#F4EEFF" stroke-width="1.6" stroke-linecap="round"/>
+          <text x="184" y="100" text-anchor="middle" font-size="9" font-weight="800" fill="#F4EEFF" font-family="Outfit,sans-serif">JBL</text>
+        </g>
+        <g class="r-doigt">
+          <path d="M153 20 V 82 a7 7 0 0 0 14 0 V 20 Z" fill="#F3C9A6" stroke="#C98E66" stroke-width="2"/>
         </g>
       </svg>
     </div>
-    <p class="expl">Les micros fonctionnent avec un <b>petit boîtier (le récepteur)</b>. Enfonce-le bien à fond dans la <b>prise jack « MIC »</b> à l'arrière de l'enceinte. L'enceinte doit être <b>allumée</b>.</p>
+    <p class="expl">Les micros fonctionnent avec un <b>petit boîtier (le récepteur)</b>. Enfonce-le bien à fond dans la <b>prise jack « MIC »</b> à l'arrière de l'enceinte (allumée), puis <b>appuie sur le bouton du boîtier</b> : son voyant s'allume, il est prêt.</p>
     <p class="astuce">En livraison, on te le branche et on teste les micros avec toi : tu peux passer à l'étape 2.</p>
   </section>
 
@@ -208,7 +215,7 @@ p.expl b{color:var(--txt);font-weight:600}
     </div>
     <div class="liste">
       <div><span class="ic">📢</span><span>Ça <b>siffle</b> (larsen) ? <b>Ne pointe jamais le micro vers l'enceinte</b>, éloigne-toi d'elle et baisse un peu le volume du micro.</span></div>
-      <div><span class="ic">🔇</span><span>Pas de son ? Vérifie que le <b>boîtier est bien enfoncé</b> dans la prise MIC et que le micro est <b>allumé</b>, puis monte le volume micro de l'enceinte.</span></div>
+      <div><span class="ic">🔇</span><span>Pas de son ? Vérifie que le <b>boîtier est bien enfoncé</b> dans la prise MIC, que <b>son voyant est allumé</b> (sinon appuie sur son bouton) et que le micro est <b>allumé</b>, puis monte le volume micro de l'enceinte.</span></div>
       <div><span class="ic">🔋</span><span>Les micros sont <b>chargés</b> à la livraison. Pense à les <b>éteindre</b> pendant les pauses pour garder la batterie.</span></div>
       <div><span class="ic">📦</span><span>À la fin : éteins les micros et <b>range le boîtier avec eux</b>, c'est petit et ça se perd vite !</span></div>
     </div>
