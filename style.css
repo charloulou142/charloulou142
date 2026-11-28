@@ -125,8 +125,10 @@ footer.end .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:w
 
 /* En-tête : ne déborde jamais sur téléphone (26/10) — le logo rétrécit, les boutons gardent leur taille */
 nav.top .wrap{gap:10px}
-.logo{display:block;flex:0 1 188px;min-width:0}
-.logo svg{width:100%!important;height:auto!important;max-width:188px}
+.logo{display:block;flex:0 1 auto;min-width:0}
+/* 28/11 : logo de la même taille sur toutes les pages : 188 px sur ordinateur, 140 px sur téléphone */
+.logo svg{width:188px!important;height:auto!important;max-width:100%}
+@media (max-width:520px){.logo svg{width:140px!important}}
 .navlinks{flex:0 0 auto}
 .navlinks>*{flex-shrink:0}
 .navlinks a.btn{white-space:nowrap;width:auto}
