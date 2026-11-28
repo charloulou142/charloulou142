@@ -59,15 +59,28 @@ p.expl b{color:var(--txt);font-weight:600}
 .aide a{color:var(--cy);font-weight:600;text-decoration:none}
 .lien-lum{display:block;text-align:center;font-weight:700;color:var(--cy);text-decoration:none;padding:6px}
 
-/* ===== Étape 1 : le récepteur dans la prise jack ===== */
-.r-cle{animation:rcle 3.8s cubic-bezier(.6,0,.3,1) infinite}
-@keyframes rcle{0%,12%{transform:translateX(-70px)}40%,86%{transform:translateX(0)}98%,100%{transform:translateX(-70px)}}
-.r-led{animation:rled 3.8s infinite}
-@keyframes rled{0%,60%{fill:#3b2a5c}64%,92%{fill:#22D3EE}100%{fill:#3b2a5c}}
-.r-doigt{animation:rdoigt 3.8s cubic-bezier(.5,0,.3,1) infinite}
-@keyframes rdoigt{0%,40%{transform:translateY(-70px);opacity:0}52%{transform:translateY(-6px);opacity:1}56%,62%{transform:translateY(0);opacity:1}74%,100%{transform:translateY(-70px);opacity:0}}
-.r-halo{opacity:0;animation:rhalo 3.8s infinite}
-@keyframes rhalo{0%,62%{opacity:0}68%,90%{opacity:.6}100%{opacity:0}}
+/* ===== Photos officielles JBL + repères (cercle cyan, doigt) : le SVG a le même repère que les photos, donc les repères restent pile sur le bouton à toutes les tailles ===== */
+.anim svg.ph{max-width:640px;max-height:none}
+.ph-cadre{fill:none;stroke:#FF7A1A;stroke-width:4}
+.ph-zone{fill:none;stroke:#22D3EE;stroke-width:4;stroke-dasharray:10 7}
+.ph-trait{fill:none;stroke:#22D3EE;stroke-width:2.5;stroke-dasharray:6 6;opacity:.75}
+.ph-cible{fill:none;stroke:#22D3EE;stroke-width:5}
+.ph-flash{fill:#22D3EE;opacity:0}
+.ph-anneau{fill:none;stroke:#22D3EE;stroke-width:5;transform-box:fill-box;transform-origin:center;animation:phanneau 1.4s ease-out infinite}
+@keyframes phanneau{0%{transform:scale(.9);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+.ph-doigt path:first-child{fill:#F3C9A6;stroke:#C98E66;stroke-width:3}
+/* ===== Étape 1 : le boîtier arrive sur la prise micro (il s'enfonce), le doigt appuie sur son bouton, le voyant s'allume ===== */
+.r-halo{animation:rhalo 4.4s infinite}
+@keyframes rhalo{0%,24%{opacity:1}30%,100%{opacity:0}}
+.r-halo.ph-anneau{animation:phanneau 1.1s ease-out infinite,rhalo 4.4s infinite}
+.r-cle{transform-box:view-box;animation:rcle 4.4s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes rcle{0%,16%{transform:scale(1.9);opacity:0}24%{opacity:1}38%,92%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
+.r-doigt{animation:rdoigt 4.4s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes rdoigt{0%,42%{transform:translateY(-260px);opacity:0}54%{transform:translateY(-10px);opacity:1}58%,64%{transform:translateY(0);opacity:1}76%,100%{transform:translateY(-260px);opacity:0}}
+.r-led{animation:rled 4.4s infinite}
+@keyframes rled{0%,61%{fill:#3b2a5c}63%,92%{fill:#22D3EE}100%{fill:#3b2a5c}}
+.r-on{opacity:0;animation:ron 4.4s infinite}
+@keyframes ron{0%,61%{opacity:0}65%,90%{opacity:.7}100%{opacity:0}}
 /* ===== Étape 2 : allumer les micros ===== */
 .m-doigt{animation:mdoigt 3.6s cubic-bezier(.5,0,.3,1) infinite}
 @keyframes mdoigt{0%,8%{transform:translateX(50px);opacity:0}20%{transform:translateX(0);opacity:1}30%{transform:translateX(0);opacity:1}42%,100%{transform:translateX(50px);opacity:0}}
@@ -82,18 +95,14 @@ p.expl b{color:var(--txt);font-weight:600}
 @keyframes conde2{0%{opacity:0;transform:translateX(0)}20%{opacity:1}100%{opacity:0;transform:translateX(-96px)}}
 .c-coche{opacity:0;animation:ccoche 4s infinite}
 @keyframes ccoche{0%,40%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
-/* ===== Étape 4 : régler le son ===== */
-.v-bouton{transform-box:fill-box;transform-origin:center;animation:vbouton 3s ease-in-out infinite alternate}
-@keyframes vbouton{from{transform:rotate(-120deg)}to{transform:rotate(60deg)}}
-.v-halo{opacity:.3;animation:vhalo 3s ease-in-out infinite}
-@keyframes vhalo{0%,100%{opacity:.25}50%{opacity:1}}
-.v-onde{opacity:0;transform-box:fill-box;transform-origin:left center;animation:vonde 1.6s ease-out infinite}
-@keyframes vonde{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.3)}}
+/* ===== Étape 4 : régler le son (molette GAIN 1) ===== */
+.v-fleche{transform-box:view-box;animation:vfleche 2.4s ease-in-out infinite alternate}
+@keyframes vfleche{from{transform:rotate(-35deg)}to{transform:rotate(35deg)}}
 /* ===== Étape 5 : le sifflement ===== */
 .l-barre{opacity:1;animation:lbarre 1.4s ease-in-out infinite}
 @keyframes lbarre{0%,100%{opacity:1}50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
-  .r-cle{transform:none}.r-led{fill:#22D3EE}.r-halo,.c-coche,.v-halo{opacity:1}.r-doigt,.m-doigt,.c-onde,.c-onde2,.v-onde{opacity:0}.m-jauge{opacity:0}}
+  .r-cle{transform:none;opacity:1}.r-led{fill:#22D3EE}.r-on,.c-coche{opacity:1}.r-halo,.ph-anneau,.r-doigt,.m-doigt,.c-onde,.c-onde2{opacity:0}.m-jauge{opacity:0}}
 </style>
 </head>
 <body>
@@ -109,71 +118,29 @@ p.expl b{color:var(--txt);font-weight:600}
     <p class="num">Étape 1 sur 5</p>
     <h1 id="t1">Branche le <em>petit boîtier</em> et allume-le</h1>
     <div class="anim" aria-hidden="true">
-      <svg viewBox="0 0 340 212">
-        <!-- petite vue : tout l'arrière de la PartyBox 320 -->
-        <path d="M68 128 L102 22 M68 150 L102 156" stroke="#FF7A1A" stroke-width="1.2" stroke-dasharray="3 3" opacity=".7"/>
-        <rect x="26" y="98" width="46" height="9" rx="4.5" fill="#0e0a18" stroke="#3b2a5c" stroke-width="2"/>
-        <rect x="45" y="98" width="8" height="4" rx="1.5" fill="#6b6280"/>
-        <rect x="18" y="108" width="62" height="98" rx="13" fill="#17102a" stroke="#3b2a5c" stroke-width="2.5"/>
-        <rect x="27" y="108.5" width="44" height="3" rx="1.5" fill="#FF7A1A"/>
-        <g stroke="#241a39" stroke-width="1.2"><path d="M24 118 H74 M24 122 H74 M24 154 H74 M24 158 H74 M24 190 H74 M24 194 H74"/></g>
-        <rect x="31" y="126" width="36" height="24" rx="3.5" fill="#0e0a18" stroke="#6b6280" stroke-width="1.5"/>
-        <circle cx="36" cy="131" r="2.2" fill="#FF7A1A"/>
-        <rect x="28.5" y="123.5" width="41" height="29" rx="5" fill="none" stroke="#FF7A1A" stroke-width="1.6"/>
-        <rect x="33" y="163" width="32" height="18" rx="5" fill="#0e0a18"/>
-        <rect x="47" y="165" width="4" height="3" fill="#FF7A1A"/>
-        <g stroke="#3b2a5c" stroke-width="1.2"><path d="M37 172 H61 M39 176 H59"/></g>
-        <path d="M35 181 H63" stroke="#FF7A1A" stroke-width="1.2"/>
-        <!-- bulle de zoom : le panneau des branchements -->
-        <rect x="100" y="8" width="232" height="150" rx="18" fill="#17102a" stroke="#FF7A1A" stroke-width="2"/>
-        <g stroke="#241a39" stroke-width="2"><path d="M106 15 H326 M106 151 H326"/></g>
-        <rect x="114" y="20" width="204" height="126" rx="14" fill="#0e0a18" stroke="#6b6280" stroke-width="2.5"/>
-        <!-- prise micro (en haut à gauche) -->
-        <circle class="r-halo" cx="142" cy="50" r="22" fill="none" stroke="#22D3EE" stroke-width="3"/>
-        <circle cx="142" cy="50" r="14" fill="#241a39" stroke="#C9C2D6" stroke-width="3"/>
-        <circle cx="142" cy="50" r="6" fill="#050309"/>
-        <g fill="none" stroke="#FF7A1A" stroke-width="1.8" stroke-linecap="round"><rect x="139" y="72" width="6" height="10" rx="3"/><path d="M136 79 a6 6 0 0 0 12 0 M142 85 v3"/></g>
-        <!-- USB et AUX IN -->
-        <rect x="182" y="40" width="24" height="10" rx="2" fill="#050309" stroke="#B9AECF" stroke-width="1.5"/>
-        <text x="194" y="63" text-anchor="middle" font-size="7.5" font-weight="700" fill="#7d7296" font-family="Outfit,sans-serif">USB</text>
-        <circle cx="234" cy="45" r="6" fill="#050309" stroke="#B9AECF" stroke-width="1.5"/>
-        <text x="234" y="63" text-anchor="middle" font-size="7.5" font-weight="700" fill="#7d7296" font-family="Outfit,sans-serif">AUX IN</text>
-        <!-- 2e prise (micro / guitare) -->
-        <circle cx="290" cy="50" r="14" fill="#241a39" stroke="#8e86a3" stroke-width="3"/>
-        <circle cx="290" cy="50" r="6" fill="#050309"/>
-        <g fill="none" stroke="#7d7296" stroke-width="1.6" stroke-linecap="round"><rect x="281" y="72" width="5" height="9" rx="2.5"/><path d="M279 78 a4.5 4.5 0 0 0 9 0"/><path d="M296 82 l5 -9"/><circle cx="295" cy="83" r="2.6"/></g>
-        <!-- le nom (traits gris) -->
-        <rect x="182" y="88" width="70" height="4" rx="2" fill="#3b2a5c"/><rect x="196" y="96" width="42" height="3" rx="1.5" fill="#3b2a5c"/>
-        <!-- en bas : GAIN 1, DAISY CHAIN, GAIN 2 -->
-        <circle cx="142" cy="118" r="7" fill="#241a39" stroke="#B9AECF" stroke-width="1.5"/><path d="M142 118 v-5" stroke="#F4EEFF" stroke-width="1.5" stroke-linecap="round"/>
-        <text x="142" y="139" text-anchor="middle" font-size="7" font-weight="700" fill="#7d7296" font-family="Outfit,sans-serif">GAIN 1</text>
-        <circle cx="205" cy="118" r="5" fill="#050309" stroke="#8e86a3" stroke-width="1.5"/><circle cx="229" cy="118" r="5" fill="#050309" stroke="#8e86a3" stroke-width="1.5"/>
-        <text x="205" y="139" text-anchor="middle" font-size="7" font-weight="700" fill="#7d7296" font-family="Outfit,sans-serif">IN</text>
-        <text x="229" y="139" text-anchor="middle" font-size="7" font-weight="700" fill="#7d7296" font-family="Outfit,sans-serif">OUT</text>
-        <rect x="270" y="112" width="8" height="12" rx="2" fill="#241a39" stroke="#8e86a3" stroke-width="1.2"/><rect x="271.5" y="113.5" width="5" height="5" rx="1" fill="#B9AECF"/>
-        <circle cx="296" cy="118" r="7" fill="#241a39" stroke="#B9AECF" stroke-width="1.5"/><path d="M296 118 l3.5 -4" stroke="#FF7A1A" stroke-width="2" stroke-linecap="round"/>
-        <text x="288" y="139" text-anchor="middle" font-size="7" font-weight="700" fill="#7d7296" font-family="Outfit,sans-serif">GAIN 2</text>
-        <!-- légende -->
-        <text x="216" y="178" text-anchor="middle" font-size="11" font-weight="700" fill="#B9AECF" font-family="Outfit,sans-serif">Arrière de la PartyBox 320</text>
-        <text x="216" y="195" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FF7A1A" font-family="Outfit,sans-serif">prise micro = en haut à gauche</text>
-        <!-- le récepteur -->
-        <g class="r-cle">
-          <rect x="96" y="45" width="30" height="10" rx="2" fill="#C9C2D6"/>
-          <path d="M120 45 v10" stroke="#5b5270" stroke-width="2"/>
-          <rect x="125" y="46.5" width="15" height="7" rx="3.5" fill="#E7E2F0"/>
-          <rect x="22" y="35" width="76" height="30" rx="10" fill="#3b2a5c" stroke="#FF7A1A" stroke-width="2.5"/>
-          <circle class="r-led" cx="34" cy="50" r="4.5" fill="#3b2a5c" stroke="#7d7296" stroke-width="1"/>
-          <circle cx="58" cy="50" r="9" fill="#241a39" stroke="#C9C2D6" stroke-width="1.5"/>
-          <path d="M58 45.5 v4" stroke="#F4EEFF" stroke-width="1.7" stroke-linecap="round"/><path d="M54.2 47.6 a5 5 0 1 0 7.6 0" fill="none" stroke="#F4EEFF" stroke-width="1.7" stroke-linecap="round"/>
-          <text x="83" y="54" text-anchor="middle" font-size="9" font-weight="800" fill="#F4EEFF" font-family="Outfit,sans-serif">JBL</text>
+      <svg class="ph" viewBox="0 0 1000 592.4">
+        <defs><clipPath id="clipMic1"><rect x="240" y="12" width="760" height="502.4" rx="28"/></clipPath></defs>
+        <image class="ph-photo" href="images/guides/320-dos.webp" x="0" y="58.7" width="190" height="409.1"/>
+        <rect class="ph-zone" x="59" y="182.3" width="74.2" height="62.8" rx="10"/>
+        <path class="ph-trait" d="M133.2 182.3 L240 32 M133.2 245.1 L240 494.4"/>
+        <image class="ph-photo" href="images/guides/320-panneau.webp" x="240" y="12" width="760" height="502.4" clip-path="url(#clipMic1)"/>
+        <rect class="ph-cadre" x="240" y="12" width="760" height="502.4" rx="28"/>
+        <circle class="r-halo ph-anneau" cx="376.8" cy="107.8" r="34"/>
+        <circle class="r-halo" cx="376.8" cy="107.8" r="34" fill="none" stroke="#22D3EE" stroke-width="5"/>
+        <circle class="r-on" cx="376.8" cy="107.8" r="82" fill="none" stroke="#22D3EE" stroke-width="6"/>
+        <g class="r-cle" style="transform-origin:376.8px 107.8px">
+          <rect x="298.8" y="61.8" width="156" height="92" rx="22" fill="#3b2a5c" stroke="#FF7A1A" stroke-width="4"/>
+          <circle class="r-led" cx="320.8" cy="107.8" r="8" fill="#3b2a5c" stroke="#9a92b0" stroke-width="2"/>
+          <circle cx="362.8" cy="107.8" r="20" fill="#241a39" stroke="#C9C2D6" stroke-width="3"/>
+          <path d="M362.8 97.8 v8" stroke="#F4EEFF" stroke-width="3" stroke-linecap="round"/><path d="M354.3 102.8 a11 11 0 1 0 17 0" fill="none" stroke="#F4EEFF" stroke-width="3" stroke-linecap="round"/>
+          <text x="414.8" y="115.8" text-anchor="middle" font-family="Outfit,sans-serif" font-size="20" font-weight="800" fill="#F4EEFF">JBL</text>
         </g>
-        <g class="r-doigt">
-          <path d="M51 -40 V 40 a7 7 0 0 0 14 0 V -40 Z" fill="#F3C9A6" stroke="#C98E66" stroke-width="2"/>
-        </g>
+        <g class="r-doigt"><path d="M335.8 -40 V103.8 a27 27 0 0 0 54 0 V-40 Z" fill="#F3C9A6" stroke="#C98E66" stroke-width="3"/></g>
+        <text x="620" y="570.4" text-anchor="middle" font-family="Outfit,sans-serif" font-size="34" font-weight="800" fill="#FF7A1A">Prise micro = en haut à gauche</text>
       </svg>
     </div>
     <p class="expl">Les micros fonctionnent avec un <b>petit boîtier (le récepteur)</b>. Enfonce-le bien à fond dans la <b>prise jack ronde marquée d'un petit micro 🎤</b>, à l'arrière de l'enceinte (allumée), puis <b>appuie sur le bouton du boîtier</b> : son voyant s'allume, il est prêt.</p>
-    <p class="astuce">Où est la prise ? Sur la <b>320</b> et l'<b>Ultimate</b> : en <b>haut à gauche</b> du panneau des branchements. Sur la <b>710</b> : la prise micro <b>sous la molette GAIN 1</b>, à gauche du panneau arrière.</p>
+    <p class="astuce">Où est la prise ? Sur la <b>320</b> et l'<b>Ultimate</b> : en <b>haut à gauche</b> du panneau des branchements (sur la 320, le panneau est sous un <b>petit cache</b> à soulever). Sur la <b>710</b> : la prise micro <b>sous la molette GAIN 1</b>, à gauche du panneau arrière.</p>
     <p class="astuce">En livraison, on te le branche et on teste les micros avec toi : tu peux passer à l'étape 2.</p>
   </section>
 
@@ -229,49 +196,24 @@ p.expl b{color:var(--txt);font-weight:600}
     <p class="num">Étape 4 sur 5</p>
     <h1 id="t4">Règle <em>le son</em> de ta voix</h1>
     <div class="anim" aria-hidden="true">
-      <svg viewBox="0 0 340 226">
-        <!-- le micro -->
-        <circle cx="42" cy="70" r="21" fill="#2a2140" stroke="#3b2a5c" stroke-width="2.5"/>
-        <g stroke="#3b2a5c" stroke-width="1.6"><path d="M26 64 h32 M24 72 h36 M27 80 h30"/></g>
-        <rect x="34" y="90" width="16" height="78" rx="8" fill="#17102a" stroke="#3b2a5c" stroke-width="2"/>
-        <g fill="none" stroke-linecap="round" stroke-width="3" stroke="#22D3EE">
-          <path class="v-onde" d="M70 58 a14 14 0 0 1 0 24"/><path class="v-onde" d="M70 58 a14 14 0 0 1 0 24" style="animation-delay:.5s;stroke:#FF7A1A"/><path class="v-onde" d="M70 58 a14 14 0 0 1 0 24" style="animation-delay:1s;stroke:#8B5CF6"/>
+      <svg class="ph" viewBox="0 0 1000 592.4">
+        <defs><clipPath id="clipMic4"><rect x="240" y="12" width="760" height="502.4" rx="28"/></clipPath></defs>
+        <image class="ph-photo" href="images/guides/320-dos.webp" x="0" y="58.7" width="190" height="409.1"/>
+        <rect class="ph-zone" x="59" y="182.3" width="74.2" height="62.8" rx="10"/>
+        <path class="ph-trait" d="M133.2 182.3 L240 32 M133.2 245.1 L240 494.4"/>
+        <image class="ph-photo" href="images/guides/320-panneau.webp" x="240" y="12" width="760" height="502.4" clip-path="url(#clipMic4)"/>
+        <rect class="ph-cadre" x="240" y="12" width="760" height="502.4" rx="28"/>
+        <g class="">
+          <rect x="298.8" y="61.8" width="156" height="92" rx="22" fill="#3b2a5c" stroke="#FF7A1A" stroke-width="4"/>
+          <circle class="" cx="320.8" cy="107.8" r="8" fill="#22D3EE" stroke="#9a92b0" stroke-width="2"/>
+          <circle cx="362.8" cy="107.8" r="20" fill="#241a39" stroke="#C9C2D6" stroke-width="3"/>
+          <path d="M362.8 97.8 v8" stroke="#F4EEFF" stroke-width="3" stroke-linecap="round"/><path d="M354.3 102.8 a11 11 0 1 0 17 0" fill="none" stroke="#F4EEFF" stroke-width="3" stroke-linecap="round"/>
+          <text x="414.8" y="115.8" text-anchor="middle" font-family="Outfit,sans-serif" font-size="20" font-weight="800" fill="#F4EEFF">JBL</text>
         </g>
-        <!-- bulle de zoom : le panneau des branchements -->
-        <rect x="100" y="8" width="232" height="150" rx="18" fill="#17102a" stroke="#FF7A1A" stroke-width="2"/>
-        <g stroke="#241a39" stroke-width="2"><path d="M106 15 H326 M106 151 H326"/></g>
-        <rect x="114" y="20" width="204" height="126" rx="14" fill="#0e0a18" stroke="#6b6280" stroke-width="2.5"/>
-        <!-- prise micro (en haut à gauche) -->
-                <circle cx="142" cy="50" r="14" fill="#241a39" stroke="#C9C2D6" stroke-width="3"/>
-        <circle cx="142" cy="50" r="6" fill="#050309"/>
-        <g fill="none" stroke="#FF7A1A" stroke-width="1.8" stroke-linecap="round"><rect x="139" y="72" width="6" height="10" rx="3"/><path d="M136 79 a6 6 0 0 0 12 0 M142 85 v3"/></g>
-        <!-- USB et AUX IN -->
-        <rect x="182" y="40" width="24" height="10" rx="2" fill="#050309" stroke="#B9AECF" stroke-width="1.5"/>
-        <text x="194" y="63" text-anchor="middle" font-size="7.5" font-weight="700" fill="#7d7296" font-family="Outfit,sans-serif">USB</text>
-        <circle cx="234" cy="45" r="6" fill="#050309" stroke="#B9AECF" stroke-width="1.5"/>
-        <text x="234" y="63" text-anchor="middle" font-size="7.5" font-weight="700" fill="#7d7296" font-family="Outfit,sans-serif">AUX IN</text>
-        <!-- 2e prise (micro / guitare) -->
-        <circle cx="290" cy="50" r="14" fill="#241a39" stroke="#8e86a3" stroke-width="3"/>
-        <circle cx="290" cy="50" r="6" fill="#050309"/>
-        <g fill="none" stroke="#7d7296" stroke-width="1.6" stroke-linecap="round"><rect x="281" y="72" width="5" height="9" rx="2.5"/><path d="M279 78 a4.5 4.5 0 0 0 9 0"/><path d="M296 82 l5 -9"/><circle cx="295" cy="83" r="2.6"/></g>
-        <!-- le nom (traits gris) -->
-        <rect x="182" y="88" width="70" height="4" rx="2" fill="#3b2a5c"/><rect x="196" y="96" width="42" height="3" rx="1.5" fill="#3b2a5c"/>
-        <!-- en bas : GAIN 1, DAISY CHAIN, GAIN 2 -->
-        <circle class="v-halo" cx="142" cy="116" r="15" fill="none" stroke="#22D3EE" stroke-width="2.5"/><circle cx="142" cy="116" r="10" fill="#0e0a18" stroke="#C9C2D6" stroke-width="2"/><g class="v-bouton"><circle cx="142" cy="116" r="7.5" fill="#241a39"/><rect x="140.6" y="109" width="2.8" height="6" rx="1.4" fill="#FF7A1A"/></g>
-        <text x="142" y="141" text-anchor="middle" font-size="8" font-weight="800" fill="#FF7A1A" font-family="Outfit,sans-serif">GAIN 1</text>
-        <circle cx="205" cy="118" r="5" fill="#050309" stroke="#8e86a3" stroke-width="1.5"/><circle cx="229" cy="118" r="5" fill="#050309" stroke="#8e86a3" stroke-width="1.5"/>
-        <text x="205" y="139" text-anchor="middle" font-size="7" font-weight="700" fill="#7d7296" font-family="Outfit,sans-serif">IN</text>
-        <text x="229" y="139" text-anchor="middle" font-size="7" font-weight="700" fill="#7d7296" font-family="Outfit,sans-serif">OUT</text>
-        <rect x="270" y="112" width="8" height="12" rx="2" fill="#241a39" stroke="#8e86a3" stroke-width="1.2"/><rect x="271.5" y="113.5" width="5" height="5" rx="1" fill="#B9AECF"/>
-        <circle cx="296" cy="118" r="7" fill="#241a39" stroke="#B9AECF" stroke-width="1.5"/><path d="M296 118 l3.5 -4" stroke="#FF7A1A" stroke-width="2" stroke-linecap="round"/>
-        <text x="288" y="139" text-anchor="middle" font-size="7" font-weight="700" fill="#7d7296" font-family="Outfit,sans-serif">GAIN 2</text>
-        <!-- la fiche du boîtier, déjà branchée -->
-        <rect x="100" y="45" width="28" height="10" rx="2" fill="#C9C2D6"/><path d="M120 45 v10" stroke="#5b5270" stroke-width="2"/><rect x="125" y="46.5" width="15" height="7" rx="3.5" fill="#E7E2F0"/>
-        <!-- légende -->
-        <text x="216" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#B9AECF" font-family="Outfit,sans-serif">Arrière de la PartyBox 320</text>
-        <text x="216" y="193" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FF7A1A" font-family="Outfit,sans-serif">GAIN = volume du micro</text>
-        <circle cx="104" cy="214" r="6" fill="#0e0a18" stroke="#6b6280" stroke-width="1.5"/><path d="M104 214 v-4" stroke="#F4EEFF" stroke-width="1.5" stroke-linecap="round"/>
-        <text x="116" y="218" font-size="10" font-weight="700" fill="#8e86a3" font-family="Outfit,sans-serif">ECHO (écho karaoké) : sur le dessus</text>
+        <circle class="ph-anneau" cx="379.2" cy="406" r="30"/>
+        <circle class="ph-cible" cx="379.2" cy="406" r="30"/>
+        <g class="v-fleche" style="transform-origin:379.2px 406px"><path d="M333.2 384 A51 51 0 0 1 425.2 384" fill="none" stroke="#FF7A1A" stroke-width="7" stroke-linecap="round"/><path d="M425.2 384 l-20 -6 M425.2 384 l2 -21" stroke="#FF7A1A" stroke-width="7" stroke-linecap="round"/></g>
+        <text x="620" y="570.4" text-anchor="middle" font-family="Outfit,sans-serif" font-size="34" font-weight="800" fill="#FF7A1A">GAIN 1 = volume du micro</text>
       </svg>
     </div>
     <div class="liste">

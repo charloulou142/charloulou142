@@ -59,16 +59,23 @@ p.expl b{color:var(--txt);font-weight:600}
 .aide a{color:var(--cy);font-weight:600;text-decoration:none}
 .lien-lum{display:block;text-align:center;font-weight:700;color:var(--cy);text-decoration:none;padding:6px}
 
-/* ===== commun : deux enceintes ===== */
-.d-lien{stroke-dasharray:10 8;animation:dlien 1s linear infinite}
-@keyframes dlien{to{stroke-dashoffset:-18}}
+/* ===== Photos officielles JBL + repères (cercle cyan, doigt) : le SVG a le même repère que les photos, donc les repères restent pile sur le bouton à toutes les tailles ===== */
+.anim svg.ph{max-width:640px;max-height:none}
+.ph-cadre{fill:none;stroke:#FF7A1A;stroke-width:4}
+.ph-zone{fill:none;stroke:#22D3EE;stroke-width:4;stroke-dasharray:10 7}
+.ph-trait{fill:none;stroke:#22D3EE;stroke-width:2.5;stroke-dasharray:6 6;opacity:.75}
+.ph-cible{fill:none;stroke:#22D3EE;stroke-width:5}
+.ph-flash{fill:#22D3EE;opacity:0}
+.ph-anneau{fill:none;stroke:#22D3EE;stroke-width:5;transform-box:fill-box;transform-origin:center;animation:phanneau 1.4s ease-out infinite}
+@keyframes phanneau{0%{transform:scale(.9);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+.ph-doigt path:first-child{fill:#F3C9A6;stroke:#C98E66;stroke-width:3}
 /* ===== Ce qui dépend de l'enceinte choisie (classe enc-710 / enc-320 / enc-ult / enc-aura sur <body>) ===== */
 body:not(.enc-710) .si-710,body:not(.enc-320) .si-320,body:not(.enc-ult) .si-ult,body:not(.enc-aura) .si-aura{display:none!important}
 /* ===== Étape 1 : quelle enceinte ? ===== */
 .choix-enc{display:grid;gap:10px}
 .ce{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px 10px 10px;color:var(--txt);font:inherit;cursor:pointer;min-height:86px;transition:border-color .2s,background .2s,transform .12s}
 .ce:active{transform:scale(.98)}
-.ce svg{flex:0 0 62px;width:62px;height:72px;display:block;border-radius:12px;background:var(--bg2)}
+.ce img{flex:0 0 62px;width:62px;height:72px;display:block;border-radius:12px;background:var(--bg2);object-fit:contain;padding:4px}
 .ce .ce-t{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
 .ce .ce-nom{font-weight:800;font-size:19px;line-height:1.15}
 .ce .ce-info{font-size:14.5px;color:var(--mut);line-height:1.3}
@@ -88,22 +95,21 @@ button.lien-lum{width:100%;background:none;border:0;font:700 17px Outfit,system-
 .p-onde{opacity:0;animation:ponde 1.8s ease-out infinite}
 @keyframes ponde{0%{opacity:0;transform:translateX(0)}20%{opacity:1}100%{opacity:0;transform:translateX(70px)}}
 .p-barre{opacity:.25}
-/* ===== Étape 3 : appuyer sur A puis sur B ===== */
-.a-doigt{animation:adoigt 5s cubic-bezier(.5,0,.3,1) infinite}
-@keyframes adoigt{0%,6%{transform:translate(0,-70px);opacity:0}16%,24%{transform:translate(0,0);opacity:1}32%{transform:translate(0,-40px);opacity:1}42%{transform:translate(var(--dx,150px),-40px);opacity:1}50%,58%{transform:translate(var(--dx,150px),0);opacity:1}68%,100%{transform:translate(var(--dx,150px),-70px);opacity:0}}
-.a-btnA{animation:abtnA 5s infinite}
-@keyframes abtnA{0%,18%{fill:#2a2140}20%,100%{fill:var(--c,#22D3EE)}}
-.a-btnB{animation:abtnB 5s infinite}
-@keyframes abtnB{0%,52%{fill:#2a2140}54%,100%{fill:var(--c,#22D3EE)}}
-.a-btnZ{animation:abtnZ 5s infinite}
-@keyframes abtnZ{0%,18%{fill:#2a2140}20%,36%{fill:var(--c,#22D3EE)}38%,52%{fill:#2a2140}54%,100%{fill:var(--c,#22D3EE)}}
-.a-lien{opacity:0;stroke-dasharray:10 8;animation:alien 5s infinite,dlien 1s linear infinite}
-@keyframes alien{0%,60%{opacity:0}66%,96%{opacity:1}100%{opacity:0}}
-.a-note{opacity:0;animation:alien 5s infinite}
-.a-hp{transform-box:fill-box;transform-origin:center;animation:ahp 5s infinite}
-@keyframes ahp{0%,64%{transform:scale(1)}68%,72%,76%,80%,84%,88%,92%{transform:scale(1.12)}70%,74%,78%,82%,86%,90%{transform:scale(.94)}100%{transform:scale(1)}}
+/* ===== Étape 3 : appuyer sur l'enceinte principale, puis sur la 2e (7 s en boucle) ===== */
+.ph-doigt{animation:phdoigt 7s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes phdoigt{0%,6%{transform:translateY(-300px);opacity:0}16%{transform:translateY(-12px);opacity:1}19%,27%{transform:translateY(0);opacity:1}35%,46%{transform:translateY(-300px);opacity:0}56%{transform:translateY(-12px);opacity:1}59%,67%{transform:translateY(0);opacity:1}75%,100%{transform:translateY(-300px);opacity:0}}
+.ph-flash{animation:phflash 7s infinite}
+@keyframes phflash{0%,19%{opacity:0}21%,30%{opacity:.55}36%,59%{opacity:0}61%,70%{opacity:.55}76%,96%{opacity:.35}100%{opacity:0}}
+.ph-photo{animation:phphoto 7s infinite}
+@keyframes phphoto{0%,38%{opacity:1}42%{opacity:.2}47%,100%{opacity:1}}
+.ph-l1{animation:phl1 7s infinite}
+@keyframes phl1{0%,40%{opacity:1}42%,100%{opacity:0}}
+.ph-l2{opacity:0;animation:phl2 7s infinite}
+@keyframes phl2{0%,40%{opacity:0}42%,72%{opacity:1}74%,100%{opacity:0}}
+.ph-l3{opacity:0;animation:phl3 7s infinite}
+@keyframes phl3{0%,72%{opacity:0}75%,97%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
-  .a-lien,.p-onde,.a-note{opacity:1}.a-doigt{opacity:0}.a-btnA,.a-btnB,.a-btnZ{fill:var(--c,#22D3EE)}}
+  .p-onde,.ph-l3{opacity:1}.ph-l1,.ph-l2,.ph-doigt,.ph-anneau{opacity:0}.ph-flash{opacity:.35}}
 </style>
 </head>
 <body>
@@ -121,32 +127,17 @@ button.lien-lum{width:100%;background:none;border:0;font:700 17px Outfit,system-
     <p class="expl">Touche ton enceinte : on te montre <b>le bon bouton</b> pour relier les deux.</p>
     <div class="choix-enc" role="group" aria-label="Ton enceinte">
       <button class="ce" type="button" data-enc="710" aria-pressed="false">
-        <svg viewBox="0 0 64 84" aria-hidden="true">
-          <rect x="22" y="5" width="20" height="10" rx="5" fill="none" stroke="#3b2a5c" stroke-width="3.5"/>
-          <rect x="10" y="13" width="44" height="66" rx="9" fill="#17102a" stroke="#FF7A1A" stroke-width="2"/>
-          <circle cx="32" cy="34" r="12" fill="#0e0a18" stroke="#FF7A1A" stroke-opacity=".55" stroke-width="1.5"/><circle cx="32" cy="34" r="5" fill="#3b2a5c"/>
-          <circle cx="32" cy="62" r="10" fill="#0e0a18" stroke="#22D3EE" stroke-opacity=".55" stroke-width="1.5"/><circle cx="32" cy="62" r="4" fill="#3b2a5c"/>
-        </svg>
+        <img src="images/partybox-710.webp" width="257" height="520" alt="" decoding="async">
         <span class="ce-t"><span class="ce-nom">PartyBox 710</span><span class="ce-info">Grande enceinte, sur prise</span></span>
         <span class="ce-fl" aria-hidden="true">›</span>
       </button>
       <button class="ce" type="button" data-enc="320" aria-pressed="false">
-        <svg viewBox="0 0 64 84" aria-hidden="true">
-          <rect x="23" y="20" width="18" height="9" rx="4.5" fill="none" stroke="#3b2a5c" stroke-width="3.5"/>
-          <rect x="13" y="27" width="38" height="52" rx="9" fill="#17102a" stroke="#FF7A1A" stroke-width="2"/>
-          <circle cx="32" cy="38" r="4" fill="#0e0a18"/>
-          <circle cx="32" cy="60" r="12" fill="#0e0a18" stroke="#8B5CF6" stroke-opacity=".6" stroke-width="1.5"/><circle cx="32" cy="60" r="5" fill="#3b2a5c"/>
-        </svg>
+        <img src="images/partybox-stage-320.webp" width="289" height="520" alt="" decoding="async">
         <span class="ce-t"><span class="ce-nom">PartyBox 320</span><span class="ce-info">La plus petite, sur batterie</span></span>
         <span class="ce-fl" aria-hidden="true">›</span>
       </button>
       <button class="ce" type="button" data-enc="ult" aria-pressed="false">
-        <svg viewBox="0 0 64 84" aria-hidden="true">
-          <rect x="5" y="5" width="54" height="70" rx="10" fill="#17102a" stroke="#FF7A1A" stroke-width="2"/>
-          <circle cx="32" cy="28" r="15" fill="#0e0a18" stroke="#8B5CF6" stroke-opacity=".6" stroke-width="1.5"/><circle cx="32" cy="28" r="6" fill="#3b2a5c"/>
-          <circle cx="32" cy="57" r="12" fill="#0e0a18" stroke="#22D3EE" stroke-opacity=".55" stroke-width="1.5"/><circle cx="32" cy="57" r="5" fill="#3b2a5c"/>
-          <circle cx="15" cy="78" r="4" fill="#3b2a5c"/><circle cx="49" cy="78" r="4" fill="#3b2a5c"/>
-        </svg>
+        <img src="images/partybox-ultimate.webp" width="238" height="520" alt="" decoding="async">
         <span class="ce-t"><span class="ce-nom">PartyBox Ultimate</span><span class="ce-info">La plus grosse, sur prise</span></span>
         <span class="ce-fl" aria-hidden="true">›</span>
       </button>
@@ -180,58 +171,24 @@ button.lien-lum{width:100%;background:none;border:0;font:700 17px Outfit,system-
   <section class="etape" aria-labelledby="t3">
     <p class="num">Étape 3 sur 4 · <span class="si-710">PartyBox 710</span><span class="si-320">PartyBox 320</span><span class="si-ult">PartyBox Ultimate</span></p>
 
-    <!-- 3a : PartyBox 710 → bouton rond TWS, derrière (vue de dos d'après la photo du vrai dos) -->
+    <!-- 3a : PartyBox 710 → bouton rond TWS, derrière (photo officielle JBL : dos + zoom sur le panneau des prises) -->
     <h1 id="t3" class="si-710">Le bouton rond <em>TWS</em>, derrière</h1>
     <div class="anim si-710" aria-hidden="true">
-      <svg viewBox="0 0 320 306" style="--c:#22D3EE;--dx:196px">
-        <defs>
-          <pattern id="ray" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.3" height="3" fill="#57506a"/></pattern>
-          <!-- ===== VUE DE DOS DE LA PARTYBOX 710 (repère 100 × 270, coin haut gauche = 0,0) =====
-               Posée en (12,10) pour la principale et (208,10) pour la 2e ; le contour prend la couleur « color » du <use>.
-               Bouton TWS : (50,147) dans ce repère = (62,157) et (258,157) sur l'image (dessiné à part pour l'animation). -->
-          <g id="dos710">
-            <rect x="-4" y="20" width="9" height="34" rx="4.5" fill="#FF6A13"/><rect x="95" y="20" width="9" height="34" rx="4.5" fill="#FF6A13"/>
-            <rect x="0" y="6" width="100" height="264" rx="24" fill="#131019" stroke="currentColor" stroke-width="2.5"/>
-            <rect x="8" y="8" width="84" height="8" rx="4" fill="#0a080e"/>
-            <path d="M21 24 H79 Q90 24 89 35 L85 82 Q84 93 73 93 H27 Q16 93 15 82 L11 35 Q10 24 21 24 Z" fill="#2a2633"/>
-            <path d="M37 32 H63 L53 52 H47 Z" fill="url(#ray)"/>
-            <circle cx="50" cy="71" r="12" fill="url(#ray)"/>
-            <rect x="9" y="100" width="82" height="122" rx="12" fill="#1a1722"/>
-            <rect x="15" y="106" width="70" height="82" rx="7" fill="#0b0a0f" stroke="#4a4552" stroke-width="1.2"/>
-            <g font-family="Outfit,sans-serif" font-size="4.4" font-weight="700" fill="#8b84a0" text-anchor="middle"><text x="26" y="114">GAIN 1</text><text x="74" y="114">GAIN 2</text><text x="50" y="185">DAISY CHAIN</text></g>
-            <circle cx="26" cy="126" r="7" fill="#050407" stroke="#5a5466" stroke-width="1.2"/><rect x="25.2" y="119.5" width="1.6" height="4" rx=".8" fill="#FF6A13"/>
-            <circle cx="74" cy="126" r="7" fill="#050407" stroke="#5a5466" stroke-width="1.2"/><rect x="73.2" y="119.5" width="1.6" height="4" rx=".8" fill="#FF6A13"/>
-            <circle cx="26" cy="150" r="5.5" fill="#050407" stroke="#77708a" stroke-width="1.2"/><circle cx="26" cy="150" r="2" fill="#2a2633"/>
-            <circle cx="74" cy="150" r="5.5" fill="#050407" stroke="#77708a" stroke-width="1.2"/><circle cx="74" cy="150" r="2" fill="#2a2633"/>
-            <rect x="39" y="116" width="22" height="46" rx="3" fill="none" stroke="#4a4552" stroke-width="1"/>
-            <rect x="44" y="120" width="12" height="4.5" rx="1" fill="#2a2633" stroke="#77708a" stroke-width=".8"/>
-            <circle cx="50" cy="132" r="3.2" fill="#050407" stroke="#77708a" stroke-width="1"/>
-            <text x="50" y="160" text-anchor="middle" font-family="Outfit,sans-serif" font-size="5" font-weight="800" fill="#d9d3e8">TWS</text>
-            <circle cx="45" cy="175" r="3" fill="#050407" stroke="#77708a" stroke-width="1"/><circle cx="55" cy="175" r="3" fill="#050407" stroke="#77708a" stroke-width="1"/>
-            <rect x="69" y="172" width="9" height="6" rx="1.5" fill="#2a2633" stroke="#77708a" stroke-width=".8"/>
-            <rect x="22" y="195" width="56" height="20" rx="5" fill="#2a2633"/><rect x="47" y="197.5" width="6" height="4" rx="1" fill="#FF6A13"/>
-            <g stroke="#57506a" stroke-width="1.4" stroke-linecap="round"><path d="M30 206 H70 M34 210.5 H66"/></g>
-            <rect x="26" y="232" width="48" height="22" rx="11" fill="#2a2633"/>
-          </g>
-          <!-- ===== fin de la vue de dos ===== -->
-          <g id="tws2"><rect x="-4.3" y="-3" width="3.4" height="6" rx="1" fill="#fff"/><rect x="0.9" y="-3" width="3.4" height="6" rx="1" fill="#fff"/></g>
-        </defs>
-        <use href="#dos710" x="12" y="10" style="color:#FF7A1A"/>
-        <use href="#dos710" x="208" y="10" style="color:#4a3e66"/>
-        <!-- Bouton TWS ROND au centre du panneau de prises (principale puis 2e) -->
-        <circle class="a-btnA" cx="62" cy="157" r="6" fill="#2a2140" stroke="#9a92b0" stroke-width="1.2"/><use href="#tws2" x="62" y="157"/>
-        <circle class="a-btnB" cx="258" cy="157" r="6" fill="#2a2140" stroke="#9a92b0" stroke-width="1.2"/><use href="#tws2" x="258" y="157"/>
-        <!-- Loupe sur le bouton TWS -->
-        <g fill="none" stroke="#22D3EE" stroke-width="1.6" stroke-dasharray="2.5 2"><circle cx="62" cy="157" r="9.5"/><circle cx="258" cy="157" r="9.5"/></g>
-        <circle cx="160" cy="157" r="38" fill="#0b0a0f" stroke="#22D3EE" stroke-width="2.5"/>
-        <circle class="a-btnZ" cx="160" cy="150" r="17" fill="#2a2140" stroke="#9a92b0" stroke-width="2"/>
-        <g transform="translate(160 150) scale(2.6)"><use href="#tws2"/></g>
-        <text x="160" y="182" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" font-weight="800" fill="#fff">TWS</text>
-        <text x="62" y="298" text-anchor="middle" font-size="12" font-weight="800" fill="#FF7A1A" font-family="Outfit,sans-serif">Principale</text>
-        <text x="258" y="298" text-anchor="middle" font-size="12" font-weight="800" fill="#B9AECF" font-family="Outfit,sans-serif">2e enceinte</text>
-        <path class="a-lien" d="M116 262 C 140 240, 180 240, 204 262" fill="none" stroke="#22D3EE" stroke-width="4" stroke-linecap="round"/>
-        <g class="a-note" font-family="Outfit,sans-serif" font-size="20" font-weight="800"><text x="138" y="104" fill="#FF7A1A">♪</text><text x="166" y="100" fill="#22D3EE">♫</text></g>
-        <g class="a-doigt"><path d="M55 -80 V 150 a7 7 0 0 0 14 0 V -80 Z" fill="#F3C9A6" stroke="#C98E66" stroke-width="2"/></g>
+      <svg class="ph si-710" viewBox="0 0 1000 563">
+        <defs><clipPath id="clip710"><rect x="300" y="12" width="700" height="441" rx="28"/></clipPath></defs>
+        <image class="ph-photo" href="images/guides/710-dos.webp" x="0" y="51.5" width="270" height="361.9"/>
+        <rect class="ph-zone" x="76.9" y="220.5" width="122.5" height="80.2" rx="10"/>
+        <path class="ph-trait" d="M199.4 220.5 L300 32 M199.4 300.7 L300 433"/>
+        <image class="ph-photo" href="images/guides/710-panneau.webp" x="300" y="12" width="700" height="441" clip-path="url(#clip710)"/>
+        <rect class="ph-cadre" x="300" y="12" width="700" height="441" rx="28"/>
+        <circle class="ph-flash" cx="633.3" cy="222" r="34"/>
+        <circle class="ph-anneau" cx="633.3" cy="222" r="34"/>
+        <circle class="ph-cible" cx="633.3" cy="222" r="34"/>
+        <g class="ph-l3" font-family="Outfit,sans-serif" font-size="56" font-weight="800"><text x="513.3" y="162" fill="#FF7A1A">♪</text><text x="713.3" y="142" fill="#22D3EE">♫</text></g>
+        <g class="ph-doigt"><path d="M606.3 -40 V218 a27 27 0 0 0 54 0 V-40 Z"/><path d="M618.3 208 q15 9 30 0" fill="none" stroke="#C98E66" stroke-width="2.5" opacity=".6"/></g>
+        <g class="ph-l1"><rect x="420" y="473" width="460" height="68" rx="34" fill="#2a1608" stroke="#FF7A1A" stroke-width="3"/><text x="650" y="520" text-anchor="middle" font-family="Outfit,sans-serif" font-size="38" font-weight="800" fill="#FF7A1A">1. Enceinte principale</text></g>
+        <g class="ph-l2"><rect x="420" y="473" width="460" height="68" rx="34" fill="#1d1433" stroke="#C4B5FD" stroke-width="3"/><text x="650" y="520" text-anchor="middle" font-family="Outfit,sans-serif" font-size="38" font-weight="800" fill="#C4B5FD">2. 2e enceinte</text></g>
+        <g class="ph-l3"><rect x="420" y="473" width="460" height="68" rx="34" fill="#0c2416" stroke="#4ADE80" stroke-width="3"/><text x="650" y="520" text-anchor="middle" font-family="Outfit,sans-serif" font-size="38" font-weight="800" fill="#4ADE80">Reliées ✓</text></g>
       </svg>
     </div>
     <div class="liste si-710">
@@ -240,75 +197,42 @@ button.lien-lum{width:100%;background:none;border:0;font:700 17px Outfit,system-
       <div><span class="ic">3</span><span>Attends quelques secondes : quand elles sont reliées, <b>la musique sort des deux</b>.</span></div>
     </div>
 
-    <!-- 3b : PartyBox 320 / Ultimate → touche Auracast (triangle), sur le dessus (vues de dessus d'après les photos) -->
+    <!-- 3b : PartyBox 320 / Ultimate → touche Auracast (triangle), sur le dessus (photos officielles JBL : dessus + zoom sur la barre) -->
     <h1 class="si-aura">Le triangle <em>Auracast</em>, sur le dessus</h1>
-    <div class="anim si-aura" aria-hidden="true">
-      <svg viewBox="0 0 320 206" style="--c:#8B5CF6;--dx:196px">
-        <defs>
-          <!-- ===== VUES DE DESSUS (repère 100 × 140, coin haut gauche = 0,0) ; touche Auracast (triangle) en (50,95) =====
-               Posées en (12,40) et (208,40) : triangle = (62,135) et (258,135) sur l'image. -->
-          <g id="tri"><path d="M0 -2.6 L2.6 2 H-2.6 Z" fill="none" stroke="#fff" stroke-width=".9" stroke-linejoin="round"/></g>
-          <g id="dessusBase">
-            <rect x="26" y="1" width="48" height="15" rx="7.5" fill="#131019" stroke="#3b3546" stroke-width="1.5"/>
-            <rect x="30" y="3" width="40" height="4.5" rx="2.2" fill="#FF6A13"/>
-            <ellipse cx="50" cy="11" rx="5" ry="2.4" fill="none" stroke="#FF6A13" stroke-width="1"/>
-            <path d="M24 19 Q50 12 76 19 Q99 27 98 70 L96 118 Q95 137 76 139 H24 Q5 137 4 118 L2 70 Q1 27 24 19 Z" fill="#131019" stroke="currentColor" stroke-width="2.5"/>
-            <rect x="46" y="20" width="8" height="1.6" rx=".8" fill="#FF6A13"/>
-            <rect x="11" y="26" width="78" height="104" rx="15" fill="#25222c"/>
-            <rect x="15" y="31" width="70" height="20" rx="6" fill="none" stroke="#4a4552" stroke-width="1"/>
-            <g fill="#0b0a0f" stroke="#5a5466" stroke-width="1"><circle cx="24" cy="41" r="5.2"/><circle cx="41" cy="41" r="5.2"/><circle cx="59" cy="41" r="5.2"/><circle cx="76" cy="41" r="5.2"/></g>
-            <rect x="44" y="104" width="12" height="1.2" rx=".6" fill="#e8e3f2"/>
-            <circle cx="50" cy="114" r="5" fill="#0b0a0f" stroke="#5a5466" stroke-width="1"/>
-            <path d="M48 111.8 A3 3 0 1 0 52 111.8 M50 110.4 V113.6" fill="none" stroke="#fff" stroke-width=".9" stroke-linecap="round"/>
-          </g>
-          <g id="dessus320">
-            <use href="#dessusBase"/>
-            <rect x="34" y="58" width="32" height="10" rx="4" fill="#0b0a0f"/>
-            <circle cx="41" cy="63" r="2.3" fill="#3B82F6"/><circle cx="50" cy="63" r="2.3" fill="#8B5CF6"/><circle cx="59" cy="63" r="2.3" fill="#22C55E"/>
-            <circle cx="25" cy="94" r="11.5" fill="#0b0a0f" stroke="#5a5466" stroke-width="1.2"/><path d="M25 89 V99 M20.7 91.5 L29.3 96.5 M20.7 96.5 L29.3 91.5" stroke="#fff" stroke-width="1" stroke-linecap="round"/>
-            <circle cx="75" cy="94" r="11.5" fill="#0b0a0f" stroke="#5a5466" stroke-width="1.2"/><path d="M72.5 89.5 L79 94 L72.5 98.5 Z" fill="none" stroke="#fff" stroke-width="1" stroke-linejoin="round"/>
-            <rect x="39" y="90" width="22" height="10" rx="3" fill="#0b0a0f" stroke="#4a4552" stroke-width=".8"/>
-            <text x="43" y="96.8" text-anchor="middle" font-size="5.5" font-weight="800" fill="#fff" font-family="Outfit,sans-serif">ᛒ</text>
-            <text x="57" y="96.4" text-anchor="middle" font-size="3" font-weight="800" fill="#fff" font-family="Outfit,sans-serif">BB</text>
-          </g>
-          <g id="dessusUlt">
-            <use href="#dessusBase"/>
-            <rect x="31" y="56" width="11" height="13" rx="3" fill="#FF7A1A"/><rect x="44.5" y="56" width="11" height="13" rx="3" fill="#FACC15"/><rect x="58" y="56" width="11" height="13" rx="3" fill="#EC4899"/>
-            <circle cx="22" cy="94" r="10.5" fill="#0b0a0f" stroke="#5a5466" stroke-width="1.2"/><path d="M22 89.5 V98.5 M18.1 91.7 L25.9 96.3 M18.1 96.3 L25.9 91.7" stroke="#fff" stroke-width="1" stroke-linecap="round"/>
-            <circle cx="79" cy="94" r="10.5" fill="#0b0a0f" stroke="#5a5466" stroke-width="1.2"/><path d="M76.5 89.8 L82.5 94 L76.5 98.2 Z" fill="none" stroke="#fff" stroke-width="1" stroke-linejoin="round"/>
-            <rect x="37" y="90" width="31" height="10" rx="3" fill="#0b0a0f" stroke="#4a4552" stroke-width=".8"/>
-            <text x="42.5" y="96.8" text-anchor="middle" font-size="5.5" font-weight="800" fill="#fff" font-family="Outfit,sans-serif">ᛒ</text>
-            <text x="57" y="96.8" text-anchor="middle" font-size="5" fill="#fff" font-family="Outfit,sans-serif">♥</text>
-            <text x="64" y="96.4" text-anchor="middle" font-size="3" font-weight="800" fill="#fff" font-family="Outfit,sans-serif">BB</text>
-          </g>
-          <!-- ===== fin des vues de dessus ===== -->
-        </defs>
-        <g class="si-320"><use href="#dessus320" x="12" y="40" style="color:#FF7A1A"/><use href="#dessus320" x="208" y="40" style="color:#4a3e66"/></g>
-        <g class="si-ult"><use href="#dessusUlt" x="12" y="40" style="color:#FF7A1A"/><use href="#dessusUlt" x="208" y="40" style="color:#4a3e66"/></g>
-        <!-- Touche Auracast (triangle), principale puis 2e -->
-        <rect class="a-btnA" x="58" y="131" width="8" height="8" rx="2" fill="#2a2140"/><use href="#tri" transform="translate(62 135)"/>
-        <rect class="a-btnB" x="254" y="131" width="8" height="8" rx="2" fill="#2a2140"/><use href="#tri" transform="translate(258 135)"/>
-        <!-- Loupe sur la barre Bluetooth / Auracast / Bass Boost -->
-        <g fill="none" stroke="#A78BFA" stroke-width="1.6" stroke-dasharray="2.5 2"><circle cx="62" cy="135" r="7.5"/><circle cx="258" cy="135" r="7.5"/></g>
-        <circle cx="160" cy="135" r="42" fill="#0b0a0f" stroke="#8B5CF6" stroke-width="2.5"/>
-        <g class="si-320">
-          <rect x="122" y="121" width="76" height="26" rx="7" fill="#1a1722" stroke="#4a4552" stroke-width="1.2"/>
-          <text x="134" y="140" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Outfit,sans-serif">ᛒ</text>
-          <text x="186" y="133" text-anchor="middle" font-size="5.5" font-weight="800" fill="#cfc8e0" font-family="Outfit,sans-serif">BASS</text><text x="186" y="140.5" text-anchor="middle" font-size="5.5" font-weight="800" fill="#cfc8e0" font-family="Outfit,sans-serif">BOOST</text>
-        </g>
-        <g class="si-ult">
-          <rect x="122" y="121" width="76" height="26" rx="7" fill="#1a1722" stroke="#4a4552" stroke-width="1.2"/>
-          <text x="134" y="140" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Outfit,sans-serif">ᛒ</text>
-          <text x="186" y="139.5" text-anchor="middle" font-size="13" fill="#fff" font-family="Outfit,sans-serif">♥</text>
-        </g>
-        <rect class="a-btnZ" x="147" y="122" width="26" height="24" rx="6" fill="#2a2140" stroke="#9a92b0" stroke-width="1.5"/>
-        <g transform="translate(160 134.5) scale(3.6)"><use href="#tri"/></g>
-        <text x="160" y="164" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" font-weight="800" fill="#fff">Auracast</text>
-        <text x="62" y="198" text-anchor="middle" font-size="12" font-weight="800" fill="#FF7A1A" font-family="Outfit,sans-serif">Principale</text>
-        <text x="258" y="198" text-anchor="middle" font-size="12" font-weight="800" fill="#B9AECF" font-family="Outfit,sans-serif">2e enceinte</text>
-        <path class="a-lien" d="M96 40 C 130 8, 190 8, 224 40" fill="none" stroke="#8B5CF6" stroke-width="4" stroke-linecap="round"/>
-        <g class="a-note" font-family="Outfit,sans-serif" font-size="20" font-weight="800"><text x="20" y="30" fill="#FF7A1A">♪</text><text x="284" y="30" fill="#22D3EE">♫</text></g>
-        <g class="a-doigt"><path d="M55 -80 V 128 a7 7 0 0 0 14 0 V -80 Z" fill="#F3C9A6" stroke="#C98E66" stroke-width="2"/></g>
+    <div class="anim si-320" aria-hidden="true">
+      <svg class="ph si-320" viewBox="0 0 1000 517.9">
+        <defs><clipPath id="clip320"><rect x="300" y="12" width="700" height="395.9" rx="28"/></clipPath></defs>
+        <image class="ph-photo" href="images/guides/320-dessus.webp" x="0" y="59.5" width="270" height="300.9"/>
+        <rect class="ph-zone" x="73.6" y="226.5" width="124.2" height="73.8" rx="10"/>
+        <path class="ph-trait" d="M197.8 226.5 L300 32 M197.8 300.2 L300 387.9"/>
+        <image class="ph-photo" href="images/guides/320-barre.webp" x="300" y="12" width="700" height="395.9" clip-path="url(#clip320)"/>
+        <rect class="ph-cadre" x="300" y="12" width="700" height="395.9" rx="28"/>
+        <circle class="ph-flash" cx="647.4" cy="231.3" r="34"/>
+        <circle class="ph-anneau" cx="647.4" cy="231.3" r="34"/>
+        <circle class="ph-cible" cx="647.4" cy="231.3" r="34"/>
+        <g class="ph-l3" font-family="Outfit,sans-serif" font-size="56" font-weight="800"><text x="527.4" y="171.3" fill="#FF7A1A">♪</text><text x="727.4" y="151.3" fill="#22D3EE">♫</text></g>
+        <g class="ph-doigt"><path d="M620.4 -40 V227.3 a27 27 0 0 0 54 0 V-40 Z"/><path d="M632.4 217.3 q15 9 30 0" fill="none" stroke="#C98E66" stroke-width="2.5" opacity=".6"/></g>
+        <g class="ph-l1"><rect x="420" y="427.9" width="460" height="68" rx="34" fill="#2a1608" stroke="#FF7A1A" stroke-width="3"/><text x="650" y="474.9" text-anchor="middle" font-family="Outfit,sans-serif" font-size="38" font-weight="800" fill="#FF7A1A">1. Enceinte principale</text></g>
+        <g class="ph-l2"><rect x="420" y="427.9" width="460" height="68" rx="34" fill="#1d1433" stroke="#C4B5FD" stroke-width="3"/><text x="650" y="474.9" text-anchor="middle" font-family="Outfit,sans-serif" font-size="38" font-weight="800" fill="#C4B5FD">2. 2e enceinte</text></g>
+        <g class="ph-l3"><rect x="420" y="427.9" width="460" height="68" rx="34" fill="#0c2416" stroke="#4ADE80" stroke-width="3"/><text x="650" y="474.9" text-anchor="middle" font-family="Outfit,sans-serif" font-size="38" font-weight="800" fill="#4ADE80">Reliées ✓</text></g>
+      </svg>
+    </div>
+    <div class="anim si-ult" aria-hidden="true">
+      <svg class="ph si-ult" viewBox="0 0 1000 518.7">
+        <defs><clipPath id="clipUlt"><rect x="300" y="12" width="700" height="396.7" rx="28"/></clipPath></defs>
+        <image class="ph-photo" href="images/guides/ultimate-dessus.webp" x="0" y="78.5" width="270" height="263.6"/>
+        <rect class="ph-zone" x="87.8" y="229.3" width="89.9" height="54.4" rx="10"/>
+        <path class="ph-trait" d="M177.7 229.3 L300 32 M177.7 283.7 L300 388.7"/>
+        <image class="ph-photo" href="images/guides/ultimate-barre.webp" x="300" y="12" width="700" height="396.7" clip-path="url(#clipUlt)"/>
+        <rect class="ph-cadre" x="300" y="12" width="700" height="396.7" rx="28"/>
+        <circle class="ph-flash" cx="598.6" cy="162.1" r="34"/>
+        <circle class="ph-anneau" cx="598.6" cy="162.1" r="34"/>
+        <circle class="ph-cible" cx="598.6" cy="162.1" r="34"/>
+        <g class="ph-l3" font-family="Outfit,sans-serif" font-size="56" font-weight="800"><text x="478.6" y="102.1" fill="#FF7A1A">♪</text><text x="678.6" y="82.1" fill="#22D3EE">♫</text></g>
+        <g class="ph-doigt"><path d="M571.6 -40 V158.1 a27 27 0 0 0 54 0 V-40 Z"/><path d="M583.6 148.1 q15 9 30 0" fill="none" stroke="#C98E66" stroke-width="2.5" opacity=".6"/></g>
+        <g class="ph-l1"><rect x="420" y="428.7" width="460" height="68" rx="34" fill="#2a1608" stroke="#FF7A1A" stroke-width="3"/><text x="650" y="475.7" text-anchor="middle" font-family="Outfit,sans-serif" font-size="38" font-weight="800" fill="#FF7A1A">1. Enceinte principale</text></g>
+        <g class="ph-l2"><rect x="420" y="428.7" width="460" height="68" rx="34" fill="#1d1433" stroke="#C4B5FD" stroke-width="3"/><text x="650" y="475.7" text-anchor="middle" font-family="Outfit,sans-serif" font-size="38" font-weight="800" fill="#C4B5FD">2. 2e enceinte</text></g>
+        <g class="ph-l3"><rect x="420" y="428.7" width="460" height="68" rx="34" fill="#0c2416" stroke="#4ADE80" stroke-width="3"/><text x="650" y="475.7" text-anchor="middle" font-family="Outfit,sans-serif" font-size="38" font-weight="800" fill="#4ADE80">Reliées ✓</text></g>
       </svg>
     </div>
     <div class="liste si-aura">
