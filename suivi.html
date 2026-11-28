@@ -236,6 +236,7 @@
       <li><a href="livraison.html">Zone de livraison</a></li>
       <li><a href="avant-ta-fete.html">Avant ta fête</a></li>
       <li><a href="offrir.html">Offrir une soirée</a></li>
+      <li><a href="enceinte.html">Connecter ton téléphone</a></li>
       <li><a href="lumieres.html">Guide des lumières</a></li>
     </ul></div>
     <div><h4>On livre à</h4><ul class="pied-villes"><li><a href="location-sono-salon-de-provence.html">Salon-de-Provence</a></li><li><a href="location-sono-istres.html">Istres</a></li><li><a href="location-sono-miramas.html">Miramas</a></li><li><a href="location-sono-pelissanne.html">Pélissanne</a></li><li><a href="location-sono-lancon-provence.html">Lançon-Provence</a></li><li><a href="location-sono-berre-l-etang.html">Berre-l'Étang</a></li><li><a href="location-sono-saint-martin-de-crau.html">Saint-Martin-de-Crau</a></li><li><a href="location-sono-lambesc.html">Lambesc</a></li><li><a href="location-sono-eyguieres.html">Eyguières</a></li><li><a href="location-sono-saint-chamas.html">Saint-Chamas</a></li><li><a href="location-sono-grans.html">Grans</a></li><li><a href="location-sono-rognac.html">Rognac</a></li></ul></div>
@@ -292,7 +293,7 @@
           (j.prix ? '<dt>Location</dt><dd>' + esc(j.prix) + '</dd><dt>' + (j.retrait ? 'Retrait' : 'Livraison') + '</dt><dd>' + (j.retrait ? 'gratuit (à Salon-de-Provence)' : j.livraison ? esc(j.livraison) : 'à confirmer') + '</dd>' : '') +
           (j.total ? '<dt>Total</dt><dd>' + esc(j.total) + ' <small style="font-weight:400;color:var(--muted)">hors caution</small></dd>' : '') + '</dl>' +
           (j.avis ? '<p style="margin-top:22px"><a href="' + esc(j.avis) + '" target="_blank" rel="noopener" style="display:inline-block;background:var(--pink);color:#1A0B00;font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none">⭐ Laisser un avis Google</a></p>' : '') +
-          (aLumieres(j) ? htmlLumieres() : '') +
+          (aEnceinte(j) ? htmlEnceinte() : '') + (aLumieres(j) ? htmlLumieres() : '') +
           (j.parrain ? htmlParrain(j.parrain) : '') +
           (j.paiement && j.paiement.possible && j.caution && j.caution.possible ? htmlDuo(j.paiement, j.caution) :
             (j.paiement ? htmlPaiement(j.paiement) : '') + (j.caution ? htmlCaution(j.caution) : '')) +
@@ -492,6 +493,14 @@
     // 25/11 : guide des lumières (mistraloc.fr/lumieres.html) pour les locations avec un trépied lumière
     function aLumieres(j) {
       return j.etape >= 0 && j.etape < 3 && /tr[ée]pied|Pack (Ambiance|Soirée Show|Club Laser|Scène|Ultimate Show|Mariage|Prestige)/i.test(String(j.offre || ''));
+    }
+    // 28/11 : guide « Connecter ton téléphone à l'enceinte » (mistraloc.fr/enceinte.html) pour les locations avec une PartyBox
+    function aEnceinte(j) {
+      return j.etape >= 0 && j.etape < 3 && /PartyBox|Pack (Apéro|Soirée|Club|Ambiance|Scène|Ultimate|Mariage|Prestige)/i.test(String(j.offre || ''));
+    }
+    function htmlEnceinte() {
+      return '<div class="lum"><h2>🔊 Ta musique, étape par étape</h2><p>Le jour J, ce guide te montre comment connecter ton téléphone à l\'enceinte en Bluetooth et lancer ta playlist.</p>' +
+        '<a href="enceinte.html">Connecter mon téléphone →</a></div>';
     }
     function htmlLumieres() {
       return '<div class="lum"><h2>💡 Tes lumières, étape par étape</h2><p>Le jour J, ce guide te montre comment allumer le trépied et piloter les lumières depuis ton téléphone. Garde-le ouvert pendant ta soirée.</p>' +
