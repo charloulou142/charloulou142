@@ -24,6 +24,11 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;heig
 .btn:hover{transform:translateY(-2px);box-shadow:0 0 36px rgba(255,122,26,.7)}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
 .navlinks a.btn,.navlinks a.btn:hover{color:#1A0B00}
+/* 28/11 : bouton « Aide » toujours visible dans l'en-tête (téléphone compris) */
+.navlinks a.aide-btn{display:inline-flex!important;align-items:center;gap:7px;height:40px;padding:0 14px 0 6px;border-radius:999px;border:1px solid rgba(34,211,238,.5);background:rgba(34,211,238,.1);color:var(--text);font-weight:700;font-size:14px;white-space:nowrap;transition:background .2s,transform .2s}
+.navlinks a.aide-btn:hover{background:rgba(34,211,238,.2);transform:translateY(-1px)}
+.navlinks a.aide-btn .ico{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#22D3EE;color:#062028;font-weight:900;font-size:16px;line-height:1}
+@media (max-width:520px){.navlinks a.aide-btn{width:40px;padding:0;justify-content:center}.navlinks a.aide-btn .txt{display:none}}
 .btn.ghost:hover{border-color:var(--cyan)}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 
