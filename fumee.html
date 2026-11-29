@@ -1,0 +1,400 @@
+<!doctype html>
+<!-- © 2026 Mistraloc – Tous droits réservés. Le code, le design, les textes et le fonctionnement de ce site sont protégés par le droit d’auteur (Code de la propriété intellectuelle, art. L.122-4 et L.335-2). Toute copie, même partielle, est interdite sans autorisation écrite. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La machine à fumée · Mistraloc</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Les étapes pour utiliser la machine à fumée Mistraloc : la brancher, la laisser chauffer, lancer la fumée et les bons réflexes de sécurité.">
+<meta name="theme-color" content="#0B0714">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Outfit;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/outfit-latin.woff2) format('woff2')}
+:root{--bg:#0B0714;--bg2:#140C24;--card:#1B1230;--line:rgba(255,255,255,.10);--txt:#F4EEFF;--mut:#B9AECF;--or:#FF7A1A;--cy:#22D3EE;--vi:#8B5CF6;--bt:#3B82F6;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--txt);font:400 17px/1.5 Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(120% 60% at 50% -10%,#2a1446 0%,transparent 60%),var(--bg)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+.haut{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 6px;max-width:560px;width:100%;margin:0 auto}
+.haut .logo svg{width:188px;height:auto;max-width:100%;display:block;color:var(--txt)}
+@media (max-width:520px){.haut .logo svg{width:140px}}
+.haut .tag{font-size:13px;font-weight:600;color:var(--cy);letter-spacing:.06em;text-transform:uppercase}
+.menu-aide{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;border:1px solid rgba(34,211,238,.5);background:rgba(34,211,238,.1);color:var(--txt);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.menu-aide span{color:var(--cy);font-size:17px;line-height:1}
+.menu-aide:active{transform:scale(.97)}
+.prog{max-width:560px;width:100%;margin:6px auto 0;padding:0 18px;display:flex;gap:6px}
+.prog i{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;position:relative}
+.prog i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--or),var(--cy));transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.4,0,.2,1)}
+.prog i.fait::after{transform:scaleX(1)}
+main{flex:1;max-width:560px;width:100%;margin:0 auto;padding:10px 18px 0;position:relative}
+.etape{display:none;flex-direction:column;gap:14px;animation:entree .45s cubic-bezier(.2,.8,.2,1)}
+.etape.active{display:flex}
+.etape.retour{animation-name:entreeG}
+@keyframes entree{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes entreeG{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.num{font-size:14px;font-weight:600;color:var(--mut)}
+h1{font-size:clamp(26px,7vw,34px);line-height:1.1;font-weight:800;letter-spacing:-.01em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--or),#FF5E8A 50%,var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.anim{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:22px;padding:10px;display:grid;place-items:center;min-height:200px;overflow:hidden}
+.anim svg{width:100%;max-width:420px;height:auto;max-height:40vh;display:block}
+p.expl{color:var(--mut);font-size:17px}
+p.expl b{color:var(--txt);font-weight:600}
+.astuce{background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.25);border-radius:14px;padding:10px 14px;font-size:15px;color:var(--mut)}
+.astuce b{color:var(--txt)}
+.liste{display:grid;gap:8px}
+.liste div{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15.5px;color:var(--mut)}
+.liste div b{color:var(--txt)}
+.liste .ic{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:13px;background:rgba(255,255,255,.08);color:var(--txt)}
+.bas{position:sticky;bottom:0;max-width:560px;width:100%;margin:0 auto;padding:14px 18px calc(14px + env(safe-area-inset-bottom));display:flex;gap:10px;background:linear-gradient(to top,var(--bg) 70%,transparent)}
+.bas button{flex:1;border-radius:999px;padding:15px 16px;font:700 17px Outfit,system-ui,sans-serif;cursor:pointer;border:0}
+#prec{flex:0 0 auto;background:transparent;color:var(--mut);border:1px solid var(--line);padding:15px 18px}
+#prec[hidden]{display:none}
+#suiv{background:linear-gradient(90deg,var(--or),#FF5E8A);color:#1A0B00;box-shadow:0 0 22px rgba(255,122,26,.4)}
+.aide{text-align:center;font-size:14px;color:var(--mut);padding:2px 18px 8px}
+.aide a{color:var(--cy);font-weight:600;text-decoration:none}
+.lien-lum{display:block;text-align:center;font-weight:700;color:var(--cy);text-decoration:none;padding:6px}
+
+/* ===== Machine à fumée (dessin commun) : boîtier noir, poignée, buse, LED de couleur ===== */
+.f-led{animation:fled 3s linear infinite}
+@keyframes fled{0%,100%{fill:#FF7A1A}33%{fill:#8B5CF6}66%{fill:#22D3EE}}
+.f-ledS{animation:fledS 3s linear infinite}
+@keyframes fledS{0%,100%{stroke:#FF7A1A}33%{stroke:#8B5CF6}66%{stroke:#22D3EE}}
+.f-fixe{display:none}
+/* ===== Étape 1 : brancher + chauffe ===== */
+.f-fiche{animation:ffiche 7s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes ffiche{0%,4%{transform:translateX(38px)}14%,92%{transform:translateX(0)}100%{transform:translateX(38px)}}
+.f-voy{animation:fvoy 7s infinite}
+@keyframes fvoy{0%,15%{fill:#3b2a5c}16%{fill:#FF7A1A}23%{fill:#6b3a1a}30%{fill:#FF7A1A}37%{fill:#6b3a1a}44%{fill:#FF7A1A}51%{fill:#6b3a1a}58%{fill:#FF7A1A}65%{fill:#6b3a1a}72%{fill:#FF7A1A}76%,94%{fill:#22C55E}100%{fill:#3b2a5c}}
+.f-voyHalo{opacity:0;transform-box:fill-box;transform-origin:center;animation:fhalo 7s ease-out infinite}
+@keyframes fhalo{0%,75%{opacity:0;transform:scale(.6)}78%{opacity:1;transform:scale(1)}90%,100%{opacity:0;transform:scale(2.2)}}
+.f-jauge{transform-box:fill-box;transform-origin:left center;animation:fjauge 7s infinite}
+@keyframes fjauge{0%,16%{transform:scaleX(0)}74%,94%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.f-chauffe{animation:fchauffe 7s infinite}
+@keyframes fchauffe{0%,14%{opacity:0}17%,74%{opacity:1}76%,100%{opacity:0}}
+.f-prete{opacity:0;animation:fprete 7s infinite}
+@keyframes fprete{0%,75%{opacity:0}78%,94%{opacity:1}100%{opacity:0}}
+.f-sable{transform-box:fill-box;transform-origin:center;animation:fsable 7s ease-in-out infinite}
+@keyframes fsable{0%,30%{transform:rotate(0)}36%,60%{transform:rotate(180deg)}66%,100%{transform:rotate(360deg)}}
+.f-eclair{opacity:0;transform-box:fill-box;transform-origin:center;animation:feclair 7s ease-out infinite}
+@keyframes feclair{0%,13%{opacity:0;transform:scale(.5)}15%{opacity:1;transform:scale(.8)}26%,100%{opacity:0;transform:scale(1.4)}}
+/* ===== Étape 2 : le liquide ===== */
+.f-vague{animation:fvague 2.6s linear infinite}
+@keyframes fvague{from{transform:translateX(0)}to{transform:translateX(-40px)}}
+.f-bulle{opacity:0;animation:fbulle 3s ease-in infinite}
+@keyframes fbulle{0%{opacity:0;transform:translateY(0)}15%{opacity:.8}85%{opacity:.5}100%{opacity:0;transform:translateY(-62px)}}
+.f-regard{animation:fregard 4s ease-in-out infinite}
+@keyframes fregard{0%,10%{transform:translateY(-50px);opacity:0}30%,80%{transform:translateY(0);opacity:1}95%,100%{transform:translateY(0);opacity:0}}
+.f-ok{opacity:0;transform-box:fill-box;transform-origin:center;animation:fok 4s infinite}
+@keyframes fok{0%,34%{opacity:0;transform:scale(.5)}40%{opacity:1;transform:scale(1.15)}44%,88%{opacity:1;transform:scale(1)}96%,100%{opacity:0}}
+.f-goutte{transform-box:fill-box;transform-origin:center bottom;animation:fgoutte 2s ease-in-out infinite alternate}
+@keyframes fgoutte{from{transform:scale(.92)}to{transform:scale(1.06)}}
+/* ===== Étape 3 : la fumée ===== */
+.f-doigt{animation:fdoigt 6s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes fdoigt{0%,4%{transform:translate(26px,40px);opacity:0}14%{transform:translate(0,-4px);opacity:1}18%,22%{transform:translate(0,0);opacity:1}32%,100%{transform:translate(26px,40px);opacity:0}}
+.f-btn{animation:fbtn 6s infinite}
+@keyframes fbtn{0%,17%{fill:#3b2a5c}19%,86%{fill:#FF7A1A}92%,100%{fill:#3b2a5c}}
+.f-btnTxt{animation:fbtnTxt 6s infinite}
+@keyframes fbtnTxt{0%,17%{fill:#F4EEFF}19%,86%{fill:#1A0B00}92%,100%{fill:#F4EEFF}}
+.f-jet{opacity:0;animation:fjet 6s infinite}
+@keyframes fjet{0%,18%{opacity:0}24%,80%{opacity:1}94%,100%{opacity:0}}
+.f-nuage{opacity:0;transform-box:fill-box;transform-origin:center;animation:fnuage 2.4s ease-out infinite,fcoul 4.5s linear infinite}
+@keyframes fnuage{0%{opacity:0;transform:translate(0,0) scale(.35)}12%{opacity:.8}65%{opacity:.5}100%{opacity:0;transform:translate(108px,-22px) scale(2.6)}}
+@keyframes fcoul{0%,100%{fill:#FF7A1A}33%{fill:#8B5CF6}66%{fill:#22D3EE}}
+/* ===== Étape 4 : sécurité ===== */
+.f-alarme{animation:falarme 1s steps(1) infinite}
+@keyframes falarme{0%{fill:#FF4D4D}50%{fill:#5a1f2a}}
+.f-alOnde{opacity:0;animation:falOnde 1.6s ease-out infinite}
+@keyframes falOnde{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.5)}}
+.f-chaud{animation:fchaud 1.8s ease-in-out infinite}
+@keyframes fchaud{0%{opacity:0;transform:translateY(6px)}40%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+.f-air{stroke-dasharray:6 8;animation:fair 1.2s linear infinite}
+@keyframes fair{to{stroke-dashoffset:-28}}
+/* ===== Étape 5 : dépannage ===== */
+.f-pop{opacity:0;transform-box:fill-box;transform-origin:center;animation:fpop 6s infinite}
+@keyframes fpop{0%,8%{opacity:0;transform:scale(.4)}14%{opacity:1;transform:scale(1.12)}18%,90%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+.f-ques{transform-box:fill-box;transform-origin:center bottom;animation:fques 1.6s ease-in-out infinite alternate}
+@keyframes fques{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-5px) rotate(6deg)}}
+.f-clign{animation:fclign 1.2s steps(1) infinite}
+@keyframes fclign{0%{fill:#FF7A1A}50%{fill:#3b2a5c}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
+  .f-voy{fill:#22C55E}.f-chauffe{opacity:0}.f-prete,.f-ok,.f-pop{opacity:1}.f-voyHalo,.f-eclair,.f-doigt,.f-bulle,.f-jet,.f-alOnde,.f-chaud{opacity:0}
+  .f-regard{opacity:1}.f-btn{fill:#FF7A1A}.f-btnTxt{fill:#1A0B00}.f-fixe{display:inline}.f-led{fill:#8B5CF6}.f-ledS{stroke:#8B5CF6}.f-alarme{fill:#FF4D4D}}
+</style>
+</head>
+<body>
+<header class="haut">
+  <a class="logo" href="./" aria-label="Mistraloc, accueil"><svg xmlns="http://www.w3.org/2000/svg" viewBox="26 54 638 102" aria-hidden="true" aria-label="mistraloc"><g transform="translate(25.00 12.20) scale(2.0000)"><path d="M8 56 C22 30 36 30 46 50 S70 70 82 44" fill="none" stroke="#FF7A1A" stroke-width="10" stroke-linecap="round"/><circle cx="92" cy="30" r="6.5" fill="#22D3EE"/></g><g fill="currentColor"><path transform="translate(263.00 140.50) scale(0.10000 -0.10000)" d="M61 0V480H171V0ZM380 0V286Q380 334 350.0 360.5Q320 387 276 387Q246 387 222.5 375.0Q199 363 185.0 340.5Q171 318 171 286L128 310Q128 365 152.0 405.0Q176 445 217.0 467.5Q258 490 309 490Q360 490 401.0 468.0Q442 446 466.0 406.0Q490 366 490 310V0ZM699 0V286Q699 334 669.0 360.5Q639 387 595 387Q566 387 542.0 375.0Q518 363 504.0 340.5Q490 318 490 286L428 310Q433 365 460.0 405.0Q487 445 529.5 467.5Q572 490 623 490Q675 490 717.0 468.0Q759 446 784.0 406.0Q809 366 809 310V0Z"/><path transform="translate(346.10 140.50) scale(0.10000 -0.10000)" d="M61 0V480H171V0Z"/><path transform="translate(366.30 140.50) scale(0.10000 -0.10000)" d="M218 -10Q178 -10 141.0 0.5Q104 11 73.0 30.5Q42 50 19 78L89 148Q114 119 146.5 104.5Q179 90 220 90Q257 90 276.0 101.0Q295 112 295 133Q295 155 277.0 167.0Q259 179 230.5 187.5Q202 196 170.5 205.0Q139 214 110.5 229.5Q82 245 64.0 272.0Q46 299 46 342Q46 388 67.5 421.0Q89 454 128.5 472.0Q168 490 223 490Q281 490 325.5 469.5Q370 449 400 408L330 338Q309 364 282.0 377.0Q255 390 220 390Q187 390 169.0 380.0Q151 370 151 351Q151 331 169.0 320.0Q187 309 215.5 301.0Q244 293 275.5 283.5Q307 274 335.5 257.5Q364 241 382.0 213.5Q400 186 400 142Q400 72 351.0 31.0Q302 -10 218 -10Z"/><path transform="translate(406.30 140.50) scale(0.10000 -0.10000)" d="M134 0V680H244V0ZM19 380V480H359V380Z"/><path transform="translate(441.10 140.50) scale(0.10000 -0.10000)" d="M61 0V480H171V0ZM171 267 133 286Q133 377 173.5 433.5Q214 490 296 490Q332 490 361.0 477.0Q390 464 415 435L343 361Q330 375 314.0 381.0Q298 387 277 387Q231 387 201.0 358.0Q171 329 171 267Z"/><path transform="translate(480.60 140.50) scale(0.10000 -0.10000)" d="M262 -10Q197 -10 144.5 23.0Q92 56 61.5 112.5Q31 169 31 239Q31 310 61.5 366.5Q92 423 144.5 456.5Q197 490 262 490Q317 490 359.5 466.5Q402 443 427.0 402.0Q452 361 452 309V171Q452 119 427.5 78.0Q403 37 360.0 13.5Q317 -10 262 -10ZM280 94Q341 94 378.5 135.0Q416 176 416 240Q416 283 399.0 316.0Q382 349 351.5 367.5Q321 386 280 386Q240 386 209.5 367.5Q179 349 161.5 316.0Q144 283 144 240Q144 197 161.5 164.0Q179 131 209.5 112.5Q240 94 280 94ZM409 0V129L428 246L409 362V480H519V0Z"/><path transform="translate(535.60 140.50) scale(0.10000 -0.10000)" d="M61 0V720H171V0Z"/><path transform="translate(555.80 140.50) scale(0.10000 -0.10000)" d="M281 -10Q211 -10 154.0 23.5Q97 57 63.5 114.0Q30 171 30 241Q30 311 63.5 367.0Q97 423 154.0 456.5Q211 490 281 490Q352 490 409.0 457.0Q466 424 499.5 367.5Q533 311 533 241Q533 171 499.5 114.0Q466 57 409.0 23.5Q352 -10 281 -10ZM281 96Q322 96 353.5 114.5Q385 133 402.5 166.0Q420 199 420 241Q420 283 402.0 315.0Q384 347 353.0 365.5Q322 384 281 384Q241 384 209.5 365.5Q178 347 160.5 315.0Q143 283 143 241Q143 199 160.5 166.0Q178 133 209.5 114.5Q241 96 281 96Z"/><path transform="translate(609.10 140.50) scale(0.10000 -0.10000)" d="M282 -10Q211 -10 153.5 23.0Q96 56 63.0 113.0Q30 170 30 240Q30 311 63.0 367.5Q96 424 153.5 457.0Q211 490 282 490Q338 490 386.5 468.5Q435 447 469 407L397 334Q376 359 346.5 371.5Q317 384 282 384Q241 384 209.5 365.5Q178 347 160.5 315.0Q143 283 143 240Q143 198 160.5 165.5Q178 133 209.5 114.5Q241 96 282 96Q317 96 346.5 108.5Q376 121 397 146L469 73Q435 33 386.5 11.5Q338 -10 282 -10Z"/></g><circle cx="357.80" cy="77.10" r="6.50" fill="#22D3EE"/></svg></a>
+  <a class="menu-aide" href="aide.html" aria-label="Menu de l'aide : tous les guides"><span aria-hidden="true">☰</span> Menu aide</a>
+</header>
+<div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<main>
+  <!-- 1 -->
+  <section class="etape active" aria-labelledby="t1">
+    <p class="num">Étape 1 sur 5</p>
+    <h1 id="t1">Branche-la et laisse-la <em>chauffer</em></h1>
+    <div class="anim" aria-hidden="true">
+      <svg viewBox="0 0 320 210">
+        <!-- prise murale -->
+        <rect x="8" y="92" width="44" height="58" rx="10" fill="#241a39" stroke="#3b2a5c" stroke-width="3"/>
+        <circle cx="30" cy="121" r="15" fill="#17102a" stroke="#3b2a5c" stroke-width="2"/>
+        <circle cx="25" cy="121" r="2.6" fill="#0e0a18"/><circle cx="35" cy="121" r="2.6" fill="#0e0a18"/>
+        <circle class="f-eclair" cx="30" cy="121" r="26" fill="none" stroke="#22D3EE" stroke-width="3"/>
+        <!-- fiche + câble (passe derrière la machine) -->
+        <g class="f-fiche">
+          <path d="M60 121 C80 121 84 150 100 150 H130" fill="none" stroke="#3b2a5c" stroke-width="5" stroke-linecap="round"/>
+          <rect x="40" y="110" width="22" height="22" rx="6" fill="#0e0a18" stroke="#8f7fb0" stroke-width="2.5"/>
+          <path d="M40 117 h-6 M40 125 h-6" stroke="#C9C2D6" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <!-- machine -->
+        <path d="M120 98 V76 q0 -9 9 -9 h88 q9 0 9 9 V98" fill="none" stroke="#3b2a5c" stroke-width="8" stroke-linecap="round"/>
+        <rect x="96" y="96" width="160" height="66" rx="13" fill="#17102a" stroke="#3b2a5c" stroke-width="3"/>
+        <rect x="104" y="160" width="20" height="7" rx="3" fill="#0e0a18"/><rect x="228" y="160" width="20" height="7" rx="3" fill="#0e0a18"/>
+        <!-- fente d'aération -->
+        <g stroke="#2a2140" stroke-width="3" stroke-linecap="round"><path d="M186 110 h52 M186 120 h52 M186 130 h52"/></g>
+        <!-- fenêtre du réservoir -->
+        <rect x="148" y="106" width="28" height="44" rx="6" fill="#0e0a18" stroke="#3b2a5c" stroke-width="2"/>
+        <rect x="151" y="122" width="22" height="25" rx="3" fill="#8B5CF6" opacity=".55"/>
+        <!-- voyant de chauffe -->
+        <circle class="f-voyHalo" cx="118" cy="114" r="9" fill="none" stroke="#22C55E" stroke-width="2.5"/>
+        <circle class="f-voy" cx="118" cy="114" r="5.5" fill="#3b2a5c" stroke="#0e0a18" stroke-width="1.5"/>
+        <circle cx="118" cy="136" r="8" fill="#241a39" stroke="#8f7fb0" stroke-width="2"/>
+        <!-- LED de couleur -->
+        <circle class="f-led" cx="196" cy="148" r="3.5"/><circle class="f-led" cx="210" cy="148" r="3.5" style="animation-delay:-1s"/><circle class="f-led" cx="224" cy="148" r="3.5" style="animation-delay:-2s"/>
+        <!-- buse -->
+        <rect x="256" y="114" width="22" height="26" rx="5" fill="#241a39" stroke="#3b2a5c" stroke-width="3"/>
+        <ellipse class="f-ledS" cx="280" cy="127" rx="5" ry="13" fill="#0e0a18" stroke="#FF7A1A" stroke-width="2.5"/>
+        <!-- jauge de chauffe -->
+        <g transform="translate(74 180)"><g class="f-sable"><path d="M-6 -9 h12 l-12 18 h12 z" fill="#241a39" stroke="#FF7A1A" stroke-width="2" stroke-linejoin="round"/></g></g>
+        <rect x="88" y="175" width="176" height="10" rx="5" fill="#241a39" stroke="#3b2a5c" stroke-width="1.5"/>
+        <rect class="f-jauge" x="88" y="175" width="176" height="10" rx="5" fill="url(#fJauge)"/>
+        <defs><linearGradient id="fJauge" x1="0" x2="1"><stop offset="0" stop-color="#FF7A1A"/><stop offset="1" stop-color="#22C55E"/></linearGradient></defs>
+        <text class="f-chauffe" x="176" y="204" text-anchor="middle" font-family="Outfit,sans-serif" font-size="13" font-weight="700" fill="#FF7A1A">Elle chauffe… quelques minutes</text>
+        <text class="f-prete" x="176" y="204" text-anchor="middle" font-family="Outfit,sans-serif" font-size="13" font-weight="800" fill="#22C55E">Prête ✓</text>
+      </svg>
+    </div>
+    <p class="expl">Branche la machine sur une <b>prise</b> (ou sur la multiprise du trépied) et allume-la. Elle doit <b>chauffer quelques minutes</b> avant la première fumée : <b>c'est normal</b> s'il ne se passe rien tout de suite.</p>
+    <p class="astuce">En livraison, on l'installe et on l'allume avec toi : tu peux passer à l'étape 2.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="etape" aria-labelledby="t2">
+    <p class="num">Étape 2 sur 5</p>
+    <h1 id="t2">Vérifie <em>le liquide</em></h1>
+    <div class="anim" aria-hidden="true">
+      <svg viewBox="0 0 320 200">
+        <defs><clipPath id="fReservoir"><rect x="114" y="34" width="92" height="144" rx="14"/></clipPath></defs>
+        <!-- bouchon -->
+        <rect x="146" y="16" width="28" height="20" rx="5" fill="#241a39" stroke="#3b2a5c" stroke-width="3"/>
+        <!-- réservoir -->
+        <rect x="114" y="34" width="92" height="144" rx="14" fill="#0e0a18"/>
+        <g clip-path="url(#fReservoir)">
+          <g class="f-vague"><path d="M100 86 q10 -7 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 V190 H100 Z" fill="#8B5CF6" opacity=".55"/></g>
+          <circle class="f-bulle" cx="138" cy="170" r="3.5" fill="#C9B8FF"/>
+          <circle class="f-bulle" cx="166" cy="174" r="2.5" fill="#C9B8FF" style="animation-delay:1s"/>
+          <circle class="f-bulle" cx="186" cy="168" r="3" fill="#C9B8FF" style="animation-delay:2s"/>
+        </g>
+        <rect x="114" y="34" width="92" height="144" rx="14" fill="none" stroke="#8f7fb0" stroke-width="3"/>
+        <path d="M124 44 v40" stroke="#F4EEFF" stroke-width="3" stroke-linecap="round" opacity=".18"/>
+        <!-- repères MAX / MIN -->
+        <g font-family="Outfit,sans-serif" font-size="11" font-weight="700" fill="#B9AECF">
+          <path d="M206 58 h12" stroke="#B9AECF" stroke-width="2"/><text x="222" y="62">MAX</text>
+          <path d="M206 156 h12" stroke="#B9AECF" stroke-width="2"/><text x="222" y="160">MIN</text>
+        </g>
+        <!-- regard sur le niveau -->
+        <g class="f-regard">
+          <path d="M268 86 h-40" stroke="#22D3EE" stroke-width="3" stroke-dasharray="5 5"/>
+          <path d="M232 80 l-8 6 l8 6" fill="none" stroke="#22D3EE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g class="f-ok"><circle cx="286" cy="86" r="16" fill="#22C55E"/><path d="M278 86 l6 6 l10 -12" fill="none" stroke="#04210f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <!-- goutte de parfum -->
+        <g class="f-goutte"><path d="M58 70 C58 70 38 96 38 110 a20 20 0 0 0 40 0 C78 96 58 70 58 70 Z" fill="#241a39" stroke="#FF7A1A" stroke-width="3"/><path d="M48 112 a10 10 0 0 0 8 10" fill="none" stroke="#FF7A1A" stroke-width="3" stroke-linecap="round"/></g>
+        <text x="58" y="152" text-anchor="middle" font-family="Outfit,sans-serif" font-size="12" font-weight="700" fill="#FF7A1A">Parfum</text>
+        <text x="58" y="167" text-anchor="middle" font-family="Outfit,sans-serif" font-size="12" font-weight="700" fill="#FF7A1A">déjà dedans</text>
+      </svg>
+    </div>
+    <p class="expl">Le <b>réservoir</b> est rempli par nous avant la livraison, avec le <b>parfum que tu as choisi déjà mélangé</b> (sans odeur, tutti frutti, vanille ou menthe). Regarde juste que le liquide est <b>bien au-dessus du fond</b>.</p>
+    <div class="liste">
+      <div><span class="ic">✅</span><span>Ne mets <b>que le liquide qu'on t'a fourni</b>, jamais d'eau, d'huile ou un autre produit : ça abîme la machine.</span></div>
+      <div><span class="ic">📉</span><span>Le liquide est presque fini ? <b>Écris-nous</b> plutôt que de bricoler.</span></div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="etape" aria-labelledby="t3">
+    <p class="num">Étape 3 sur 5</p>
+    <h1 id="t3">Lance <em>la fumée</em></h1>
+    <div class="anim" aria-hidden="true">
+      <svg viewBox="0 0 320 210">
+        <defs><filter id="fFlou" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+        <!-- fumée (derrière le texte, devant la machine) -->
+        <g filter="url(#fFlou)">
+          <g class="f-jet">
+            <circle class="f-nuage" cx="156" cy="90" r="18" style="animation-delay:0s,0s"/>
+            <circle class="f-nuage" cx="156" cy="84" r="16" style="animation-delay:-0.4s,-1.5s"/>
+            <circle class="f-nuage" cx="156" cy="96" r="17" style="animation-delay:-0.8s,-3s"/>
+            <circle class="f-nuage" cx="156" cy="88" r="19" style="animation-delay:-1.2s,-0.8s"/>
+            <circle class="f-nuage" cx="156" cy="94" r="15" style="animation-delay:-1.6s,-2.2s"/>
+            <circle class="f-nuage" cx="156" cy="82" r="16" style="animation-delay:-2s,-3.6s"/>
+            <circle class="f-nuage" cx="156" cy="92" r="18" style="animation-delay:-0.2s,-2.9s"/>
+            <circle class="f-nuage" cx="156" cy="98" r="15" style="animation-delay:-1.4s,-0.4s"/>
+          </g>
+          <g class="f-fixe" opacity=".6">
+            <circle cx="174" cy="90" r="20" fill="#FF7A1A"/><circle cx="206" cy="84" r="28" fill="#8B5CF6"/><circle cx="250" cy="74" r="38" fill="#22D3EE" opacity=".8"/><circle cx="232" cy="100" r="26" fill="#8B5CF6"/><circle cx="282" cy="96" r="26" fill="#22D3EE" opacity=".6"/>
+          </g>
+        </g>
+        <!-- machine -->
+        <path d="M44 74 V58 q0 -7 7 -7 h52 q7 0 7 7 V74" fill="none" stroke="#3b2a5c" stroke-width="7" stroke-linecap="round"/>
+        <rect x="24" y="72" width="106" height="48" rx="11" fill="#17102a" stroke="#3b2a5c" stroke-width="3"/>
+        <g stroke="#2a2140" stroke-width="3" stroke-linecap="round"><path d="M78 84 h40 M78 93 h40 M78 102 h40"/></g>
+        <circle cx="40" cy="88" r="4.5" fill="#22C55E"/>
+        <circle class="f-led" cx="84" cy="112" r="3"/><circle class="f-led" cx="96" cy="112" r="3" style="animation-delay:-1s"/><circle class="f-led" cx="108" cy="112" r="3" style="animation-delay:-2s"/>
+        <rect x="130" y="80" width="18" height="20" rx="4" fill="#241a39" stroke="#3b2a5c" stroke-width="3"/>
+        <ellipse class="f-ledS" cx="150" cy="90" rx="4" ry="10.5" fill="#0e0a18" stroke="#FF7A1A" stroke-width="2.5"/>
+        <!-- téléphone avec l'appli des lumières -->
+        <rect x="40" y="134" width="56" height="74" rx="10" fill="#0e0a18" stroke="#3b2a5c" stroke-width="3"/>
+        <rect x="46" y="142" width="44" height="58" rx="5" fill="#17102a"/>
+        <text x="68" y="154" text-anchor="middle" font-family="Outfit,sans-serif" font-size="7" font-weight="700" fill="#B9AECF">Appli lumières</text>
+        <rect class="f-btn" x="50" y="162" width="36" height="20" rx="6" fill="#3b2a5c"/>
+        <text class="f-btnTxt" x="68" y="175.5" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" font-weight="800" fill="#F4EEFF">Fumée</text>
+        <g class="f-doigt"><path d="M62 172 a6 6 0 0 1 12 0 v44 h-12 z" fill="#F3C9A6" stroke="#C98E66" stroke-width="2"/></g>
+        <!-- ou télécommande -->
+        <text x="122" y="176" text-anchor="middle" font-family="Outfit,sans-serif" font-size="13" font-weight="700" fill="#B9AECF">ou</text>
+        <rect x="144" y="146" width="30" height="58" rx="9" fill="#17102a" stroke="#3b2a5c" stroke-width="3"/>
+        <circle cx="159" cy="164" r="7" fill="#3b2a5c" stroke="#8f7fb0" stroke-width="2"/>
+        <circle cx="159" cy="184" r="4" fill="#241a39" stroke="#8f7fb0" stroke-width="1.5"/>
+        <text x="236" y="166" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" font-weight="700" fill="#B9AECF">le bouton qu'on</text>
+        <text x="236" y="181" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" font-weight="700" fill="#B9AECF">te montre à la livraison</text>
+      </svg>
+    </div>
+    <div class="liste">
+      <div><span class="ic">💡</span><span>Tu as un <b>trépied lumière</b> ? La fumée se lance depuis <b>l'appli des lumières</b>, par exemple avec l'ambiance <b>« Fumée &amp; laser »</b> (rafale de fumée).</span></div>
+      <div><span class="ic">🎛️</span><span>Sans trépied : avec la <b>télécommande ou le bouton</b> qu'on te montre à la livraison.</span></div>
+      <div><span class="ic">🌈</span><span>Les <b>LED de couleur</b> de la machine éclairent la fumée : c'est elle qui fait ressortir les faisceaux des lumières.</span></div>
+      <div><span class="ic">⏳</span><span>Après une longue rafale, la machine peut <b>se remettre à chauffer</b> un moment : attends un peu, elle repart toute seule.</span></div>
+    </div>
+    <a class="lien-lum" href="lumieres.html">💡 Le guide des lumières et de l'appli →</a>
+  </section>
+
+  <!-- 4 -->
+  <section class="etape" aria-labelledby="t4">
+    <p class="num">Étape 4 sur 5</p>
+    <h1 id="t4">Les bons réflexes <em>sécurité</em></h1>
+    <div class="anim" aria-hidden="true">
+      <svg viewBox="0 0 320 190">
+        <!-- plafond + détecteur -->
+        <path d="M10 14 H310" stroke="#3b2a5c" stroke-width="4" stroke-linecap="round"/>
+        <rect x="44" y="14" width="40" height="10" rx="3" fill="#241a39" stroke="#3b2a5c" stroke-width="2"/>
+        <circle class="f-alarme" cx="64" cy="30" r="5" fill="#FF4D4D"/>
+        <g style="transform-origin:64px 30px"><circle class="f-alOnde" cx="64" cy="30" r="11" fill="none" stroke="#FF4D4D" stroke-width="2.5" style="transform-box:fill-box;transform-origin:center"/></g>
+        <text x="64" y="64" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" font-weight="700" fill="#FF8A8A">Détecteur</text>
+        <!-- fenêtre ouverte + air -->
+        <rect x="248" y="26" width="56" height="62" rx="5" fill="#0e0a18" stroke="#3b2a5c" stroke-width="3"/>
+        <path d="M276 26 V88" stroke="#3b2a5c" stroke-width="3"/>
+        <g fill="none" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round">
+          <path class="f-air" d="M196 46 C220 40 232 52 252 46"/>
+          <path class="f-air" d="M190 62 C216 56 230 68 252 62" style="animation-delay:-.4s"/>
+        </g>
+        <text x="276" y="104" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" font-weight="700" fill="#22D3EE">Aérer</text>
+        <!-- machine -->
+        <path d="M74 132 V120 q0 -6 6 -6 h44 q6 0 6 6 V132" fill="none" stroke="#3b2a5c" stroke-width="6" stroke-linecap="round"/>
+        <rect x="56" y="130" width="92" height="42" rx="10" fill="#17102a" stroke="#3b2a5c" stroke-width="3"/>
+        <circle cx="70" cy="144" r="4" fill="#22C55E"/>
+        <rect x="148" y="140" width="16" height="18" rx="4" fill="#3a1a12" stroke="#FF4D4D" stroke-width="3"/>
+        <g fill="none" stroke="#FF7A1A" stroke-width="2.5" stroke-linecap="round">
+          <path class="f-chaud" d="M152 132 q-4 -5 0 -10 t0 -10"/>
+          <path class="f-chaud" d="M161 132 q-4 -5 0 -10 t0 -10" style="animation-delay:-.6s"/>
+        </g>
+        <text x="156" y="186" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" font-weight="800" fill="#FF7A1A">Très chaud</text>
+        <!-- pas vers les gens -->
+        <path d="M172 150 H218" stroke="#FF4D4D" stroke-width="3.5" stroke-dasharray="6 5"/>
+        <circle cx="262" cy="134" r="10" fill="#B9AECF"/>
+        <path d="M246 178 v-14 a16 16 0 0 1 32 0 v14 z" fill="#B9AECF"/>
+        <circle cx="228" cy="150" r="13" fill="#17102a" stroke="#FF4D4D" stroke-width="3"/>
+        <path d="M220 142 l16 16 M236 142 l-16 16" stroke="#FF4D4D" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="liste">
+      <div><span class="ic">🚨</span><span>La fumée peut <b>déclencher les détecteurs de fumée</b>. Dans une <b>salle louée</b>, demande d'abord au gérant.</span></div>
+      <div><span class="ic">🔥</span><span>La <b>sortie devient très chaude</b> : ne la touche pas, et ne la dirige pas vers quelqu'un de près.</span></div>
+      <div><span class="ic">🪟</span><span><b>Aère la pièce</b> de temps en temps.</span></div>
+      <div><span class="ic">🫁</span><span>Des personnes <b>asthmatiques ou sensibles</b> ? Utilise-la peu. Une allergie au parfum ? Préviens-nous, on la laisse <b>sans odeur</b>.</span></div>
+      <div><span class="ic">🧒</span><span>Pose-la <b>par terre ou sur une surface stable</b>, hors de portée des enfants.</span></div>
+    </div>
+    <a class="lien-lum" href="avant-ta-fete.html">Tous les conseils « Avant ta fête » →</a>
+  </section>
+
+  <!-- 5 -->
+  <section class="etape" aria-labelledby="t5">
+    <p class="num">Étape 5 sur 5</p>
+    <h1 id="t5">Ça ne marche <em>pas</em> ?</h1>
+    <div class="anim" aria-hidden="true">
+      <svg viewBox="0 0 320 180">
+        <!-- machine -->
+        <path d="M120 82 V64 q0 -8 8 -8 h64 q8 0 8 8 V82" fill="none" stroke="#3b2a5c" stroke-width="7" stroke-linecap="round"/>
+        <rect x="96" y="80" width="128" height="56" rx="12" fill="#17102a" stroke="#3b2a5c" stroke-width="3"/>
+        <circle class="f-clign" cx="114" cy="98" r="5" fill="#FF7A1A"/>
+        <g stroke="#2a2140" stroke-width="3" stroke-linecap="round"><path d="M160 94 h52 M160 104 h52 M160 114 h52"/></g>
+        <rect x="224" y="94" width="16" height="22" rx="4" fill="#241a39" stroke="#3b2a5c" stroke-width="3"/>
+        <!-- point d'interrogation -->
+        <g class="f-ques"><circle cx="262" cy="56" r="22" fill="#241a39" stroke="#FF7A1A" stroke-width="3"/><text x="262" y="65" text-anchor="middle" font-family="Outfit,sans-serif" font-size="26" font-weight="800" fill="#FF7A1A">?</text></g>
+        <!-- 3 pistes -->
+        <g class="f-pop"><circle cx="70" cy="160" r="15" fill="#241a39" stroke="#FF7A1A" stroke-width="2.5"/><path d="M64 152 h12 l-12 16 h12 z" fill="none" stroke="#FF7A1A" stroke-width="2" stroke-linejoin="round"/></g>
+        <g class="f-pop" style="animation-delay:.5s"><circle cx="160" cy="160" r="15" fill="#241a39" stroke="#8B5CF6" stroke-width="2.5"/><path d="M160 150 C160 150 152 160 152 164 a8 8 0 0 0 16 0 C168 160 160 150 160 150 Z" fill="#8B5CF6" opacity=".8"/></g>
+        <g class="f-pop" style="animation-delay:1s"><circle cx="250" cy="160" r="15" fill="#241a39" stroke="#22D3EE" stroke-width="2.5"/><path d="M250 151 v7" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round"/><path d="M244 155 a8.5 8.5 0 1 0 12 0" fill="none" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round"/></g>
+      </svg>
+    </div>
+    <div class="liste">
+      <div><span class="ic">⏳</span><span>Pas de fumée ? Elle est peut-être <b>encore en train de chauffer</b> (au début, ou après une longue rafale) : attends quelques minutes.</span></div>
+      <div><span class="ic">💧</span><span>Regarde le <b>réservoir</b> : s'il est presque vide, la machine ne fait plus de fumée.</span></div>
+      <div><span class="ic">⏻</span><span><b>Éteins-la, débranche-la</b> 30 secondes, rebranche-la, puis attends la fin de la chauffe.</span></div>
+      <div><span class="ic">💡</span><span>Avec le trépied : vérifie que l'<b>appli des lumières</b> est bien connectée (voir le guide des lumières).</span></div>
+    </div>
+    <p class="astuce">Rien ne marche ? <b>Écris-nous sur WhatsApp</b> (lien en bas), on t'aide tout de suite.</p>
+    <a class="lien-lum" href="aide.html">← Tous les guides</a>
+  </section>
+</main>
+
+<p class="aide">Un souci ? <a id="wa" href="https://wa.me/33622123963?text=Bonjour%2C%20j%27ai%20besoin%20d%27aide%20pour%20la%20machine%20%C3%A0%20fum%C3%A9e%20Mistraloc">WhatsApp 06 22 12 39 63</a></p>
+<nav class="bas">
+  <button id="prec" type="button" hidden>←</button>
+  <button id="suiv" type="button">Étape suivante →</button>
+</nav>
+
+<script>
+(function(){
+  var etapes = [].slice.call(document.querySelectorAll('.etape'));
+  var barres = [].slice.call(document.querySelectorAll('.prog i'));
+  var prec = document.getElementById('prec'), suiv = document.getElementById('suiv');
+  var CLE = 'mistraloc_fumee_etape', n = 0;
+  // Reprend à la même étape si la page est rechargée (retour des réglages Bluetooth), pendant 6 h
+  try { var m = JSON.parse(localStorage.getItem(CLE) || 'null');
+        if (m && Date.now() - m.t < 6 * 3600e3 && m.n >= 0 && m.n < etapes.length) n = m.n; } catch (e) {}
+  function montrer(i, retour){
+    n = Math.max(0, Math.min(etapes.length - 1, i));
+    etapes.forEach(function(e, k){ e.classList.toggle('active', k === n); e.classList.toggle('retour', !!retour); });
+    barres.forEach(function(b, k){ b.classList.toggle('fait', k <= n); });
+    prec.hidden = n === 0;
+    suiv.textContent = n === etapes.length - 1 ? '↺ Recommencer' : 'Étape suivante →';
+    try { localStorage.setItem(CLE, JSON.stringify({ n: n, t: Date.now() })); } catch (e) {}
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  suiv.addEventListener('click', function(){ montrer(n === etapes.length - 1 ? 0 : n + 1, false); });
+  prec.addEventListener('click', function(){ montrer(n - 1, true); });
+  var x0 = null, y0 = 0;
+  document.querySelector('main').addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  document.querySelector('main').addEventListener('touchend', function(e){
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) montrer(dx < 0 ? n + 1 : n - 1, dx > 0);
+  });
+  montrer(n, false);
+})();
+</script>
+<script src="guides-commun.js" defer></script>
+</body>
+</html>
