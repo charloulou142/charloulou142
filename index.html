@@ -1466,11 +1466,11 @@
     v.addEventListener('pause', () => { if (!document.hidden) setTimeout(relancer, 400); });   // mise en pause par le système alors que la page est visible
   } catch (e) {} });
   // 19/11/2026 : une seule PartyBox Ultimate jusqu'au 30/11 (l'autre part en remboursement) : packs à 2 Ultimate réservables à partir du 1er décembre
-  window.ULT2_DES = '2026-12-01';
-  document.addEventListener('DOMContentLoaded', () => { if (!(Date.now() < new Date(2026, 11, 1).getTime())) return;
+  window.ULT2_DES = '2026-11-29';   // 29/11 : 2e Ultimate récupérée, plus d'attente
+  document.addEventListener('DOMContentLoaded', () => { if (!window.ult2Attente()) return;
     ['pcult', 'pmar', 'ppres'].forEach(k => { const h = document.querySelector('#materiel .item.pack[data-pack="' + k + '"] h3');
       if (h && !h.parentNode.querySelector('.bientot')) h.insertAdjacentHTML('afterend', '<p class="bientot">⏳ Dispo à partir du 1er décembre</p>'); }); });
-  window.ult2Attente = () => Date.now() < new Date(2026, 11, 1).getTime();
+  window.ult2Attente = () => false;
   // Les seuils d'invités sont des exemples : à ajuster selon la puissance réelle du matériel.
   const PACKS={
     apero:{name:'Pack Apéro',price:'49,90 €',sem:'39,90 €',items:['1 JBL PartyBox 320 (240 W, sur batterie)','Lumières intégrées','Connexion Bluetooth à ton téléphone'],why:'Idéal pour un petit comité : du bon son, même sans prise.'},
