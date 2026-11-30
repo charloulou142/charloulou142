@@ -218,7 +218,7 @@
     try {
       const q = new URLSearchParams(location.search); let k = (q.get('src') || '').toLowerCase();
       if (!k && (q.get('gclid') || q.get('gbraid') || q.get('wbraid'))) k = 'gads';
-      k = /^(gads|fb|ig|tt|gbp)$/.test(k) ? 'src.' + k : '';
+      k = /^(gads|fb|ig|tt|gbp|meta)$/.test(k) ? 'src.' + k : '';
       let r = ''; try { r = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) {}
       if ((k || !/^(mistraloc|audioloc)\.fr$/.test(r)) && !sessionStorage.getItem('mistraloc_ovu')) {
         sessionStorage.setItem('mistraloc_ovu', '1');

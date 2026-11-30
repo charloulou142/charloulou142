@@ -3519,7 +3519,7 @@
       const q = new URLSearchParams(location.search);
       src = (q.get('src') || '').toLowerCase();
       if (!src && (q.get('gclid') || q.get('gbraid') || q.get('wbraid'))) src = 'gads';
-      if (!/^(gads|fb|ig|tt|gbp)$/.test(src)) src = '';
+      if (!/^(gads|fb|ig|tt|gbp|meta)$/.test(src)) src = '';
       if (src) sessionStorage.setItem('mistraloc_src', src);
     } catch (e) {}
     // 28/11 : d'où vient ce visiteur ? 1re source + dernière source + nombre de visites, gardés 90 jours SUR SON APPAREIL
@@ -3527,7 +3527,7 @@
     try {
       const q = new URLSearchParams(location.search); let k = (q.get('src') || '').toLowerCase();
       if (!k && (q.get('gclid') || q.get('gbraid') || q.get('wbraid'))) k = 'gads';
-      k = /^(gads|fb|ig|tt|gbp)$/.test(k) ? 'src.' + k : '';
+      k = /^(gads|fb|ig|tt|gbp|meta)$/.test(k) ? 'src.' + k : '';
       let r = ''; try { r = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) {}
       if ((k || !/^(mistraloc|audioloc)\.fr$/.test(r)) && !sessionStorage.getItem('mistraloc_ovu')) {
         sessionStorage.setItem('mistraloc_ovu', '1');
