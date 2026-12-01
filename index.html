@@ -601,6 +601,37 @@
     .cp-img img{max-width:60%}
     .cp-plus{width:48px;height:48px}
   }
+  /* 01/12 : « Changer de pack » rangé par enceinte, comme « Le matériel » de l'accueil */
+  .cp-rail.groupes{display:block;padding:4px 10px 6px}
+  .cp-grp{margin:0 0 14px}
+  .cp-grp-t{display:flex;align-items:baseline;gap:4px 8px;margin:6px 0 8px;font-size:15.5px;font-weight:700;white-space:nowrap;min-width:0;overflow:hidden}
+  .cp-grp-t small{font-size:12.5px;font-weight:600;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .cp-grp-t small.glisse{margin-left:auto;flex:none;color:var(--cyan)}
+  .cp-rang{position:relative;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 10px;margin:0 -10px;padding:12px 10px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .cp-rang::-webkit-scrollbar{display:none}
+  .cp-rail.groupes .cp{flex:0 0 80%;scroll-snap-align:start;display:flex;flex-direction:column;align-items:stretch;padding:0;overflow:visible;min-height:0;border-radius:18px}
+  .cp-rail.groupes .cp:only-child{flex-basis:100%}
+  .cp-rail.groupes .cp-img{height:86px;margin:0;padding:10px 12px 6px;border-radius:18px 18px 0 0;align-items:flex-end;justify-content:center;background:radial-gradient(70% 90% at 50% 100%,color-mix(in srgb,var(--violet) 22%,transparent),transparent 75%),color-mix(in srgb,var(--text) 4%,transparent)}
+  .cp-rail.groupes .cp-img img{max-width:34%}
+  .cp-rail.groupes .cp-img.n4 img{max-width:26%}
+  .cp-rail.groupes .cp-img img+img{margin-left:-6px}
+  .cp-rail.groupes .cp-plus{width:52px;height:52px;align-self:center}
+  .cp-in{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 13px 13px;min-width:0}
+  .cp-rail.groupes .cp b{font-size:16.5px;white-space:normal}
+  .cp-inv{font-size:12.5px;font-weight:700;color:var(--cyan);margin:2px 0 1px}
+  .cp-rail.groupes .cp-c{font-size:12.5px;line-height:1.4;opacity:.9;margin:2px 0 4px}
+  .cp-rail.groupes .cp-p{font-size:13px;margin-top:auto}
+  .cp-rail.groupes .cp-p strong{font-size:16px}
+  .cp-rail.groupes .cp-p{align-self:flex-start}
+  .r-livr{margin:10px 0 0;padding:9px 12px;border-radius:12px;border:1px dashed color-mix(in srgb,var(--cyan) 55%,transparent);background:color-mix(in srgb,var(--cyan) 7%,transparent);font-size:13px;line-height:1.45;color:var(--text)}
+  .cp-voir{margin-top:6px;font-size:13px;font-weight:800;color:var(--pink)}
+  .cp-rail.groupes .cp[aria-pressed=true] .cp-voir::after{content:' · ton choix actuel';color:var(--muted);font-weight:600}
+  .cp-rail.groupes .cp-reco{top:-9px;right:10px;z-index:1}
+  @media (min-width:720px){
+    .cp-rang{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;margin:0;padding:12px 0 4px}
+    .cp-rail.groupes .cp{display:flex;min-height:0}
+    .cp-grp-t small.glisse{display:none}
+  }
   /* bulles du configurateur */
   .bulles{position:absolute;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:6px;padding:8px;border-radius:18px;background:color-mix(in srgb,var(--bg) 94%,transparent);border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.45)}
   .bulle{width:62px;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--text);font:inherit;cursor:pointer;padding:0;animation:bulle .3s cubic-bezier(.34,1.5,.5,1) both}
@@ -1096,6 +1127,7 @@
           </div>
           <a class="btn" id="rBook" href="#reserver">Choisir ma date →</a>
         </div>
+        <p class="r-livr" id="rLivr"></p>
       </div>
       <figure class="r-video" id="rVideo" hidden><video muted loop playsinline preload="none" aria-label="Vidéo du pack"></video><figcaption id="rVideoTxt"></figcaption></figure>
       <div class="rImg" id="rImg" aria-hidden="true"></div>
@@ -1724,11 +1756,35 @@
   ongBar.addEventListener('click',e=>{const b=e.target.closest('button[data-ong]'); if(!b||b.dataset.ong===ONGLET) return; ONGLET=b.dataset.ong; renderRail();
     if(!rail.querySelector('.cp[aria-pressed="true"]')){ const c=rail.querySelector('.cp.reco:not([data-pack="perso"])')||rail.querySelector('.cp:not([data-pack="perso"])'); if(c) c.click(); }   // 16/11 : le détail suit l'onglet
   });
+  // 01/12 (demande : « le choix du pack est mal présenté, fais comme Le matériel de l'accueil ») :
+  // packs rangés par enceinte (320 · 710 · Ultimate), grandes cartes avec photos, contenu, invités et prix ; plus d'onglets
+  const GRP_ENC=[['🔊 Avec la PartyBox 320','240 W · petites fêtes',['apero','pamb']],['🔊 Avec la PartyBox 710','800 W · vraies soirées',['soiree','psshow','club','pclas','pscene']],['🔊 Avec la PartyBox Ultimate','1100 W · grandes fêtes et mariages',['pults','pcult','pmar','ppres']],['💡 Juste des lumières','sans enceinte',['creer']],['🛠️ Sur mesure','tu choisis chaque appareil',['perso']]];
+  function lignesCarte(k){
+    if(k==='creer') return ['1 trépied lumière 6 têtes (lasers, stroboscope)','Sans enceinte : à brancher sur ta sono'];
+    if(k==='perso') return ['Enceintes, lumières, fumée, micros','Tu prends seulement ce que tu veux'];
+    const a=document.querySelector('#materiel .item.pack[data-pack="'+k+'"] ul');
+    if(a) return [...a.querySelectorAll('li')].map(li=>li.textContent.trim());
+    return ((PACKS[k]||{}).items||[]).slice(0,3);
+  }
+  function invCarte(k){
+    const CAP_C={p310:20,p710:45,pult:70}, c=k==='apero'?{p310:1}:PACK_COMPO[k]; if(!c) return 0;
+    return Object.keys(CAP_C).reduce((t,a)=>t+CAP_C[a]*(c[a]||0),0);
+  }
   function renderRail(){
-    renderOnglets();
-    rail.innerHTML=CARTES.filter(c=>!CACHES.has(c[0])&&(c[0]==='perso'||grpDe(c[0])===ONGLET)).map(([k,t,n])=>'<button type="button" class="cp" data-pack="'+k+'" aria-pressed="'+(k===carteActive())+'"><span class="cp-reco">Conseillé</span><span class="cp-img" aria-hidden="true">'+
-      (k==='perso'?'<span class="cp-plus">+</span>':(IMAGES[k]||[]).length?(IMAGES[k]||[]).map(f=>'<img src="'+imgSrc(f)+'" alt=""'+(f==='machine-fumee'?' class="fm"':'')+'>').join(''):'<span class="cp-plus">🎛️</span>')+
-      '</span><span class="cp-t">'+t+'</span><b>'+n+'</b><span class="cp-c">'+contenuCarte(k)+'</span><span class="cp-p"></span></button>').join('');
+    ongBar.hidden=true; ongBar.innerHTML='';
+    rail.classList.add('groupes'); rail.classList.remove('debut','fin');
+    const vis=CARTES.filter(c=>!CACHES.has(c[0])), parK={}; vis.forEach(c=>parK[c[0]]=c);
+    const grps=GRP_ENC.map(g=>[g,g[2].filter(k=>parK[k])]);
+    const autres=vis.map(c=>c[0]).filter(k=>!GRP_ENC.some(g=>g[2].indexOf(k)>=0));   // appareil ajouté dans l'admin : dans « Sur mesure »
+    grps[grps.length-1][1]=autres.concat(grps[grps.length-1][1]);
+    rail.innerHTML=grps.filter(x=>x[1].length).map(([g,ks])=>'<div class="cp-grp"><p class="cp-grp-t"><span>'+g[0]+'</span> <small>'+g[1]+'</small>'+(ks.length>1?'<small class="glisse" aria-hidden="true">glisse →</small>':'')+'</p><div class="cp-rang">'+ks.map(k=>{
+      const [,t,n]=parK[k], inv=invCarte(k), imgs=IMAGES[k]||[];
+      return '<button type="button" class="cp" data-pack="'+k+'" aria-pressed="'+(k===carteActive())+'"><span class="cp-reco">Conseillé</span><span class="cp-img'+(imgs.length>3?' n4':'')+'" aria-hidden="true">'+
+        (k==='perso'?'<span class="cp-plus">+</span>':imgs.length?imgs.map(f=>'<img src="'+imgSrc(f)+'" alt=""'+(f==='machine-fumee'?' class="fm"':'')+'>').join(''):'<span class="cp-plus">🎛️</span>')+
+        '</span><span class="cp-in"><span class="cp-t">'+t+'</span><b>'+n+'</b>'+(inv?'<span class="cp-inv">👥 Jusqu’à ~'+inv+' invités</span>':'')+
+        '<span class="cp-c">'+lignesCarte(k).map((l,i)=>(i?'+ ':'')+l).join('<br>')+((PACK_COMPO[k]&&(PACK_COMPO[k].pult||0)>=2&&window.ult2Attente&&window.ult2Attente())?'<br>⏳ dispo dès le 1er décembre':'')+'</span>'+
+        '<span class="cp-p"></span><span class="cp-voir">'+(k==='perso'?'Composer →':'Voir ce pack →')+'</span></span></button>';
+    }).join('')+'</div></div>').join('');
     try{ rail.querySelectorAll('.cp').forEach(c=>c.classList.toggle('reco',estReco(c.dataset.pack))); }catch(e){}   // au 1er affichage, le curseur n'existe pas encore
     majCartes(); if(typeof majFleches==='function') majFleches();
   }
@@ -1756,11 +1812,13 @@
   }
   function centrerCarte(doux){
     const c=rail.querySelector('.cp[aria-pressed="true"]'); if(!c) return;
-    const x=Math.max(0,c.offsetLeft-(rail.clientWidth-c.offsetWidth)/2);
+    const r=c.closest('.cp-rang')||rail, x=Math.max(0,c.offsetLeft-(r.clientWidth-c.offsetWidth)/2);
+    if(r!==rail){ try{ r.scrollTo({left:x,behavior:doux&&!reduitM?'smooth':'auto'}); }catch(e){ r.scrollLeft=x; } return; }
     try{ rail.scrollTo({left:x,behavior:doux&&!reduitM?'smooth':'auto'}); }catch(e){ rail.scrollLeft=x; }   // anciens Safari : pas d'options
   }
   function majFleches(){
     const max=rail.scrollWidth-rail.clientWidth-2, d=rail.scrollLeft<=2, f=rail.scrollLeft>=max;
+    if(rail.classList.contains('groupes')){ flG.hidden=flD.hidden=true; return; }
     flG.hidden=d; flD.hidden=f; rail.classList.toggle('debut',d); rail.classList.toggle('fin',f);
   }
   rail.addEventListener('scroll',()=>requestAnimationFrame(majFleches),{passive:true});
@@ -1952,7 +2010,7 @@
   const RES = document.querySelector('#trouver .result');
   function majIntro(){
     const k = current, n = +g.value, nb = (n >= 200 ? '200+' : n) + ' invités', el = document.getElementById('rIntro');
-    if (RES.classList.contains('vue-choix')) { el.textContent = '👇 Touche un pack pour voir ce qu’il contient.'; }
+    if (RES.classList.contains('vue-choix')) { el.textContent = '👇 Nos packs, rangés par enceinte. Touche un pack pour le voir en grand.'; }
     else if (k === 'perso') el.textContent = '🛠️ Compose ta soirée : choisis chaque appareil ci-dessous.';
     else if (window.packVoulu === k) el.textContent = '✅ Le pack que tu as choisi :';
     else if (window.effetVoulu && !window.effetManuel) el.textContent = '🎬 Le pack de la vidéo, pour ta fête (' + nb + ') :';
@@ -2263,6 +2321,10 @@
   const CENTRE = { lat: 43.6403, lon: 5.0973 };
   let ADR = null;   // { label, ville, lat, lon, km, src, calcul }
   // 27/11 : Salon à prix fixe ; dès LIVR.demi € de location : offerte jusqu'à LIVR.gratuitKm km, moitié prix au-delà (même calcul que le script)
+  // 01/12 : le prix de la livraison annoncé dès l'étape « Ton pack » (78 % des visiteurs partaient juste après l'étape livraison)
+  function majLivrPack(){ const el = document.getElementById('rLivr'); if (!el) return; const eu = v => enEuros(v).replace(',00', '');
+    el.innerHTML = '🚚 <b>Livré, installé et repris chez toi</b> : ' + eu(LIVR.salon) + ' dans Salon · ailleurs ' + eu(LIVR.base) + ' + ' + enEuros(LIVR.km) + '/km (jusqu’à ' + LIVR.maxKm + ' km). <b>Offert dès ' + LIVR.demi + ' €</b> de location jusqu’à ' + LIVR.gratuitKm + ' km. Le prix exact s’affiche avec ton adresse.'; }
+  try { majLivrPack(); } catch (e) {}
   function prixLivr(km, ville){
     const p = periode(), l0 = p ? prixLocation(p) : null, loc = l0 == null ? null : l0 - remiseSur(l0);
     const plein = ville === 'Salon-de-Provence' ? LIVR.salon : LIVR.base + LIVR.km * km, rem = loc != null && loc >= (LIVR.demi || 150);
@@ -2989,7 +3051,7 @@
     });
     document.querySelectorAll('[data-prix-we]').forEach(e => { const k = e.dataset.prixWe; if (PACKS[k]) e.textContent = PACKS[k].price; });
     document.querySelectorAll('[data-prix-sem]').forEach(e => { const k = e.dataset.prixSem; if (PACKS[k]) e.textContent = PACKS[k].sem; });
-    if (c.livraison) LIVR = Object.assign({}, LIVR, c.livraison);
+    if (c.livraison) { LIVR = Object.assign({}, LIVR, c.livraison); try { majLivrPack(); } catch (e) {} }
     RETRAIT = c.retrait || null; window.majModes(); if (typeof maj === 'function') try { maj(); } catch (e) {}
     // offre du moment (cachée si le visiteur l'a fermée pendant cette visite)
     if (c.offre && c.offre.texte) {
