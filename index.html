@@ -634,6 +634,17 @@
     .cp-rail.groupes .cp{display:flex;min-height:0}
     .cp-grp-t small.glisse{display:none}
   }
+  /* 02/12 : étape « Ta date » avant le pack */
+  #bk-form .t-date{display:none}
+  #bk-form.mode-date .t-date{display:block}
+  #bk-form.mode-date h3 .t-date{display:inline}
+  #bk-form.mode-date .t-mat,#bk-form.mode-date #bk-recap,#bk-form.mode-date #bk-note320,#bk-form.mode-date #bk-noteult,#bk-form.mode-date #bk-trep-vide{display:none!important}
+  .cp .cp-dispo{font-size:12.5px;font-weight:700;margin:2px 0}
+  .cp .cp-dispo.ok{color:#16A34A}
+  .cp .cp-dispo.non{color:#DC2626}
+  .cp.complet{opacity:.5;filter:grayscale(.8)}
+  .cp.complet .cp-reco,.cp.complet .cp-voir{display:none!important}
+  .cp.complet[aria-pressed=true]{transform:none}
   /* bulles du configurateur */
   .bulles{position:absolute;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:6px;padding:8px;border-radius:18px;background:color-mix(in srgb,var(--bg) 94%,transparent);border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.45)}
   .bulle{width:62px;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--text);font:inherit;cursor:pointer;padding:0;animation:bulle .3s cubic-bezier(.34,1.5,.5,1) both}
@@ -1156,7 +1167,8 @@
     </ol>
     <form class="panel wiz-carte" id="bk-form" novalidate>
      <div class="wiz-pas" data-pas="1">
-      <h3>Ton matériel et ta date</h3>
+      <h3><span class="t-date">C’est pour quand ?</span><span class="t-mat">Ton matériel et ta date</span></h3>
+      <p class="sous t-date">Choisis ta date : on te montre ensuite les packs encore libres ce jour-là. Plusieurs soirées : touche la première, puis la dernière.</p>
       <div class="bk-choix" id="bk-choix" role="group" aria-label="Changer de pack ou d'appareil">
         <button type="button" data-pack="apero">Apéro</button><button type="button" data-pack="soiree">Soirée</button><button type="button" data-pack="club">Club</button><button type="button" data-pack="p310">310</button><button type="button" data-pack="p710">710</button><button type="button" data-pack="pult">Ultimate</button><button type="button" data-pack="fumee">Fumée</button><button type="button" data-pack="ptl">Trépied Laser</button><button type="button" data-pack="ptm">Trépied Lumière</button><button type="button" data-pack="micro">Micros</button><button type="button" data-pack="perso">Mon panier</button>
       </div>
@@ -1797,6 +1809,7 @@
     }).join('')+'</div></div>').join('');
     try{ rail.querySelectorAll('.cp').forEach(c=>c.classList.toggle('reco',estReco(c.dataset.pack))); }catch(e){}   // au 1er affichage, le curseur n'existe pas encore
     majCartes(); if(typeof majFleches==='function') majFleches();
+    if(window.majDispoPacks) window.majDispoPacks();
   }
   renderRail();
   // 16/11 : contenu de chaque formule en mots simples + invités conseillés (mêmes repères que CAP plus bas)
@@ -2021,7 +2034,7 @@
   const RES = document.querySelector('#trouver .result');
   function majIntro(){
     const k = current, n = +g.value, nb = (n >= 200 ? '200+' : n) + ' invités', el = document.getElementById('rIntro');
-    if (RES.classList.contains('vue-choix')) { el.textContent = '👇 Nos packs, rangés par enceinte. Touche un pack pour le voir en grand.'; }
+    if (RES.classList.contains('vue-choix')) { el.textContent = window.introDispo || '👇 Nos packs, rangés par enceinte. Touche un pack pour le voir en grand.'; }
     else if (k === 'perso') el.textContent = '🛠️ Compose ta soirée : choisis chaque appareil ci-dessous.';
     else if (window.packVoulu === k) el.textContent = '✅ Le pack que tu as choisi :';
     else if (window.effetVoulu && !window.effetManuel) el.textContent = '🎬 Le pack de la vidéo, pour ta fête (' + nb + ') :';
@@ -2031,6 +2044,7 @@
     ri.hidden = !inv; ri.textContent = inv ? '👥 Idéal jusqu’à ~' + inv + ' invités' : '';
   }
   function vueChoix(on){
+    if (!on) { window.introDispo = ''; document.getElementById('rChanger').hidden = false; }
     RES.classList.toggle('vue-choix', on); RES.classList.toggle('vue-pack', !on);
     document.getElementById('rChanger').textContent = on ? '← Revenir à mon pack' : '🔄 Changer de pack';
     majIntro();
@@ -2038,6 +2052,44 @@
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
   }
   window.vuePack = () => vueChoix(false);
+  // 02/12 : la date est demandée AVANT le pack → chaque pack dit s'il est libre ce jour-là ; un pack déjà réservé ne peut pas être choisi
+  window.offresVisibles = () => CARTES.filter(c => !CACHES.has(c[0]) && c[0] !== 'perso' && c[0] !== 'creer' && PACKS[c[0]]).map(c => PACKS[c[0]].name);
+  const DISPO = {};
+  const nomDispo = k => k === 'creer' ? 'Trépied à lumières' : PACKS[k] ? PACKS[k].name : null;
+  let dispoV = 0;
+  window.majDispoPacks = async function(auto){
+    const v = ++dispoV, p = window.periodeChoisie && window.periodeChoisie();
+    Object.keys(DISPO).forEach(k => delete DISPO[k]);
+    if (p) for (const c of rail.querySelectorAll('.cp')) { const k = c.dataset.pack, nom = nomDispo(k); if (nom) DISPO[k] = await window.statutPeriode(nom); }
+    if (v !== dispoV) return;
+    const jour = window.jourChoisiTxt ? window.jourChoisiTxt() : '';
+    rail.querySelectorAll('.cp').forEach(c => {
+      const s = DISPO[c.dataset.pack]; c.classList.toggle('complet', s === 'complet');
+      let d = c.querySelector('.cp-dispo'); if (!d) { d = document.createElement('span'); d.className = 'cp-dispo'; const b = c.querySelector('.cp-in b') || c.querySelector('b'); if (b) b.after(d); }
+      d.className = 'cp-dispo' + (s === 'complet' ? ' non' : s === 'libre' ? ' ok' : '');
+      d.textContent = s === 'complet' ? '❌ Déjà réservé ce jour-là' : s === 'libre' ? '✅ Libre ce jour-là' : '';
+      d.hidden = !d.textContent;
+    });
+    majBookDispo();
+    if (auto && DISPO[current] === 'complet') {   // le pack conseillé est déjà pris : on montre directement les autres
+      window.introDispo = '😕 Le ' + VU(PACKS[current].name) + ' est déjà réservé ' + (jour ? 'le ' + jour : 'ce jour-là') + '. Voici les packs encore libres :';
+      vueChoix(true); document.getElementById('rChanger').hidden = true;   // revenir à un pack déjà réservé n'a pas de sens
+    }
+  };
+  function majBookDispo(){
+    const b = document.getElementById('rBook'), p = window.periodeChoisie && window.periodeChoisie();
+    if (!p || current === 'perso') return;
+    if (DISPO[current] === 'complet') { b.classList.add('off'); b.textContent = '❌ Déjà réservé ce jour-là'; }
+    else if (!b.classList.contains('off') || /réservé ce jour/.test(b.textContent)) { b.classList.remove('off'); b.textContent = 'Continuer →'; }
+    try { if (window.majBarreEsp) window.majBarreEsp(); } catch (e) {}
+  }
+  { const s2 = show; show = function(k, r){ s2(k, r); try { majBookDispo(); } catch (e) {} }; }
+  rail.addEventListener('click', e => {   // un pack déjà réservé à la date choisie : on explique au lieu de le choisir
+    const c = e.target.closest('.cp'); if (!c || !c.classList.contains('complet')) return;
+    e.preventDefault(); e.stopPropagation();
+    window.introDispo = '😕 Le ' + VU(PACKS[c.dataset.pack] ? PACKS[c.dataset.pack].name : 'pack') + ' est déjà réservé ce jour-là. Choisis un pack marqué ✅, ou change de date avec ‹ en haut.';
+    majIntro(); try { document.getElementById('rIntro').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (er) {}
+  }, true);
   RES.classList.add('vue-pack');
   let packAvant = null;
   document.getElementById('rChanger').addEventListener('click', () => {
@@ -2151,6 +2203,7 @@
   // disponibilité d'un jour pour l'offre choisie (horaires fixes : un appareil rendu le matin repart le soir même, donc on raisonne par jour)
   function statutDe(data, k){
     if (!data) return 'a_confirmer';
+    if (calTous()) return statutTous(data, k);
     let ov = offreSel.value; const mic = ov.endsWith(MICRO_SUF); if (mic) ov = ov.slice(0, -MICRO_SUF.length);
     const statuts = data.offres && data.offres[ov];
     if (statuts) {
@@ -2168,8 +2221,33 @@
     }
     return inconnu ? 'a_confirmer' : 'libre';
   }
+  // 02/12 (demande : « demander la date avant le pack, pour montrer ce qui est encore dispo ») :
+  // à l'étape « Ta date », le pack n'est pas encore choisi → un jour est libre si AU MOINS un pack avec du son l'est
+  function calTous(){ return pas === 1 && document.body.classList.contains('esp'); }
+  function statutTous(data, k){
+    if (!data.offres) return 'a_confirmer';
+    const noms = window.offresVisibles ? window.offresVisibles() : Object.keys(data.offres);
+    let conf = false, vu = false;
+    for (const o of noms) { const st = data.offres[o]; if (!st) continue; vu = true; const s = st[k] || 'a_confirmer'; if (s === 'libre') return 'libre'; if (s === 'a_confirmer') conf = true; }
+    return !vu || conf ? 'a_confirmer' : 'complet';
+  }
+  // statut d'une offre (nom du CRM) sur TOUTES les soirées choisies : sert à griser les packs déjà réservés à l'étape « Ton pack »
+  window.periodeChoisie = () => periode();
+  window.majModeDate = () => { $('bk-form').classList.toggle('mode-date', pas === 1); if (pas === 1) dessiner(); };
+  window.jourChoisiTxt = () => { const p = periode(); return p ? jourTxt(p.start) : ''; };
+  window.statutPeriode = async nom => {
+    const p = periode(); if (!p) return null;
+    let pire = 'libre';
+    for (let i = 0; i < p.nuits; i++) {
+      const k = plusJ(p.start, i); if (passe(k)) return 'complet';
+      const d = await dispoMois(k.slice(0, 7)), st = d && d.offres && d.offres[nom], v = st ? (st[k] || 'a_confirmer') : 'a_confirmer';
+      if (v === 'complet') return 'complet'; if (v === 'a_confirmer') pire = 'a_confirmer';
+    }
+    return pire;
+  };
   // 18/11 : « plus qu'un disponible » : il ne reste qu'un seul exemplaire de l'offre choisie ce soir-là, alors qu'il y en a plusieurs d'habitude
   function dernierDe(data, k){
+    if (calTous()) return false;
     if (!data || !data.reste || !data.reste[k] || !data.compos || !data.stock) return false;
     let ov = offreSel.value; if (ov.endsWith(MICRO_SUF)) ov = ov.slice(0, -MICRO_SUF.length);
     let compo = data.compos[ov];
@@ -2194,7 +2272,7 @@
   function proposerAttente(k){
     attDate = k;
     const box = $('bk-liste-attente'); box.hidden = false;
-    $('att-titre').textContent = 'Le ' + jourTxt(k) + ' est complet pour : ' + VU(offreSel.value.replace(/^Panier perso : /, '')) + '.';
+    $('att-titre').textContent = calTous() ? 'Le ' + jourTxt(k) + ' est complet : tout notre matériel est déjà réservé.' : 'Le ' + jourTxt(k) + ' est complet pour : ' + VU(offreSel.value.replace(/^Panier perso : /, '')) + '.';
     $('att-msg').textContent = '';
     const m = ($('bk-email') || {}).value; if (m && !$('att-mail').value) $('att-mail').value = m.trim();
     box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -2622,6 +2700,8 @@
     document.querySelectorAll('.a-remplir').forEach(x => x.classList.remove('a-remplir'));
     if (n === 4) { resume(); majCompteZone(); if ($('bk-promo').value && !promoActif) appliquerCode(); }
     avant.hidden = true; apres.hidden = false; pas = n;
+    carte.classList.toggle('mode-date', n === 1);   // 02/12 : étape « Ta date » sans pack choisi
+    if ((n === 1) !== (+avant.dataset.pas === 1)) dessiner();   // le calendrier change de mode (tous les packs / le pack choisi)
     if (!reduit && avant !== apres) apres.animate([{ opacity: 0, transform: 'translateX(' + (40 * sens) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
     // fil d'étapes
     $('wiz-etapes').style.setProperty('--av', Math.min(n - 1, 3) / 3);
@@ -2649,6 +2729,12 @@
     if (el.focus && el.id !== 'cal' && el.type !== 'checkbox') setTimeout(() => el.focus({ preventScroll: true }), 300);
   }
   function wizSuivant(){
+    if (calTous()) {   // 02/12 : la date est choisie → on passe au choix du pack (packs déjà réservés grisés)
+      const m = manque(1);
+      if (m && periode()) { if (window.espPack) window.espPack(); return true; }
+      if (m) { $('bk-msg').hidden = true; aide(m.txt); signaler(m.el); return false; }
+      if (window.espPack) window.espPack(); return true;
+    }
     if (pas === 1 && trepVide() && periode()) {
       let b = $('bk-trep-vide');
       if (!b) { b = document.createElement('div'); b.id = 'bk-trep-vide'; $('bk-recap').after(b); }
@@ -2718,7 +2804,8 @@
   let boutonVisible = false;
   function visibiliteBarre(){
     const B0 = document.body, etapePack = B0.classList.contains('esp') && B0.dataset.phase === 'pack' && B0.dataset.fq === '4';   // 24/11 : à l'étape « Ton pack », le bouton pour continuer reste toujours à l'écran
-    const barre = $('barre-total'), montrer = (etapePack ? !$('rBook').classList.contains('off') : scrollY > 500 && !boutonVisible) && pas < 5 && !document.querySelector('.pause');
+    const etapeDate = B0.classList.contains('esp') && B0.dataset.phase === 'resa' && pas === 1;   // 02/12 : pas de pack choisi à l'étape « Ta date »
+    const barre = $('barre-total'), montrer = (etapePack ? !$('rBook').classList.contains('off') : scrollY > 500 && !boutonVisible && !etapeDate) && pas < 5 && !document.querySelector('.pause');
     barre.hidden = !montrer; barre.inert = !montrer; document.body.classList.toggle('avec-barre', montrer);
     // bulle d'aide : après le haut de page, pas une fois la demande envoyée, pas pendant l'écran d'envoi
     const aide = $('aide-wa'); if (aide) aide.hidden = !(scrollY > 400 && pas < 5 && $('bk-attente').hidden && !document.querySelector('.pause'));
@@ -3347,7 +3434,7 @@
   (() => {
     const B = document.body, $e = id => document.getElementById(id);
     const doux = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const NOMS = ['Ta fête', 'Tes invités', 'Électricité sur place', 'Ton pack', 'Ta date', 'Livraison ou retrait', 'Tes infos', 'Récap'];
+    const NOMS = ['Ta fête', 'Tes invités', 'Électricité sur place', 'Ta date', 'Ton pack', 'Livraison ou retrait', 'Tes infos', 'Récap'];   // 02/12 : la date avant le pack
     let ouvert = false, phase = 'pack', fq = 1, vu = false, passe = false, anime = false, scrollAccueil = 0;
     const rejouer = el => { passe = true; try { el.click(); } finally { passe = false; } };
     // aucune réponse cochée d'avance : le client choisit lui-même sa fête et la prise
@@ -3372,7 +3459,7 @@
       } catch (e) {}
     }
     function majTete(){
-      const p = pasResa(), fini = phase === 'resa' && p === 5, n = phase === 'pack' ? fq : 4 + Math.min(p, 4);
+      const p = pasResa(), fini = phase === 'resa' && p === 5, n = phase === 'pack' ? (fq === 4 ? 5 : fq) : p === 1 ? 4 : 4 + Math.min(p, 4);
       if (ouvert) etapeVue(fini ? 9 : n);
       $e('esp-num').textContent = fini ? 'C\'est envoyé' : 'Étape ' + n + ' sur 8';
       $e('esp-nom').textContent = fini ? 'Demande envoyée ✓' : n === 6 && !window.RETRAIT_ON ? 'Livraison' : NOMS[n - 1];
@@ -3387,11 +3474,15 @@
       phase = 'pack'; fq = n; majTete(); window.scrollTo(0, 0);
       if (n === 4 && window.effetAuto) window.effetAuto();
       if (n === 4 && window.vuePack) window.vuePack();
+      if (n === 4 && window.majDispoPacks) window.majDispoPacks(true);
       if (!sil) entree(n === 4 ? document.querySelector('#trouver .result') : document.querySelector('#trouver .fq[data-fq="' + n + '"]'), sens);
     }
     function allerResa(sil){ phase = 'resa'; fq = 4; majTete(); window.scrollTo(0, 0); if (!sil) entree($e('wiz'), 1); }
+    // 02/12 : étape « Ta date » (calendrier, avant le pack) et suite après le pack (livraison)
+    function allerDate(sil){ if (window.wizAller) window.wizAller(1); allerResa(sil); if (window.majModeDate) window.majModeDate(); }
+    function apresPack(){ if (window.wizAller) window.wizAller(window.periodeChoisie && window.periodeChoisie() ? 2 : 1); allerResa(); }
     const aller = (c, sil) => c === 'resa' ? allerResa(sil) : allerFq(c, sil);
-    window.espResa = () => { if (ouvert) allerResa(); };
+    window.espResa = () => { if (ouvert) apresPack(); };
     window.espPack = () => { if (ouvert) allerFq(4); };
     // 18/11 : « Je veux ce pack » (fiche) / « Choisir ce pack » (catalogue) : on repart TOUJOURS de l'étape 1 (fête, invités, prise),
     // aucune réponse cochée d'avance ; à l'étape 4 le pack voulu est mis en avant (le client peut en changer)
@@ -3408,7 +3499,8 @@
       return phase === 'resa' ? 'resa' : fq;
     };
     function retour(){
-      if (phase === 'resa') { const p = pasResa(); if (p === 5) return fermer(); if (p > 1) return $e('wiz-prec').click(); return allerFq(4); }
+      if (phase === 'resa') { const p = pasResa(); if (p === 5) return fermer(); if (p === 1) return allerFq(3); if (p === 2) return allerFq(4); return $e('wiz-prec').click(); }
+      if (fq === 4) return allerDate();
       if (fq > 1) return allerFq(fq - 1);
       fermer();
     }
@@ -3496,11 +3588,12 @@
       }
       if (a) {
         e.preventDefault();
-        if (a.id === 'rBook') { if (a.classList.contains('off') || (typeof trepVide === 'function' && trepVide())) return; allerResa(); return; }
+        if (a.id === 'rBook') { if (a.classList.contains('off') || (typeof trepVide === 'function' && trepVide())) return; apresPack(); return; }
         if (a.getAttribute('href') === '#reserver') allerResa(); else allerFq(4);
         return;
       }
       if (t.closest('#bt-btn') && phase === 'pack') { e.preventDefault(); e.stopPropagation(); $e('rBook').click(); return; }
+      if (t.closest('#wiz-prec') && phase === 'resa' && pasResa() === 2) { e.preventDefault(); e.stopPropagation(); allerFq(4); return; }   // 02/12 : avant la livraison, il y a le pack
       const tv = t.closest('#bk-trep-vide [data-vide]');
       if (tv && tv.dataset.vide !== 'ok') allerFq(4, true);
     }, true);
@@ -3512,7 +3605,7 @@
     });
     // questions : on passe tout seul à la suivante après un choix
     document.querySelectorAll('#trouver .choice').forEach(c => c.addEventListener('click', () => { if (ouvert && phase === 'pack' && fq === 1) setTimeout(() => allerFq(2), 260); }));
-    document.querySelectorAll('#trouver .choice-p').forEach(c => c.addEventListener('click', () => { if (ouvert && phase === 'pack' && fq === 3) setTimeout(() => allerFq(4), 260); }));
+    document.querySelectorAll('#trouver .choice-p').forEach(c => c.addEventListener('click', () => { if (ouvert && phase === 'pack' && fq === 3) setTimeout(() => allerDate(), 260); }));
     document.addEventListener('click', e => {
       const s = e.target.closest('[data-esp-suite]'); if (s) { allerFq(+s.dataset.espSuite); return; }
       const m = e.target.closest('[data-esp-fq]'); if (m) allerFq(+m.dataset.espFq);
