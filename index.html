@@ -614,6 +614,8 @@
   .cp-rail.groupes .cp-img{height:86px;margin:0;padding:10px 12px 6px;border-radius:18px 18px 0 0;align-items:flex-end;justify-content:center;background:radial-gradient(70% 90% at 50% 100%,color-mix(in srgb,var(--violet) 22%,transparent),transparent 75%),color-mix(in srgb,var(--text) 4%,transparent)}
   .cp-rail.groupes .cp-img img{max-width:34%}
   .cp-rail.groupes .cp-img.n4 img{max-width:26%}
+  .cp-rail.groupes .cp-img.n6 img{max-width:19%}
+  .cp-rail.groupes .cp-img.n6 img+img{margin-left:-4px}
   .cp-rail.groupes .cp-img img+img{margin-left:-6px}
   .cp-rail.groupes .cp-plus{width:52px;height:52px;align-self:center}
   .cp-in{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 13px 13px;min-width:0}
@@ -1658,6 +1660,14 @@
     pults:{pult:1,fumee:1,trep:1,micro:1},pmar:{pult:2,fumee:1,trep:1,micro:1},
     ppres:{pult:2,fumee:1,trep:2,micro:1},pcult:{pult:2}};   // 16/11 : packs son sans fumée, Ambiance avec
   const PACK_COMPO=Object.assign({soiree:{p710:1},club:{p710:2}},SL_COMPO);
+  // 02/12 (demande : « sur les packs il faut absolument faire apparaître tout le matériel ») : une image par appareil du pack,
+  // dans l'ordre son → fumée → lumière → micros (avant : la fumée et les micros manquaient sur plusieurs packs)
+  Object.keys(PACK_COMPO).forEach(k=>{ const c=PACK_COMPO[k], treps=(IMAGES[k]||[]).filter(f=>/^data:/.test(f)), l=[];
+    [['p310','partybox-stage-320'],['p710','partybox-710'],['pult','partybox-ultimate']].forEach(([a,f])=>{ for(let i=0;i<(c[a]||0);i++) l.push(f); });
+    if(c.fumee) l.push('machine-fumee');
+    for(let i=0;i<(c.trep||0);i++) l.push(treps[i]||treps[0]||svgUri(trepSvg()));
+    if(c.micro) l.push('micros-jbl');
+    IMAGES[k]=l; });
   // le plus petit prix (semaine, dim.→jeu.) en gros, le week-end en dessous
   function majPrixPack(key){
     const we=prixNum(key), se=semNum(key), bas=se>0&&se<we;
@@ -1779,7 +1789,7 @@
     grps[grps.length-1][1]=autres.concat(grps[grps.length-1][1]);
     rail.innerHTML=grps.filter(x=>x[1].length).map(([g,ks])=>'<div class="cp-grp"><p class="cp-grp-t"><span>'+g[0]+'</span> <small>'+g[1]+'</small>'+(ks.length>1?'<small class="glisse" aria-hidden="true">glisse →</small>':'')+'</p><div class="cp-rang">'+ks.map(k=>{
       const [,t,n]=parK[k], inv=invCarte(k), imgs=IMAGES[k]||[];
-      return '<button type="button" class="cp" data-pack="'+k+'" aria-pressed="'+(k===carteActive())+'"><span class="cp-reco">Conseillé</span><span class="cp-img'+(imgs.length>3?' n4':'')+'" aria-hidden="true">'+
+      return '<button type="button" class="cp" data-pack="'+k+'" aria-pressed="'+(k===carteActive())+'"><span class="cp-reco">Conseillé</span><span class="cp-img'+(imgs.length>4?' n6':imgs.length>3?' n4':'')+'" aria-hidden="true">'+
         (k==='perso'?'<span class="cp-plus">+</span>':imgs.length?imgs.map(f=>'<img src="'+imgSrc(f)+'" alt=""'+(f==='machine-fumee'?' class="fm"':'')+'>').join(''):'<span class="cp-plus">🎛️</span>')+
         '</span><span class="cp-in"><span class="cp-t">'+t+'</span><b>'+n+'</b>'+(inv?'<span class="cp-inv">👥 Jusqu’à ~'+inv+' invités</span>':'')+
         '<span class="cp-c">'+lignesCarte(k).map((l,i)=>(i?'+ ':'')+l).join('<br>')+((PACK_COMPO[k]&&(PACK_COMPO[k].pult||0)>=2&&window.ult2Attente&&window.ult2Attente())?'<br>⏳ dispo dès le 1er décembre':'')+'</span>'+
@@ -1955,6 +1965,7 @@
     document.getElementById('rName').textContent=VU(p.name);
     document.getElementById('rImg').classList.remove('n4');
     document.getElementById('rImg').innerHTML=(IMAGES[key]||[]).map(f=>'<img src="'+imgSrc(f)+'" alt=""'+(f==='machine-fumee'?' class="fm"':'')+'>').join('');
+    document.getElementById('rImg').classList.toggle('n4',(IMAGES[key]||[]).length>3);   // 02/12 : jusqu'à 6 images (Prestige)
     document.getElementById('rWhy').textContent=p.why;
     document.getElementById('rPrice').textContent=p.price;
     majPrixPack(key);
