@@ -3615,7 +3615,13 @@
     $e('bk-encore').addEventListener('click', () => { if (ouvert) allerFq(1); });
     new MutationObserver(() => { if (ouvert) majTete(); }).observe($e('bk-form'), { subtree: true, attributes: true, attributeFilter: ['hidden'] });
     // arrivée depuis une autre page (./#reserver, ./#trouver) : on ouvre l'espace directement
-    if (location.hash === '#reserver' || location.hash === '#trouver') {
+    // 03/12 : lien de pub avec ?pack=<clé> (ex. ?src=meta&pack=ppres) : l'espace de réservation s'ouvre tout de suite,
+    // à l'étape 1, et le pack de la pub est mis en avant à l'étape « Ton pack » (le client peut en changer)
+    let packLien = '';
+    try { packLien = (new URLSearchParams(location.search).get('pack') || '').toLowerCase(); } catch (e) {}
+    if (packLien && typeof PACKS !== 'undefined' && PACKS[packLien]) {   // l'adresse garde ?src= (lu plus bas pour la source)
+      window.espDebut(packLien);
+    } else if (location.hash === '#reserver' || location.hash === '#trouver') {
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
       ouvrir(1);
     }
