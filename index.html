@@ -986,6 +986,8 @@
   .fiche-pack .fp-plus{list-style:none;padding:0;color:var(--muted);font-size:15px}
   .fiche-pack .fp-prix{font-size:17px;margin:0 0 18px}
   .fiche-pack .fp-go{width:100%;font-size:18px;padding:16px}
+  .fiche-pack.fp-pub .fp-go{position:sticky;bottom:14px;z-index:3;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .fiche-pack .fp-astuce{font-size:14px;opacity:.85;margin:6px 0 12px}
   .item-actions .btn.voir-pack{flex:0 1 auto}
   .fiche-pack .fp-media.fp-app{height:auto;aspect-ratio:9/16;width:min(100%,calc(82vh * 9 / 16));margin:0 auto}
   .fiche-pack .fp-media.fp-app video{object-fit:contain;-webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 5%,#000 93%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 5%,#000 93%,transparent);mask-composite:intersect;box-shadow:none}
@@ -1236,7 +1238,7 @@
       </div>
       <div class="row2" hidden><!-- rempli tout seul depuis « Trouve ton pack » -->
         <div class="field"><label for="bk-fete">Type de fête</label>
-          <select id="bk-fete"><option>Anniversaire</option><option>Soirée entre amis</option><option>Mariage</option><option>Fête de fin d'année</option><option>Événement pro</option><option>Autre</option></select></div>
+          <select id="bk-fete"><option value="">À préciser</option><option>Anniversaire</option><option>Soirée entre amis</option><option>Mariage</option><option>Fête de fin d'année</option><option>Événement pro</option><option>Autre</option></select></div>
         <div class="field"><label for="bk-invites">Invités (environ)</label><input id="bk-invites" type="number" min="1" max="1000"></div>
       </div>
       <div class="field"><label for="bk-message">Message (facultatif)</label><textarea id="bk-message" rows="3" maxlength="500" placeholder="Adresse de livraison, accès, questions…"></textarea></div>
@@ -2759,7 +2761,7 @@
       ['Dates', p ? esc((l.retrait ? 'Retrait le ' : 'Livraison le ') + jourTxt(p.start) + ' à ' + h.replace(':', 'h') + ' · ' + p.nuits + ' soirée' + (p.nuits > 1 ? 's' : '') + (p.veille ? ' (dont la veille, fête en journée)' : '') + (l.retrait ? ' · retour le ' : ' · reprise le ') + jourTxt(plusJ(p.start, p.nuits)) + ' avant 12h00') : '', 1],
       l.retrait ? ['Retrait', 'Gratuit, à ' + esc(villeRetrait()) + ' (adresse envoyée à la confirmation)' + ($('bk-fete-lieu').value.trim() ? '<br><small>🎉 Fête à ' + esc($('bk-fete-lieu').value.trim()) + '</small>' : ''), 2]
                 : ['Livraison', esc(l.nom || '') + (l.etat === 'ok' ? ' · ' + (l.km ? l.km + ' km de Salon · ' : '') + enEuros(l.prix) : ' · prix à confirmer'), 2],
-      ['Tes infos', [$('bk-nom').value.trim(), $('bk-tel').value.trim(), $('bk-email').value.trim(), $('bk-fete').value + ($('bk-invites').value ? ' · ' + ($('bk-invites').value >= 200 ? '200+' : $('bk-invites').value) + ' invités' : '')].filter(Boolean).map(esc).join('<br>') +
+      ['Tes infos', [$('bk-nom').value.trim(), $('bk-tel').value.trim(), $('bk-email').value.trim(), ($('bk-fete').value || 'Fête') + ($('bk-invites').value ? ' · ' + ($('bk-invites').value >= 200 ? '200+' : $('bk-invites').value) + ' invités' : '')].filter(Boolean).map(esc).join('<br>') +
         ($('bk-message').value.trim() ? '<br><i>« ' + esc($('bk-message').value.trim()) + ' »</i>' : ''), 3]
     ];
     $('bk-resume').innerHTML = blocs.map((b, i) => '<div class="bloc" style="--i:' + i + '"><div><span>' + b[0] + '</span><p>' + b[1] + '</p></div><button type="button" data-aller="' + b[2] + '">Modifier</button></div>').join('') +
@@ -2887,7 +2889,7 @@
   // type de fête et invités : repris automatiquement de « Trouve ton pack » (plus demandés à l'étape 3)
   function syncFete(){
     const f = document.querySelector('.choice[aria-pressed="true"]'); if (f) $('bk-fete').value = f.textContent.trim().replace('Autre événement','Autre');
-    const g = document.getElementById('g'); if (g) $('bk-invites').value = g.value;
+    const g = document.getElementById('g'); if (g && (f || !window.modePub)) $('bk-invites').value = g.value;
   }
   document.querySelectorAll('.choice').forEach(c => c.addEventListener('click', syncFete));
   document.getElementById('g').addEventListener('input', syncFete);
@@ -3269,7 +3271,7 @@
     let fpFerme = false;
     const fermerFiche = () => {
       if (fp.hidden || fpFerme) return;
-      const fin = () => { fpFerme = false; const v = fp.querySelector('video'); if (v) v.pause(); fp.hidden = true; fp.innerHTML = ''; document.body.style.overflow = ''; if (fpAvant) fpAvant.focus(); };
+      const fin = () => { fpFerme = false; window.ficheMode = null; const v = fp.querySelector('video'); if (v) v.pause(); fp.hidden = true; fp.innerHTML = ''; document.body.style.overflow = ''; if (fpAvant) fpAvant.focus(); };
       if (!fpDoux()) return fin();
       fpFerme = true;
       const a = fp.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(18px) scale(.985)' }], { duration: 200, easing: 'cubic-bezier(.4,0,1,1)' });
@@ -3277,6 +3279,7 @@
     };
     function ouvrirFiche(k, carte, quelle) {
       const f = FICHES[k]; if (!f) return;
+      fp.classList.remove('fp-pub');
       const appli = quelle === 'appli' && f.v2, vid = appli ? f.v2 : f.v;   // 21/11 : trépied = vidéo « en action » + vidéo de l'appli (2 boutons)
       fpCarte = carte; fpAvant = document.activeElement;
       const doux = !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3302,6 +3305,17 @@
       }
       fp.querySelector('.fp-x').focus();
     }
+    // 04/12 : arrivée par une pub (?pack=<clé>) : on montre D'ABORD la fiche du pack de la pub (vidéo, contenu, prix),
+    // puis « Choisir ma date » ouvre la réservation directement au calendrier (les questions fête / invités deviennent facultatives)
+    window.ficheDepuisPub = k => {
+      const c = document.querySelector('.item.pack[data-pack="' + k + '"]');
+      if (!c || !FICHES[k]) return false;
+      ouvrirFiche(k, c); window.ficheMode = 'pub';
+      fp.classList.add('fp-pub');
+      const ps = c.querySelector('.prixsem'), go = fp.querySelector('.fp-go'); if (go) go.textContent = '📅 Choisir ma date' + (ps ? ' · dès ' + ps.textContent.trim() : '') + ' →';
+      const pr = fp.querySelector('.fp-prix'); if (pr) { const n = document.createElement('p'); n.className = 'fp-astuce'; n.textContent = '✅ Choisis ta date : on te dit tout de suite si le pack est libre. Rien à payer pour réserver.'; pr.after(n); }
+      return true;
+    };
     fp.addEventListener('click', e => {
       if (e.target.closest('.fp-x')) return fermerFiche();
       const ch = e.target.closest('[data-fp-vid]');
@@ -3314,8 +3328,9 @@
       }
       const go = e.target.closest('.fp-go'); if (!go) return;
       // 18/11 : la fiche se ferme tout de suite (sans revenir sur la page) et l'espace de réservation repart de l'étape 1 ; le pack sera choisi à l'étape « Ton pack »
-      e.preventDefault(); const c = fpCarte; fpAvant = null;
+      e.preventDefault(); const c = fpCarte; fpAvant = null; const pub = window.ficheMode === 'pub'; window.ficheMode = null;
       const v = fp.querySelector('video'); if (v) v.pause(); fp.hidden = true; fp.innerHTML = ''; document.body.style.overflow = '';
+      if (pub && c && c.dataset.pack && window.espDate) { window.espDate(c.dataset.pack, e.clientX || null, e.clientY || null); return; }
       if (c && c.dataset.article === 'Trépied à lumières' && window.espDebut) { window.espDebut('creer', e.clientX || null, e.clientY || null); return; }
       const res = c && !c.dataset.pack && c.querySelector('[data-reserver]'); if (res) { res.click(); return; }
       if (window.espDebut) window.espDebut(c && c.dataset.pack, e.clientX || null, e.clientY || null);
@@ -3353,7 +3368,7 @@
           fp.style.transition = 'transform .24s cubic-bezier(.4,0,1,1), opacity .24s';
           fp.style.transform = 'translateY(' + Math.round(window.innerHeight) + 'px)'; fp.style.opacity = '0';
           setTimeout(() => {
-            fpFerme = false; fp.hidden = true; fp.innerHTML = ''; document.body.style.overflow = '';
+            fpFerme = false; window.ficheMode = null; fp.hidden = true; fp.innerHTML = ''; document.body.style.overflow = '';
             fp.style.transition = ''; fp.style.transform = ''; fp.style.opacity = '';
             if (fpAvant) fpAvant.focus();
           }, 260);
@@ -3444,6 +3459,7 @@
     function entree(el, sens){ if (doux && el) el.animate([{ opacity: 0, transform: 'translateX(' + (36 * sens) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 360, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
     function majChoix(){
       const f = document.querySelector('#trouver .choice[aria-pressed="true"]'), g = $e('g'), p = document.querySelector('#trouver .choice-p[aria-pressed="true"]');
+      if (!f && window.modePub) { $e('esp-choix').innerHTML = '<span>🎉 Ta fête et tes invités : tu pourras les préciser plus tard</span>'; return; }
       $e('esp-choix').innerHTML = '<span>🎉 ' + echap(f ? f.textContent.trim() : 'Fête') + '</span><span>👥 ' + (+g.value >= 200 ? '200+' : g.value) + ' invités</span>' +
         '<span>' + (p && p.dataset.prise === 'non' ? '🌳 Sans prise' : '🔌 Prise sur place') + '</span><button type="button" data-esp-fq="1">Modifier</button>';
     }
@@ -3486,8 +3502,18 @@
     window.espPack = () => { if (ouvert) allerFq(4); };
     // 18/11 : « Je veux ce pack » (fiche) / « Choisir ce pack » (catalogue) : on repart TOUJOURS de l'étape 1 (fête, invités, prise),
     // aucune réponse cochée d'avance ; à l'étape 4 le pack voulu est mis en avant (le client peut en changer)
+    window.espDate = (k, x, y) => {
+      if (anime) return;
+      window.packVoulu = k || null; window.effetVoulu = false; window.effetManuel = false; window.modePub = true;
+      document.querySelectorAll('#trouver .choice, #trouver .choice-p').forEach(b => b.setAttribute('aria-pressed', 'false'));
+      if (pasResa() === 5) $e('bk-encore').click();
+      const r2 = $e('bk-fete').closest('.row2'); if (r2) r2.hidden = false;   // fête / invités : facultatifs, à l'étape « Tes infos »
+      $e('bk-fete').value = ''; $e('bk-invites').value = '';
+      ouvrir('resa', x, y, () => { if (window.effetAuto) window.effetAuto(); if (window.wizAller) window.wizAller(1); if (window.majModeDate) window.majModeDate(); majTete(); });
+    };
     window.espDebut = (k, x, y) => {
       if (anime) return;
+      window.modePub = false; { const r2 = $e('bk-fete').closest('.row2'); if (r2) r2.hidden = true; }
       window.packVoulu = k || null; window.effetVoulu = false; window.effetManuel = false;
       document.querySelectorAll('#trouver .choice, #trouver .choice-p').forEach(b => b.setAttribute('aria-pressed', 'false'));
       if (pasResa() === 5) $e('bk-encore').click();
@@ -3620,7 +3646,7 @@
     let packLien = '';
     try { packLien = (new URLSearchParams(location.search).get('pack') || '').toLowerCase(); } catch (e) {}
     if (packLien && typeof PACKS !== 'undefined' && PACKS[packLien]) {   // l'adresse garde ?src= (lu plus bas pour la source)
-      window.espDebut(packLien);
+      if (!(window.ficheDepuisPub && window.ficheDepuisPub(packLien))) window.espDebut(packLien);
     } else if (location.hash === '#reserver' || location.hash === '#trouver') {
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
       ouvrir(1);
