@@ -1005,11 +1005,13 @@
   .fiche-pack .fp-choix button[aria-pressed=true]{color:#1a0d00;background:linear-gradient(90deg,#FF7A1A,#FF5E8A)}
   .ph-play{position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.6);color:#fff;font-size:13px;border:1px solid rgba(255,255,255,.5);pointer-events:none}
   /* 18/11 : bandeau Noël / Nouvel An (affiché du 1er au 31 décembre) */
-  .fetes{margin:18px 0 0;padding:14px 16px;border-radius:16px;border:1px solid color-mix(in srgb,#FACC15 55%,transparent);background:linear-gradient(135deg,color-mix(in srgb,#DC2626 16%,var(--card)),color-mix(in srgb,#FACC15 12%,var(--card)));max-width:560px}
-  .fetes b.t{display:block;font-size:17px;margin-bottom:4px}
-  .fetes ul{list-style:none;margin:6px 0 10px;padding:0;font-size:15px}
-  .fetes li{margin:2px 0}
-  .fetes .btn{padding:11px 20px;font-size:15px}
+  /* 06/12 : bandeau Noël / Nouvel An réduit à une petite pastille d'une ligne (demande : trop voyant) */
+  .fetes{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px auto 0;padding:7px 14px;border-radius:999px;font-size:13px;line-height:1.35;color:var(--text)!important;text-decoration:none;background:color-mix(in srgb,var(--card) 55%,transparent);border:1px solid color-mix(in srgb,#FACC15 30%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);max-width:100%}
+  .fetes[hidden]{display:none}
+  .fetes:hover{border-color:color-mix(in srgb,#FACC15 60%,transparent)}
+  .fetes .fetes-go{color:var(--pink)!important;font-weight:700;white-space:nowrap}
+  .fetes b{font-weight:700;color:inherit}
+  .fetes span{color:inherit}
   .cta-centre{text-align:center;margin-top:30px}
   /* « Le matériel » rangé par catégories (01/11) : une seule catégorie affichée à la fois */
   .mat-onglets{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 18px;padding:2px 2px 6px}
@@ -1051,7 +1053,7 @@
     <p class="hero-lead">Anniversaire, mariage ou soirée entre amis&nbsp;: réserve ton matériel en 2&nbsp;minutes, on s'occupe du reste.</p>
     <div class="ctas"><a class="btn btn-go" href="#trouver" data-esp-go>Réserver ma soirée →</a><a class="btn ghost" href="#materiel">Voir le matériel</a></div>
     <p class="go-sous">Dès <b data-prix-sem="apero">39,90 €</b> la soirée · réservation en 2 minutes</p>
-    <div class="fetes" id="fetes" hidden><b class="t" id="fetes-t">🎄 Noël et 🎆 Nouvel An : les soirées partent vite</b><ul id="fetes-l"></ul><a class="btn" href="#trouver" data-esp-go>Réserver ma soirée de fête →</a></div>
+    <a class="fetes" id="fetes" href="#trouver" data-esp-go hidden><span id="fetes-l"></span><span class="fetes-go">Réserver →</span></a>
     <!-- 17/11 : bloc condensé (demande de l'utilisateur) : 6 pastilles courtes sur 2 colonnes -->
     <ul class="go-plus">
       <li><span aria-hidden="true">👥</span><span><b>On te conseille</b> selon ton nombre d'invités</span></li>
@@ -3721,11 +3723,12 @@
     const ENC = ['JBL PartyBox 310', 'JBL PartyBox 710', 'JBL PartyBox Ultimate'];
     fetch(API + '?action=dispo&mois=' + y + '-12').then(r => r.json()).then(d => {
       if (!d || !d.ok || !d.reste) return;
-      const l = jours.map(([j, txt]) => {
-        const r = d.reste[y + '-12-' + j] || {}; const n = ENC.reduce((t, a) => t + (Number(r[a]) || 0), 0);
-        return '<li>' + txt + ' : ' + (n === 0 ? '<b>complet</b>' : n <= 2 ? '<b>⚡ plus que ' + n + ' enceinte' + (n > 1 ? 's' : '') + '</b>' : 'encore ' + n + ' enceintes disponibles') + '</li>';
-      });
-      document.getElementById('fetes-l').innerHTML = l.join('');
+      const n = jours.map(([j]) => { const r = d.reste[y + '-12-' + j] || {}; return [j, ENC.reduce((t, a) => t + (Number(r[a]) || 0), 0)]; });
+      const ico = { '24': '🎄', '31': '🎆' }, mot = k => k === 0 ? '<b>complet</b>' : k <= 2 ? '<b>⚡ plus que ' + k + '</b>' : 'encore ' + k;
+      let t;
+      if (n.length === 2 && n[0][1] === n[1][1] && n[0][1] > 2) t = '🎄🎆 24 et 31 déc. : encore ' + n[0][1] + ' enceintes';
+      else t = n.map(([j, k]) => ico[j] + ' le ' + j + ' : ' + mot(k)).join(' · ') + ' enceintes';
+      document.getElementById('fetes-l').innerHTML = t;
       document.getElementById('fetes').hidden = false;
     }).catch(() => {});
   })();
