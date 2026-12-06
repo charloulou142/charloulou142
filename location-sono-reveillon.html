@@ -1,0 +1,248 @@
+<!doctype html>
+<!-- © 2026 Mistraloc – Tous droits réservés. Le code, le design, les textes et le fonctionnement de ce site sont protégés par le droit d’auteur (Code de la propriété intellectuelle, art. L.122-4 et L.335-2). Toute reproduction ou copie, même partielle, est interdite sans autorisation écrite. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Location sono pour Noël et le réveillon du Nouvel An à Salon-de-Provence · Mistraloc</title>
+<meta name="description" content="Louer une sono pour le réveillon du 31 ou Noël à Salon-de-Provence : enceintes JBL PartyBox, lumières et fumée livrées et installées. Stock limité les 24 et 31 décembre, réserve tôt.">
+<link rel="canonical" href="https://mistraloc.fr/location-sono-reveillon.html">
+<!-- polices hébergées sur le site (licence SIL OFL, voir fonts/) : plus d'attente des serveurs de Google avant l'affichage -->
+<link rel="preload" href="fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bebas-neue-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style id="polices">
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/bebas-neue-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/source-sans-3-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<meta name="theme-color" content="#0B0714" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3EFF8" media="(prefers-color-scheme: light)">
+<script>
+  // Thème choisi par le visiteur (bouton lune / soleil), sinon celui de l'appareil
+  (function(){
+    var d=document.documentElement, t=null;
+    try{ t=localStorage.getItem('audioloc_theme'); }catch(e){}
+    if(t==='light'||t==='dark') d.dataset.theme=t;
+    function sombre(){ return d.dataset.theme ? d.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+    function barre(){ document.querySelectorAll('meta[name=theme-color]').forEach(function(m){ m.removeAttribute('media'); m.content=sombre()?'#0B0714':'#F3EFF8'; }); }
+    if(t) document.addEventListener('DOMContentLoaded',barre);
+    document.addEventListener('click',function(e){
+      if(!e.target.closest('.theme-btn')) return;
+      var nouveau = sombre() ? 'light' : 'dark';
+      function appliquer(){ d.dataset.theme = nouveau; barre(); }
+      try{ localStorage.setItem('audioloc_theme', nouveau); }catch(e){}
+      var b = e.target.closest('.theme-btn').getBoundingClientRect(), x = b.left + b.width/2, y = b.top + b.height/2;
+      if (document.startViewTransition) {
+        var r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        document.startViewTransition(appliquer).ready.then(function(){
+          d.animate({ clipPath: ['circle(0px at '+x+'px '+y+'px)', 'circle('+r+'px at '+x+'px '+y+'px)'] },
+                    { duration: 600, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' });
+        });
+      } else {
+        d.classList.add('theme-anim'); appliquer();
+        setTimeout(function(){ d.classList.remove('theme-anim'); }, 500);
+      }
+    });
+  })();
+</script>
+<link rel="stylesheet" href="style.css?v=7">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  main{max-width:860px;margin:0 auto;padding:56px 20px 80px}
+  main h1{font-family:"Bebas Neue";font-weight:400;font-size:clamp(42px,7vw,64px);line-height:1;margin-bottom:12px}
+  main h2{font-size:23px;margin:40px 0 12px;font-family:inherit;font-weight:700}
+  main h3{font-size:18px;margin:0 0 6px}
+  main p,main li{color:var(--muted);margin-bottom:10px;line-height:1.6}
+  main ul{padding-left:22px}
+  main a{color:var(--cyan)}
+  main b{color:var(--text)}
+  .intro{font-size:19px;max-width:640px}
+  .maj{font-size:14px}
+  .etapes{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px;counter-reset:e}
+  .etapes li{counter-increment:e;position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px 70px;margin:0}
+  .etapes li::before{content:counter(e);position:absolute;left:18px;top:16px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--pink);color:#1A0B00;font-weight:800}
+  .etapes li p{margin:0}
+  .tab-wrap{overflow-x:auto;margin:14px 0 8px;border:1px solid var(--line);border-radius:16px}
+  table{width:100%;border-collapse:collapse;font-size:16px}
+  th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{color:var(--muted);font-weight:600;font-size:14px}
+  td.n,th.n{text-align:right}
+  tr:last-child td{border-bottom:0}
+  .note{font-size:14px}
+  .encadre{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:18px 0}
+  .encadre p:last-child{margin-bottom:0}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+  .liens-pied a{color:inherit}
+  @media (max-width:520px){ .etapes li{padding-left:62px} th,td{padding:10px} }
+
+  main>h1::after{content:"";display:block;width:64px;height:3px;border-radius:3px;margin-top:14px;background:linear-gradient(90deg,#FF7A1A,#F472B6,#A78BFA,#22D3EE)}
+  .sommaire{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+  .sommaire a{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text)!important;text-decoration:none;font-size:14px;font-weight:600;transition:border-color .2s ease,transform .2s ease}
+  .sommaire a:hover{border-color:#F472B6;transform:translateY(-1px)}
+  .bloc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 22px 12px;margin:18px 0;scroll-margin-top:84px}
+  .bloc::before{content:"";position:absolute;left:22px;right:22px;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,122,26,.7),rgba(167,139,250,.7),transparent)}
+  main .bloc>h2{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+  .bloc-ico{flex:0 0 40px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:linear-gradient(140deg,rgba(255,122,26,.18),rgba(167,139,250,.18));border:1px solid rgba(244,114,182,.35)}
+  .bloc .encadre{background:transparent}
+  @media (max-width:520px){.bloc{padding:18px 16px 8px;border-radius:18px}.bloc-ico{flex-basis:36px;width:36px;height:36px;font-size:18px}main .bloc>h2{font-size:20px}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a class="logo" href="./" aria-label="mistraloc · accueil"><svg xmlns="http://www.w3.org/2000/svg" viewBox="26 54 638 102" style="height:30px;width:auto;display:block" role="img" aria-label="mistraloc"><g transform="translate(25.00 12.20) scale(2.0000)"><path d="M8 56 C22 30 36 30 46 50 S70 70 82 44" fill="none" stroke="#FF7A1A" stroke-width="10" stroke-linecap="round"/><circle cx="92" cy="30" r="6.5" fill="#22D3EE"/></g><g fill="currentColor"><path transform="translate(263.00 140.50) scale(0.10000 -0.10000)" d="M61 0V480H171V0ZM380 0V286Q380 334 350.0 360.5Q320 387 276 387Q246 387 222.5 375.0Q199 363 185.0 340.5Q171 318 171 286L128 310Q128 365 152.0 405.0Q176 445 217.0 467.5Q258 490 309 490Q360 490 401.0 468.0Q442 446 466.0 406.0Q490 366 490 310V0ZM699 0V286Q699 334 669.0 360.5Q639 387 595 387Q566 387 542.0 375.0Q518 363 504.0 340.5Q490 318 490 286L428 310Q433 365 460.0 405.0Q487 445 529.5 467.5Q572 490 623 490Q675 490 717.0 468.0Q759 446 784.0 406.0Q809 366 809 310V0Z"/><path transform="translate(346.10 140.50) scale(0.10000 -0.10000)" d="M61 0V480H171V0Z"/><path transform="translate(366.30 140.50) scale(0.10000 -0.10000)" d="M218 -10Q178 -10 141.0 0.5Q104 11 73.0 30.5Q42 50 19 78L89 148Q114 119 146.5 104.5Q179 90 220 90Q257 90 276.0 101.0Q295 112 295 133Q295 155 277.0 167.0Q259 179 230.5 187.5Q202 196 170.5 205.0Q139 214 110.5 229.5Q82 245 64.0 272.0Q46 299 46 342Q46 388 67.5 421.0Q89 454 128.5 472.0Q168 490 223 490Q281 490 325.5 469.5Q370 449 400 408L330 338Q309 364 282.0 377.0Q255 390 220 390Q187 390 169.0 380.0Q151 370 151 351Q151 331 169.0 320.0Q187 309 215.5 301.0Q244 293 275.5 283.5Q307 274 335.5 257.5Q364 241 382.0 213.5Q400 186 400 142Q400 72 351.0 31.0Q302 -10 218 -10Z"/><path transform="translate(406.30 140.50) scale(0.10000 -0.10000)" d="M134 0V680H244V0ZM19 380V480H359V380Z"/><path transform="translate(441.10 140.50) scale(0.10000 -0.10000)" d="M61 0V480H171V0ZM171 267 133 286Q133 377 173.5 433.5Q214 490 296 490Q332 490 361.0 477.0Q390 464 415 435L343 361Q330 375 314.0 381.0Q298 387 277 387Q231 387 201.0 358.0Q171 329 171 267Z"/><path transform="translate(480.60 140.50) scale(0.10000 -0.10000)" d="M262 -10Q197 -10 144.5 23.0Q92 56 61.5 112.5Q31 169 31 239Q31 310 61.5 366.5Q92 423 144.5 456.5Q197 490 262 490Q317 490 359.5 466.5Q402 443 427.0 402.0Q452 361 452 309V171Q452 119 427.5 78.0Q403 37 360.0 13.5Q317 -10 262 -10ZM280 94Q341 94 378.5 135.0Q416 176 416 240Q416 283 399.0 316.0Q382 349 351.5 367.5Q321 386 280 386Q240 386 209.5 367.5Q179 349 161.5 316.0Q144 283 144 240Q144 197 161.5 164.0Q179 131 209.5 112.5Q240 94 280 94ZM409 0V129L428 246L409 362V480H519V0Z"/><path transform="translate(535.60 140.50) scale(0.10000 -0.10000)" d="M61 0V720H171V0Z"/><path transform="translate(555.80 140.50) scale(0.10000 -0.10000)" d="M281 -10Q211 -10 154.0 23.5Q97 57 63.5 114.0Q30 171 30 241Q30 311 63.5 367.0Q97 423 154.0 456.5Q211 490 281 490Q352 490 409.0 457.0Q466 424 499.5 367.5Q533 311 533 241Q533 171 499.5 114.0Q466 57 409.0 23.5Q352 -10 281 -10ZM281 96Q322 96 353.5 114.5Q385 133 402.5 166.0Q420 199 420 241Q420 283 402.0 315.0Q384 347 353.0 365.5Q322 384 281 384Q241 384 209.5 365.5Q178 347 160.5 315.0Q143 283 143 241Q143 199 160.5 166.0Q178 133 209.5 114.5Q241 96 281 96Z"/><path transform="translate(609.10 140.50) scale(0.10000 -0.10000)" d="M282 -10Q211 -10 153.5 23.0Q96 56 63.0 113.0Q30 170 30 240Q30 311 63.0 367.5Q96 424 153.5 457.0Q211 490 282 490Q338 490 386.5 468.5Q435 447 469 407L397 334Q376 359 346.5 371.5Q317 384 282 384Q241 384 209.5 365.5Q178 347 160.5 315.0Q143 283 143 240Q143 198 160.5 165.5Q178 133 209.5 114.5Q241 96 282 96Q317 96 346.5 108.5Q376 121 397 146L469 73Q435 33 386.5 11.5Q338 -10 282 -10Z"/></g><circle cx="357.80" cy="77.10" r="6.50" fill="#22D3EE"/></svg></a>
+  <div class="navlinks"><a class="aide-btn" href="aide.html" aria-label="Aide et guides pas à pas" title="Aide et guides"><span class="ico" aria-hidden="true">?</span><span class="txt">Aide</span></a><button class="theme-btn" type="button" aria-label="Changer de thème (clair / sombre)" title="Clair / sombre"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="btn" href="./#reserver">Réserver</a></div>
+</div></nav>
+<main>
+  <h1>Location sono pour le réveillon à Salon-de-Provence</h1>
+  <p class="intro">Réveillon du 31, Noël en famille ou soirée de fin d'année : on te livre la sono, les lumières et la fumée, on installe, et on reprend tout le lendemain. Les 24 et 31 décembre partent vite : le calendrier montre en direct ce qui reste.</p>
+<style>
+  .packs-ville{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:14px 0}
+  .packs-ville div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;color:var(--muted);font-size:15px}
+  .packs-ville div>b:first-child{display:block;font-size:17px;color:var(--text)}
+  .packs-ville span{display:block;font-size:14px;margin:2px 0 4px}
+  .packs-ville .pour{color:var(--text);font-weight:600}
+  .packs-ville b[data-sem],.packs-ville b[data-we]{color:var(--pink)}
+  .faq-fete details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:8px 0}
+  .faq-fete summary{cursor:pointer;font-weight:700;color:var(--text)}
+  .faq-fete details p{margin:8px 0 0}
+  .autres-fetes a{white-space:nowrap}
+</style>
+
+  <nav class="sommaire" aria-label="Sommaire"><a href="#s-quel-pack-pour-combien-d-invites"><span aria-hidden="true">👥</span>Quel pack pour combien…</a><a href="#s-bon-a-savoir-pour-le-24-et-le-31"><span aria-hidden="true">🎆</span>Bon à savoir pour le 24…</a><a href="#s-livraison-et-installation"><span aria-hidden="true">🚚</span>Livraison et installation</a><a href="#s-questions-frequentes"><span aria-hidden="true">❓</span>Questions fréquentes</a><a href="#s-les-autres-fetes"><span aria-hidden="true">✦</span>Les autres fêtes</a></nav>
+
+  <section class="bloc" id="s-quel-pack-pour-combien-d-invites"><h2><span class="bloc-ico" aria-hidden="true">👥</span><span>Quel pack pour combien d'invités ?</span></h2>
+  <div class="packs-ville"><div><b>Pack Soirée</b><span>1 JBL PartyBox 710</span><span class="pour">👥 jusqu'à ~45 invités</span>dès <b data-sem="Pack Soirée">59,90 €</b> la soirée en semaine · <b data-we="Pack Soirée">79,90 €</b> le week-end</div><div><b>Pack Soirée Show</b><span>PartyBox 710 + trépied de lumières + fumée</span><span class="pour">👥 ~45 invités, ambiance boîte</span>dès <b data-sem="Pack Soirée Show">129,90 €</b> la soirée en semaine · <b data-we="Pack Soirée Show">169,90 €</b> le week-end</div><div><b>Pack Club</b><span>2 JBL PartyBox 710</span><span class="pour">👥 jusqu'à ~90 invités</span>dès <b data-sem="Pack Club">109,90 €</b> la soirée en semaine · <b data-we="Pack Club">149,90 €</b> le week-end</div><div><b>Pack Club Laser</b><span>2 PartyBox 710 + fumée + trépied de lumières</span><span class="pour">👥 jusqu'à ~90 invités, ambiance boîte</span>dès <b data-sem="Pack Club Laser">179,90 €</b> la soirée en semaine · <b data-we="Pack Club Laser">234,90 €</b> le week-end</div></div>
+  <p class="note">💡 Le nombre d'invités est un repère : pour une musique d'ambiance, un pack plus petit suffit ; pour faire danser tout le monde, prends celui au-dessus. Prix par soirée, hors livraison. Tous les packs : <a href="comment-ca-marche.html">comment ça marche</a>.</p>
+  </section>
+
+  <section class="bloc" id="s-bon-a-savoir-pour-le-24-et-le-31"><h2><span class="bloc-ico" aria-hidden="true">🎆</span><span>Bon à savoir pour le 24 et le 31</span></h2>
+  <ul>
+    <li><b>Réserve tôt :</b> le matériel est en quantité limitée, et ces soirées sont les plus demandées de l'année.</li>
+    <li><b>Livraison</b> le jour même entre 17h00 et 19h30, <b>reprise</b> le lendemain avant 12h00.</li>
+    <li><b>Karaoké en famille :</b> 2 micros sans fil en option.</li>
+    <li><b>Les voisins :</b> le bruit la nuit reste encadré, même le 31. Quelques conseils dans <a href="avant-ta-fete.html">Avant ta fête</a>.</li>
+  </ul>
+  </section>
+
+  <section class="bloc" id="s-livraison-et-installation"><h2><span class="bloc-ico" aria-hidden="true">🚚</span><span>Livraison et installation</span></h2>
+  <p>On livre, on installe et on reprend le matériel jusqu'à 25 km autour de Salon-de-Provence : <b>5 € dans Salon</b>, ailleurs 10 € + 0,70 € par km (16 € à Pélissanne, 18 € à Miramas, 26 € à Istres). <b>Dès 150 € de location, la livraison est offerte jusqu'à 15 km</b> et à moitié prix au-delà. Livraison le jour J entre 17h00 et 19h30, à l'heure que tu choisis ; reprise le lendemain de la dernière soirée, avant 12h00. <a href="livraison.html">Voir toutes les communes et leurs prix</a>.</p>
+  </section>
+
+  <section class="bloc" id="s-questions-frequentes"><h2><span class="bloc-ico" aria-hidden="true">❓</span><span>Questions fréquentes</span></h2>
+  <div class="faq-fete">
+    <details><summary>Peut-on encore louer une sono pour le 31 décembre ?</summary><p>Le calendrier de réservation montre en direct ce qui reste libre ce soir-là. Le matériel est en quantité limitée : mieux vaut réserver tôt.</p></details>
+    <details><summary>Quelle sono pour un réveillon de 40 personnes ?</summary><p>Le <b>Pack Soirée</b> (1 JBL PartyBox 710) va jusqu'à environ 45 invités. Pour l'ambiance boîte, le <b>Pack Soirée Show</b> ajoute un trépied de lumières et la fumée.</p></details>
+    <details><summary>Quand livrez-vous et reprenez-vous le matériel ?</summary><p>Livraison le jour J entre 17h00 et 19h30, à l'heure que tu choisis ; reprise le lendemain de la dernière soirée, avant 12h00.</p></details>
+    <details><summary>Combien ça coûte ?</summary><p>Le 31 décembre 2026 est un jeudi : c'est le tarif semaine, par exemple 59,90 € le Pack Soirée et 109,90 € le Pack Club, plus la livraison (5 € dans Salon, offerte jusqu'à 15 km dès 150 € de location).</p></details>
+    <details><summary>Faut-il laisser une caution ?</summary><p>Oui : 200 € par PartyBox 320, 300 € par PartyBox 710, 400 € par PartyBox Ultimate, 50 € pour la machine à fumée ou les micros, 100 € par trépied lumière (Pack Club : 600 €). Tu la bloques par carte depuis ton lien de suivi, deux jours avant (rien n'est débité), ou tu la laisses en espèces. Elle est rendue au retour du matériel.</p></details>
+  </div>
+  </section>
+
+  <section class="bloc" id="s-les-autres-fetes"><h2><span class="bloc-ico" aria-hidden="true">✦</span><span>Les autres fêtes</span></h2>
+  <p class="autres-fetes">Location de sono pour un <a href="location-sono-anniversaire.html">anniversaire</a> · <a href="location-sono-mariage.html">mariage</a> · <a href="location-sono-evjf-evg.html">EVJF / EVG</a>.</p>
+  </section>
+
+<div class="cta"><a class="btn" href="./#reserver">Choisir ma date et réserver</a><a class="btn ghost" href="https://wa.me/33622123963" target="_blank" rel="noopener">Une question ? WhatsApp</a></div>
+</main>
+<style id="pied-css">
+  footer.pied{position:relative;margin-top:40px;padding:46px 0 0;color:var(--muted);font-size:14.5px;background:linear-gradient(to bottom,transparent,rgba(167,139,250,.06))}
+  footer.pied::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#FF7A1A 20%,#F472B6 45%,#A78BFA 65%,#22D3EE 85%,transparent);opacity:.8}
+  .pied-g{display:grid;grid-template-columns:1.35fr 1fr 1.25fr 1fr;gap:30px 34px}
+  .pied h4{margin:0 0 12px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text);font-weight:700}
+  .pied ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .pied a{color:inherit;text-decoration:none;transition:color .2s ease}
+  .pied a:hover{color:var(--text)}
+  .pied-logo{display:inline-block;color:var(--text);margin-bottom:12px}
+  .pied-logo svg{height:26px!important}
+  .pied-marque p{margin:0 0 16px;line-height:1.55;max-width:300px}
+  .pied-reseaux{display:flex;gap:10px}
+  .pied-reseaux a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.03);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+  .pied-reseaux a:hover{transform:translateY(-2px);border-color:#F472B6;box-shadow:0 6px 18px -6px rgba(244,114,182,.6)}
+  .pied-reseaux svg{width:19px;height:19px}
+  .pied-villes{grid-template-columns:1fr 1fr!important;gap:7px 14px!important;font-size:13.5px}
+  .pied-contact a{display:flex;align-items:center;gap:9px}
+  .pied-contact svg{width:17px;height:17px;flex:0 0 17px;color:#FF7A1A}
+  .pied-bas{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;margin-top:38px;padding:18px 0 26px;border-top:1px solid var(--line);font-size:13px}
+  .pied-bas nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+  @media (max-width:900px){.pied-g{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.pied-g{grid-template-columns:1fr;gap:26px}.pied-marque p{max-width:none}footer.pied{padding-top:38px}}
+</style>
+<footer class="pied"><div class="wrap">
+  <div class="pied-g">
+    <div class="pied-marque">
+      <a class="pied-logo" href="./" aria-label="Mistraloc · accueil"><svg xmlns="http://www.w3.org/2000/svg" viewBox="26 54 638 102" style="height:30px;width:auto;display:block" role="img" aria-label="mistraloc"><g transform="translate(25.00 12.20) scale(2.0000)"><path d="M8 56 C22 30 36 30 46 50 S70 70 82 44" fill="none" stroke="#FF7A1A" stroke-width="10" stroke-linecap="round"/><circle cx="92" cy="30" r="6.5" fill="#22D3EE"/></g><g fill="currentColor"><path transform="translate(263.00 140.50) scale(0.10000 -0.10000)" d="M61 0V480H171V0ZM380 0V286Q380 334 350.0 360.5Q320 387 276 387Q246 387 222.5 375.0Q199 363 185.0 340.5Q171 318 171 286L128 310Q128 365 152.0 405.0Q176 445 217.0 467.5Q258 490 309 490Q360 490 401.0 468.0Q442 446 466.0 406.0Q490 366 490 310V0ZM699 0V286Q699 334 669.0 360.5Q639 387 595 387Q566 387 542.0 375.0Q518 363 504.0 340.5Q490 318 490 286L428 310Q433 365 460.0 405.0Q487 445 529.5 467.5Q572 490 623 490Q675 490 717.0 468.0Q759 446 784.0 406.0Q809 366 809 310V0Z"/><path transform="translate(346.10 140.50) scale(0.10000 -0.10000)" d="M61 0V480H171V0Z"/><path transform="translate(366.30 140.50) scale(0.10000 -0.10000)" d="M218 -10Q178 -10 141.0 0.5Q104 11 73.0 30.5Q42 50 19 78L89 148Q114 119 146.5 104.5Q179 90 220 90Q257 90 276.0 101.0Q295 112 295 133Q295 155 277.0 167.0Q259 179 230.5 187.5Q202 196 170.5 205.0Q139 214 110.5 229.5Q82 245 64.0 272.0Q46 299 46 342Q46 388 67.5 421.0Q89 454 128.5 472.0Q168 490 223 490Q281 490 325.5 469.5Q370 449 400 408L330 338Q309 364 282.0 377.0Q255 390 220 390Q187 390 169.0 380.0Q151 370 151 351Q151 331 169.0 320.0Q187 309 215.5 301.0Q244 293 275.5 283.5Q307 274 335.5 257.5Q364 241 382.0 213.5Q400 186 400 142Q400 72 351.0 31.0Q302 -10 218 -10Z"/><path transform="translate(406.30 140.50) scale(0.10000 -0.10000)" d="M134 0V680H244V0ZM19 380V480H359V380Z"/><path transform="translate(441.10 140.50) scale(0.10000 -0.10000)" d="M61 0V480H171V0ZM171 267 133 286Q133 377 173.5 433.5Q214 490 296 490Q332 490 361.0 477.0Q390 464 415 435L343 361Q330 375 314.0 381.0Q298 387 277 387Q231 387 201.0 358.0Q171 329 171 267Z"/><path transform="translate(480.60 140.50) scale(0.10000 -0.10000)" d="M262 -10Q197 -10 144.5 23.0Q92 56 61.5 112.5Q31 169 31 239Q31 310 61.5 366.5Q92 423 144.5 456.5Q197 490 262 490Q317 490 359.5 466.5Q402 443 427.0 402.0Q452 361 452 309V171Q452 119 427.5 78.0Q403 37 360.0 13.5Q317 -10 262 -10ZM280 94Q341 94 378.5 135.0Q416 176 416 240Q416 283 399.0 316.0Q382 349 351.5 367.5Q321 386 280 386Q240 386 209.5 367.5Q179 349 161.5 316.0Q144 283 144 240Q144 197 161.5 164.0Q179 131 209.5 112.5Q240 94 280 94ZM409 0V129L428 246L409 362V480H519V0Z"/><path transform="translate(535.60 140.50) scale(0.10000 -0.10000)" d="M61 0V720H171V0Z"/><path transform="translate(555.80 140.50) scale(0.10000 -0.10000)" d="M281 -10Q211 -10 154.0 23.5Q97 57 63.5 114.0Q30 171 30 241Q30 311 63.5 367.0Q97 423 154.0 456.5Q211 490 281 490Q352 490 409.0 457.0Q466 424 499.5 367.5Q533 311 533 241Q533 171 499.5 114.0Q466 57 409.0 23.5Q352 -10 281 -10ZM281 96Q322 96 353.5 114.5Q385 133 402.5 166.0Q420 199 420 241Q420 283 402.0 315.0Q384 347 353.0 365.5Q322 384 281 384Q241 384 209.5 365.5Q178 347 160.5 315.0Q143 283 143 241Q143 199 160.5 166.0Q178 133 209.5 114.5Q241 96 281 96Z"/><path transform="translate(609.10 140.50) scale(0.10000 -0.10000)" d="M282 -10Q211 -10 153.5 23.0Q96 56 63.0 113.0Q30 170 30 240Q30 311 63.0 367.5Q96 424 153.5 457.0Q211 490 282 490Q338 490 386.5 468.5Q435 447 469 407L397 334Q376 359 346.5 371.5Q317 384 282 384Q241 384 209.5 365.5Q178 347 160.5 315.0Q143 283 143 240Q143 198 160.5 165.5Q178 133 209.5 114.5Q241 96 282 96Q317 96 346.5 108.5Q376 121 397 146L469 73Q435 33 386.5 11.5Q338 -10 282 -10Z"/></g><circle cx="357.80" cy="77.10" r="6.50" fill="#22D3EE"/></svg></a>
+      <p>Location d'enceintes JBL PartyBox, de lumières et de fumée à Salon-de-Provence et alentours. Livré, installé, repris le lendemain.</p>
+      <div class="pied-reseaux">
+        <a href="https://www.instagram.com/mistraloc/" target="_blank" rel="noopener" aria-label="Instagram @mistraloc" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a>
+        <a href="https://www.tiktok.com/@mistraloc" target="_blank" rel="noopener" aria-label="TikTok @mistraloc" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.4 1.4V6.7a4.6 4.6 0 0 1-4.4-4.7z"/></svg></a>
+        <a href="https://www.facebook.com/mistraloc" target="_blank" rel="noopener" aria-label="Facebook Mistraloc" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1a23 23 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V22z"/></svg></a>
+        <a href="https://wa.me/33622123963" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1c-.2.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg></a>
+      </div>
+    </div>
+    <div><h4>Louer</h4><ul>
+      <li><a href="./#reserver">Réserver ma soirée</a></li>
+      <li><a href="comment-ca-marche.html">Comment ça marche</a></li>
+      <li><a href="livraison.html">Zone de livraison</a></li>
+      <li><a href="avant-ta-fete.html">Avant ta fête</a></li>
+      <li><a href="offrir.html">Offrir une soirée</a></li>
+      <li><a href="aide.html">Aide et guides</a></li>
+      <li><a href="lumieres.html">Guide des lumières</a></li>
+    </ul></div>
+    <div><h4>On livre à</h4><ul class="pied-villes"><li><a href="location-sono-salon-de-provence.html">Salon-de-Provence</a></li><li><a href="location-sono-istres.html">Istres</a></li><li><a href="location-sono-miramas.html">Miramas</a></li><li><a href="location-sono-pelissanne.html">Pélissanne</a></li><li><a href="location-sono-lancon-provence.html">Lançon-Provence</a></li><li><a href="location-sono-berre-l-etang.html">Berre-l'Étang</a></li><li><a href="location-sono-saint-martin-de-crau.html">Saint-Martin-de-Crau</a></li><li><a href="location-sono-lambesc.html">Lambesc</a></li><li><a href="location-sono-eyguieres.html">Eyguières</a></li><li><a href="location-sono-saint-chamas.html">Saint-Chamas</a></li><li><a href="location-sono-grans.html">Grans</a></li><li><a href="location-sono-rognac.html">Rognac</a></li></ul></div>
+    <div class="pied-contact"><h4>Contact</h4><ul>
+      <li><a href="https://wa.me/33622123963" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1c-.2.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>WhatsApp</a></li>
+      <li><a href="tel:+33622123963"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>06 22 12 39 63</a></li>
+      <li><a href="mailto:contact@mistraloc.fr"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></g></svg>contact@mistraloc.fr</a></li>
+    </ul></div>
+  </div>
+  <div class="pied-bas"><span>© 2026 Mistraloc · Tous droits réservés</span>
+    <nav aria-label="Informations légales"><a href="conditions.html">Conditions de location</a><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html">Mentions légales</a></nav></div>
+</div></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "url": "https://mistraloc.fr/location-sono-reveillon.html", "mainEntity": [{"@type": "Question", "name": "Peut-on encore louer une sono pour le 31 décembre ?", "acceptedAnswer": {"@type": "Answer", "text": "Le calendrier de réservation montre en direct ce qui reste libre ce soir-là. Le matériel est en quantité limitée : mieux vaut réserver tôt."}}, {"@type": "Question", "name": "Quelle sono pour un réveillon de 40 personnes ?", "acceptedAnswer": {"@type": "Answer", "text": "Le Pack Soirée (1 JBL PartyBox 710) va jusqu'à environ 45 invités. Pour l'ambiance boîte, le Pack Soirée Show ajoute un trépied de lumières et la fumée."}}, {"@type": "Question", "name": "Quand livrez-vous et reprenez-vous le matériel ?", "acceptedAnswer": {"@type": "Answer", "text": "Livraison le jour J entre 17h00 et 19h30, à l'heure que tu choisis ; reprise le lendemain de la dernière soirée, avant 12h00."}}, {"@type": "Question", "name": "Combien ça coûte ?", "acceptedAnswer": {"@type": "Answer", "text": "Le 31 décembre 2026 est un jeudi : c'est le tarif semaine, par exemple 59,90 € le Pack Soirée et 109,90 € le Pack Club, plus la livraison (5 € dans Salon, offerte jusqu'à 15 km dès 150 € de location)."}}, {"@type": "Question", "name": "Faut-il laisser une caution ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui : 200 € par PartyBox 320, 300 € par PartyBox 710, 400 € par PartyBox Ultimate, 50 € pour la machine à fumée ou les micros, 100 € par trépied lumière (Pack Club : 600 €). Tu la bloques par carte depuis ton lien de suivi, deux jours avant (rien n'est débité), ou tu la laisses en espèces. Elle est rendue au retour du matériel."}}]}</script>
+<script>
+  fetch('https://script.google.com/macros/s/AKfycbwqR6HDTI4lbDZxqtruraOBJUklTni0lYWXLAFTAqC_xQABtG40MJ0W2dYDp7xZK0hs/exec?action=config').then(r => r.json()).then(c => {
+    if (!c || !c.ok) return;
+    const eur = v => { const x = Math.round(v * 100) / 100; return (Number.isInteger(x) ? String(x) : x.toFixed(2).replace('.', ',')) + ' €'; };
+    document.querySelectorAll('[data-sem]').forEach(e => { const v = (c.prixSem || {})[e.dataset.sem]; if (v != null) e.textContent = eur(v); });
+    document.querySelectorAll('[data-we]').forEach(e => { const v = (c.prix || {})[e.dataset.we]; if (v != null) e.textContent = eur(v); });
+  }).catch(() => {});
+</script>
+<script>
+  // Compteur de visites anonyme (sans cookie) — voir la politique de confidentialité
+  (() => {
+    // 28/11 : d'où vient ce visiteur ? 1re source + dernière source + nombre de visites, gardés 90 jours SUR SON APPAREIL
+    // (pas d'identifiant, rien n'est envoyé ici) ; envoyés seulement avec une demande de réservation → CRM « Venu par »
+    try {
+      const q = new URLSearchParams(location.search); let k = (q.get('src') || '').toLowerCase();
+      if (!k && (q.get('gclid') || q.get('gbraid') || q.get('wbraid'))) k = 'gads';
+      k = /^(gads|fb|ig|tt|gbp|meta)$/.test(k) ? 'src.' + k : '';
+      let r = ''; try { r = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+      if ((k || !/^(mistraloc|audioloc)\.fr$/.test(r)) && !sessionStorage.getItem('mistraloc_ovu')) {
+        sessionStorage.setItem('mistraloc_ovu', '1');
+        const t = Date.now(), s0 = (k || r).slice(0, 80);
+        let o = null; try { o = JSON.parse(localStorage.getItem('mistraloc_origine') || 'null'); } catch (e) {}
+        if (!o || !(t - o.d < 90 * 864e5)) o = { p: s0, d: t, n: 0 };
+        o.n = (o.n || 0) + 1; o.l = s0; o.ld = t;
+        localStorage.setItem('mistraloc_origine', JSON.stringify(o));
+      }
+    } catch (e) {}
+    try { if (new URLSearchParams(location.search).get('moi') === 'mx7k2p') { localStorage.setItem('audioloc_moi', '1'); history.replaceState(null, '', location.pathname + location.hash); } if (localStorage.getItem('audioloc_moi')) return; } catch (e) {}   // lien secret du propriétaire : cet appareil n'est plus compté
+    if (navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|inspectiontool|facebookexternalhit|phantom|selenium|puppeteer|playwright/i.test(navigator.userAgent || '')) return;   // robots et navigateurs automatiques (tests) : pas comptés
+    let nv = '0'; try { const d = +localStorage.getItem('mistraloc_deja') || 0; if (!d || Date.now() - d > 395 * 864e5) { nv = '1'; localStorage.setItem('mistraloc_deja', String(Date.now())); } } catch (e) {}   // nouveau visiteur ? (repère sans identifiant, 13 mois max)
+    // 18/11 : clic sur « Appeler » ou WhatsApp = compté (anonyme : juste +1 du jour, et si le visiteur vient de la pub Google)
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href^="tel:"], a[href*="wa.me/"], #aide-wa'); if (!a) return;
+      let src = ''; try { src = sessionStorage.getItem('mistraloc_src') || ''; } catch (x) {}
+      fetch('https://script.google.com/macros/s/AKfycbwqR6HDTI4lbDZxqtruraOBJUklTni0lYWXLAFTAqC_xQABtG40MJ0W2dYDp7xZK0hs/exec?action=contact&t=' + (/^tel:/.test(a.getAttribute('href') || '') ? 'tel' : 'wa') + (src === 'gads' ? '&src=gads' : '') + (() => { try { const v = sessionStorage.getItem('mistraloc_vid'); return v ? '&id=' + v : ''; } catch (x) { return ''; } })(), { keepalive: true, mode: 'no-cors' }).catch(() => {});
+    }, true);
+    let n = '1'; try { if (sessionStorage.getItem('audioloc_v')) n = '0'; else sessionStorage.setItem('audioloc_v', '1'); } catch (e) {}
+    let s = ''; try { s = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+    let vid = ''; try { vid = sessionStorage.getItem('mistraloc_vid') || ''; if (!/^[a-z0-9]{8,12}$/.test(vid)) { vid = (Math.random().toString(36).slice(2) + '0000000000').slice(0, 10); sessionStorage.setItem('mistraloc_vid', vid); } } catch (e) {}   // 26/11 : identifiant aléatoire de la visite (cet onglet seulement) : pages vues dans l'ordre
+    const vu = z => fetch('https://script.google.com/macros/s/AKfycbwqR6HDTI4lbDZxqtruraOBJUklTni0lYWXLAFTAqC_xQABtG40MJ0W2dYDp7xZK0hs/exec?action=visite&p=fete&n=' + n + '&s=' + encodeURIComponent(s) + '&nv=' + nv + '&m=' + (/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || '') ? 1 : 0) + '&id=' + vid + '&u=' + encodeURIComponent(location.pathname.slice(0, 60)) + (z ? '&v=' + encodeURIComponent(z) : '')).catch(() => {});
+    if (n === '1') { const c = new AbortController(); setTimeout(() => c.abort(), 2500); fetch('https://get.geojs.io/v1/ip/geo.json', { signal: c.signal }).then(r => r.json()).then(g => vu([g.city, g.region].filter(Boolean).join(', ') + (g.country_code && g.country_code !== 'FR' ? ' (' + g.country_code + ')' : ''))).catch(() => vu('')); } else vu('');   // 26/11 : zone approximative (ville de l'opérateur internet) ; l'adresse IP n'est jamais enregistrée
+  })();
+</script>
+</body>
+</html>
