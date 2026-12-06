@@ -1501,10 +1501,10 @@
     v.addEventListener('playing', () => h.classList.add('video-ok'));
     const base = innerWidth > innerHeight && innerWidth >= 760 ? 'videos/fond-accueil-ordi' : 'videos/fond-accueil';
     const hevc = (v.canPlayType('video/mp4; codecs="hvc1"') || '') === 'probably';
-    v.poster = base + '.jpg?v=4'; v.preload = 'auto';
+    v.poster = base + '.jpg?v=5'; v.preload = 'auto';
     let essaiH264 = false;
-    v.addEventListener('error', () => { if (hevc && !essaiH264) { essaiH264 = true; v.src = base + '.mp4?v=4'; v.load(); lire(); } });
-    v.src = base + (hevc ? '-hevc' : '') + '.mp4?v=4';
+    v.addEventListener('error', () => { if (hevc && !essaiH264) { essaiH264 = true; v.src = base + '.mp4?v=5'; v.load(); lire(); } });
+    v.src = base + (hevc ? '-hevc' : '') + '.mp4?v=5';
     // Lecture : relancée dès qu'elle s'arrête alors que la page est visible ; si le navigateur refuse (mode économie d'énergie
     // de l'iPhone…), elle repart au premier toucher, défilement ou clic
     let attente = false;
