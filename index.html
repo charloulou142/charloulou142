@@ -1044,7 +1044,7 @@
 
 <header class="hero">
   <!-- 19/11 : vraie vidéo du jeu de lumières (mode Dynamique 1) en fond, ralentie et floutée ; chargée après la page -->
-  <div class="fond-video" aria-hidden="true"><video muted loop playsinline preload="none" disablepictureinpicture></video></div>
+  <div class="fond-video" aria-hidden="true"><video muted loop playsinline autoplay preload="none" disablepictureinpicture></video></div>
   <div class="beams" aria-hidden="true"><div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><div class="smoke"></div></div>
   <div class="wrap" style="position:relative">
     <h1><span class="eyebrow">Location d'enceintes &amp; lumière · <span style="white-space:nowrap">Salon-de-Provence</span> <span style="white-space:nowrap">et alentours</span></span> Ta fête,<br><em>en grand.</em></h1>
@@ -1492,27 +1492,46 @@
     const m = () => { f = 0; n.classList.toggle('defile', scrollY > 12); };
     m(); addEventListener('scroll', () => { if (!f) { f = 1; requestAnimationFrame(m); } }, { passive: true }); })();
   // 19/11 : fond vidéo de l'accueil (chargé une fois la page affichée, jamais si « réduire les animations » ou économie de données)
+  // 06/12 : fond vidéo de l'accueil en haute qualité (1080 px, HEVC si l'appareil le lit, sinon H.264) + lecture surveillée en continu
   window.addEventListener('load', () => { try {
     const h = document.querySelector('header.hero'), v = h && h.querySelector('.fond-video video');
-    if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData)) return;
-    v.addEventListener('playing', () => h.classList.add('video-ok'), { once: true });
-    const fondVid = innerWidth < 760 ? 'videos/fond-accueil-tel' : innerWidth > innerHeight ? 'videos/fond-accueil-ordi' : 'videos/fond-accueil'; v.poster = fondVid + '.jpg'; v.src = fondVid + '.mp4';   // 19/11 : version légère (720p, ~2 Mo) pour les téléphones v.load(); const pr = v.play(); if (pr && pr.catch) pr.catch(() => {});
-    // 19/11 : au retour sur la page (autre appli, autre onglet, bouton retour), Safari iPhone ne relance pas toujours la vidéo :
-    // on la relance au retour, quand la page réapparaît, et sinon au premier toucher / défilement
+    if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+    v.addEventListener('playing', () => h.classList.add('video-ok'));
+    const base = innerWidth > innerHeight && innerWidth >= 760 ? 'videos/fond-accueil-ordi' : 'videos/fond-accueil';
+    const hevc = (v.canPlayType('video/mp4; codecs="hvc1"') || '') === 'probably';
+    v.poster = base + '.jpg?v=3'; v.preload = 'auto';
+    let essaiH264 = false;
+    v.addEventListener('error', () => { if (hevc && !essaiH264) { essaiH264 = true; v.src = base + '.mp4?v=3'; v.load(); lire(); } });
+    v.src = base + (hevc ? '-hevc' : '') + '.mp4?v=3';
+    // Lecture : relancée dès qu'elle s'arrête alors que la page est visible ; si le navigateur refuse (mode économie d'énergie
+    // de l'iPhone…), elle repart au premier toucher, défilement ou clic
     let attente = false;
-    const relancer = () => {
-      if (document.hidden || !v.paused || !v.src) return;
-      const pr = v.play();
-      if (pr && pr.catch) pr.catch(() => {
-        if (attente) return; attente = true;
-        const go = () => { attente = false; ['touchstart', 'scroll', 'click'].forEach(t => removeEventListener(t, go, true)); relancer(); };
-        ['touchstart', 'scroll', 'click'].forEach(t => addEventListener(t, go, { capture: true, passive: true }));
-      });
+    const auToucher = () => {
+      if (attente) return; attente = true;
+      const go = () => { attente = false; ['touchstart', 'touchend', 'scroll', 'click', 'keydown'].forEach(t => removeEventListener(t, go, true)); lire(); };
+      ['touchstart', 'touchend', 'scroll', 'click', 'keydown'].forEach(t => addEventListener(t, go, { capture: true, passive: true }));
     };
-    document.addEventListener('visibilitychange', () => { if (document.hidden) v.pause(); else setTimeout(relancer, 60); });
-    addEventListener('pageshow', () => setTimeout(relancer, 60));
-    addEventListener('focus', () => setTimeout(relancer, 60));
-    v.addEventListener('pause', () => { if (!document.hidden) setTimeout(relancer, 400); });   // mise en pause par le système alors que la page est visible
+    const lire = () => {
+      if (document.hidden || !v.src) return;
+      if (!v.paused && !v.ended) return;
+      try { const pr = v.play(); if (pr && pr.catch) pr.catch(auToucher); } catch (e) { auToucher(); }
+    };
+    lire();
+    document.addEventListener('visibilitychange', () => { if (document.hidden) v.pause(); else { lire(); setTimeout(lire, 300); } });
+    addEventListener('pageshow', () => { lire(); setTimeout(lire, 300); });
+    addEventListener('focus', () => setTimeout(lire, 60));
+    v.addEventListener('pause', () => { if (!document.hidden) setTimeout(lire, 250); });
+    v.addEventListener('ended', () => { v.currentTime = 0; lire(); });
+    // vidéo bloquée alors qu'elle a ses données (décodeur coupé) : si l'image n'avance plus pendant 4 s, on recharge et on repart du même point
+    let dernier = -1, fige = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      if (v.paused) { lire(); return; }
+      if (v.currentTime === dernier && v.readyState >= 3) { if (++fige >= 2) { fige = 0; const t = v.currentTime; v.addEventListener('loadedmetadata', () => { try { v.currentTime = t; } catch (e) {} lire(); }, { once: true }); v.load(); } }
+      else { fige = 0; dernier = v.currentTime; }
+    }, 2000);
   } catch (e) {} });
   // 19/11/2026 : une seule PartyBox Ultimate jusqu'au 30/11 (l'autre part en remboursement) : packs à 2 Ultimate réservables à partir du 1er décembre
   window.ULT2_DES = '2026-11-29';   // 29/11 : 2e Ultimate récupérée, plus d'attente
