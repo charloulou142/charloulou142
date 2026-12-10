@@ -227,6 +227,26 @@
   /* bulle d'aide WhatsApp (en bas à droite, au-dessus de la barre du total sur téléphone) */
   .aide-wa{position:fixed;right:14px;bottom:16px;z-index:61;display:flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border-radius:999px;background:#25D366;color:#06301A;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:bottom .25s,opacity .25s,transform .25s;animation:aideIn .45s cubic-bezier(.3,1.5,.5,1)}
   .aide-wa[hidden]{display:none}
+  /* 10/12 : « Rappelle-moi » (prénom + téléphone) et « rien à payer » */
+  .rien-payer{margin-top:10px;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,#22C55E 14%,transparent);border:1px solid color-mix(in srgb,#22C55E 45%,transparent);font-size:14px}
+  .rappel-btn{position:fixed;left:14px;bottom:16px;z-index:95;display:flex;align-items:center;gap:7px;padding:10px 15px;border-radius:999px;border:1px solid color-mix(in srgb,var(--cyan) 60%,transparent);background:var(--card,#160F24);color:var(--text,#fff);font:700 15px/1 inherit;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer;transition:bottom .25s}
+  .rappel-btn[hidden]{display:none}
+  .rappel-btn:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+  @media (max-width:900px){ body.esp.avec-barre .rappel-btn{bottom:86px} }
+  @media (max-width:520px){ .rappel-btn{font-size:13px;padding:8px 12px;left:10px} }
+  .rappel-fond{position:fixed;inset:0;z-index:120;background:rgba(5,2,12,.6);display:flex;align-items:flex-end;justify-content:center}
+  .rappel-fond[hidden]{display:none}
+  .rappel-boite{width:min(440px,100%);background:var(--card,#160F24);color:var(--text,#fff);border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.4)}
+  @media (min-width:600px){ .rappel-fond{align-items:center} .rappel-boite{border-radius:22px} }
+  .rappel-boite h3{font-family:"Bebas Neue";font-weight:400;font-size:28px;margin:0 0 4px}
+  .rappel-boite p{margin:0 0 12px;color:var(--muted);font-size:14px}
+  .rappel-boite label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+  .rappel-boite input{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid var(--line,#3a2d52);background:var(--bg,#0B0714);color:inherit;font-size:16px}
+  .rappel-boite .btn{width:100%;margin-top:14px}
+  .rappel-boite .rap-ligne{display:flex;justify-content:space-between;align-items:center}
+  .rappel-boite .rap-x{background:none;border:0;color:inherit;font-size:24px;cursor:pointer;padding:4px 8px}
+  .rappel-boite small{display:block;margin-top:10px;color:var(--muted);font-size:12px}
+  .rappel-boite .rap-msg{margin-top:10px;font-weight:700}
   .aide-wa svg{width:24px;height:24px;fill:currentColor;flex:0 0 auto}
   .aide-wa:hover{transform:translateY(-2px)}
   .aide-wa:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
@@ -1213,8 +1233,8 @@
       <div class="field"><label for="bk-heure" id="bk-heure-lbl">Heure de livraison *</label>
         <select id="bk-heure" disabled><option value="">Choisis d'abord une date</option></select>
         <small class="livr-txt" id="bk-heure-txt">On livre entre 17h00 et 19h30, et on reprend le matériel le lendemain de la dernière soirée, avant 12h00.</small></div>
-      <div class="field" id="bk-lieu-champ"><label for="bk-lieu">Adresse de livraison *</label>
-        <div class="adr-boite"><input id="bk-lieu" maxlength="120" placeholder="ex. 12 rue des Lilas, Pélissanne" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="bk-adr-liste">
+      <div class="field" id="bk-lieu-champ"><label for="bk-lieu">Ta ville (ou ton adresse) *</label>
+        <div class="adr-boite"><input id="bk-lieu" maxlength="120" placeholder="ex. Pélissanne" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="bk-adr-liste">
         <ul class="adr-liste" id="bk-adr-liste" role="listbox" hidden></ul></div>
         <datalist id="bk-villes"></datalist>
         <small class="livr-txt" id="bk-livr-txt">Livraison, installation et reprise : 5 € dans Salon ; ailleurs 10 € + 0,70 € par km, jusqu'à 25 km. Dès 150 € de location : offerte jusqu'à 15 km, moitié prix au-delà.</small></div>
@@ -1483,11 +1503,73 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1c-.2.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>
   <span>Besoin d'aide ?</span>
 </a>
+<!-- 10/12 : « Rappelle-moi » : le visiteur laisse prénom + téléphone, on le rappelle -->
+<button type="button" class="rappel-btn" id="rappel-btn" hidden>📲 On te rappelle ?</button>
+<div class="rappel-fond" id="rappel-fond" hidden>
+  <form class="rappel-boite" id="rappel-form" role="dialog" aria-modal="true" aria-labelledby="rappel-t" novalidate>
+    <div class="rap-ligne"><h3 id="rappel-t">On te rappelle 📲</h3><button type="button" class="rap-x" id="rappel-x" aria-label="Fermer">×</button></div>
+    <p>Une question, un doute sur le pack ? Laisse ton prénom et ton numéro : on te rappelle très vite (7j/7, 9h-19h30). Gratuit, sans engagement.</p>
+    <label for="rap-prenom">Ton prénom</label><input id="rap-prenom" autocomplete="given-name" maxlength="60" required>
+    <label for="rap-tel">Ton téléphone</label><input id="rap-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="06 12 34 56 78" required>
+    <div class="hp" aria-hidden="true"><label>Site <input id="rap-site" tabindex="-1" autocomplete="off"></label></div>
+    <button type="submit" class="btn" id="rap-ok">Rappelez-moi</button>
+    <div class="rap-msg" id="rap-msg" aria-live="polite"></div>
+    <small>Ton numéro sert uniquement à te rappeler pour cette demande. <a href="confidentialite.html">Confidentialité</a></small>
+  </form>
+</div>
 <div class="barre-total" id="barre-total" hidden>
   <div class="bt-txt"><span id="bt-quoi">Pack Soirée</span><b id="bt-prix">79,90 €</b></div>
   <button type="button" class="btn" id="bt-btn">Choisir ma date</button>
 </div>
 
+<script>
+  // 10/12 : bouton « On te rappelle ? » (visible dans l'espace de réservation, et sur l'accueil après un peu de défilement)
+  (() => {
+    const API = 'https://script.google.com/macros/s/AKfycbwqR6HDTI4lbDZxqtruraOBJUklTni0lYWXLAFTAqC_xQABtG40MJ0W2dYDp7xZK0hs/exec';
+    const b = document.getElementById('rappel-btn'), f = document.getElementById('rappel-fond'), fo = document.getElementById('rappel-form'), msg = document.getElementById('rap-msg');
+    if (!b || !f) return;
+    let envoye = false;
+    try { envoye = sessionStorage.getItem('mistraloc_rappel') === '1'; } catch (e) {}
+    const visible = () => {
+      const merci = document.querySelector('#bk-form .wiz-pas.merci:not([hidden])'), att = document.getElementById('bk-attente');
+      const esp = document.body.classList.contains('esp');
+      const fiche = [...document.querySelectorAll('.fiche-pack')].some(x => !x.hidden && x.getClientRects().length > 0);
+      b.style.bottom = fiche ? '104px' : '';
+      b.hidden = envoye || !f.hidden || !!merci || (att && !att.hidden) || !(esp || fiche || scrollY > 600);
+    };
+    setInterval(visible, 700); addEventListener('scroll', visible, { passive: true });
+    const ouvrir = () => { f.hidden = false; b.hidden = true; msg.textContent = ''; setTimeout(() => document.getElementById('rap-prenom').focus(), 50); };
+    const fermer = () => { f.hidden = true; visible(); };
+    b.addEventListener('click', ouvrir);
+    document.getElementById('rappel-x').addEventListener('click', fermer);
+    f.addEventListener('click', e => { if (e.target === f) fermer(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !f.hidden) fermer(); });
+    fo.addEventListener('submit', async e => {
+      e.preventDefault();
+      const prenom = document.getElementById('rap-prenom').value.trim(), telB = document.getElementById('rap-tel').value;
+      let tel = telB.replace(/[^\d+]/g, ''); if (/^0033/.test(tel)) tel = '+' + tel.slice(2); if (/^\+33\d{9}$/.test(tel)) tel = '0' + tel.slice(3);
+      if (prenom.length < 2) { msg.style.color = 'var(--pink)'; msg.textContent = 'Indique ton prénom.'; return; }
+      if (!/^(0[1-9]\d{8}|\+\d{8,15})$/.test(tel)) { msg.style.color = 'var(--pink)'; msg.textContent = 'Ce numéro ne semble pas valide (ex. 06 12 34 56 78).'; return; }
+      const ok = document.getElementById('rap-ok'); ok.disabled = true; ok.textContent = 'Envoi…'; msg.textContent = '';
+      let contexte = ''; try { contexte = (window.texteAideResa ? window.texteAideResa() : '').replace(/^Bonjour[^\n]*\n?/, '').replace(/\n?Ma question : ?$/, '').replace(/\n/g, ' '); } catch (x) {}
+      if (!contexte) contexte = document.body.classList.contains('esp') ? 'Dans l\'espace de réservation' : 'Sur l\'accueil';
+      let src = ''; try { src = sessionStorage.getItem('mistraloc_src') || ''; } catch (x) {}
+      try {
+        const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'rappel', prenom, tel, contexte: contexte.slice(0, 300), src, site: document.getElementById('rap-site').value }) });
+        const j = await r.json();
+        if (!j.ok) throw new Error(j.erreur === 'trop' ? 'Tu as déjà fait plusieurs demandes : on te rappelle très vite.' : (j.erreur || 'erreur'));
+        envoye = true; try { sessionStorage.setItem('mistraloc_rappel', '1'); } catch (x) {}
+        msg.style.color = '#22C55E'; msg.textContent = '✅ C\'est noté, ' + prenom + ' ! On te rappelle très vite au ' + telB.trim() + '.';
+        ok.textContent = 'Envoyé ✓';
+        setTimeout(fermer, 3500);
+      } catch (err) {
+        msg.style.color = 'var(--pink)';
+        msg.innerHTML = (err && err.message && err.message !== 'erreur' && !/fetch|network/i.test(err.message) ? err.message : 'Oups, l\'envoi n\'a pas marché.') + ' Tu peux aussi <a href="https://wa.me/33622123963" target="_blank" rel="noopener">nous écrire sur WhatsApp</a>.';
+        ok.disabled = false; ok.textContent = 'Rappelez-moi';
+      }
+    });
+  })();
+</script>
 <script>
   // 19/11 : en-tête transparent en haut de page, verre dépoli dès qu'on descend
   (() => { const n = document.querySelector('body>nav.top'); if (!n) return; let f = 0;
@@ -2419,6 +2501,15 @@
     return null;
   }
   const villeDe = txt => { const r = chercheVille(txt); return typeof r === 'string' ? r : null; };
+  // 10/12 : trouve une commune dans un texte libre (« pelissanne », « 13330 », « 12 rue des Lilas Pélissanne »)
+  function villeDansTexte(txt){
+    const d = villeDe(txt); if (d) return d;
+    const m = String(txt || '').match(/\b(\d{5})\b/); if (m && CP[m[1]] && CP[m[1]].indexOf('|') < 0) return CP[m[1]];
+    const n = norme(txt); if (n.length < 3) return null;
+    let best = null; Object.keys(INDEX).forEach(k => { if (k.length >= 4 && n.endsWith(k) && (!best || k.length > best.length)) best = k; });
+    if (!best) Object.keys(ALIAS).forEach(k => { if (n.endsWith(k) && (!best || k.length > best.length)) best = k; });
+    return best ? (INDEX[best] || ALIAS[best]) : null;
+  }
   // retrait gratuit à Salon-de-Provence (demande de Mistraloc, 31/10) : l'adresse exacte est envoyée à la confirmation
   const enRetrait = () => { if (!RETRAIT) return false; const m = document.querySelector('input[name="bk-mode"]:checked'); return !!m && m.value === 'retrait'; };
   const villeRetrait = () => (RETRAIT && RETRAIT.ville) || 'Salon-de-Provence';
@@ -2448,7 +2539,14 @@
     if (enRetrait()) return { etat: 'ok', retrait: true, nom: 'Retrait à ' + villeRetrait(), km: 0, prix: 0 };
     const txt = $('bk-lieu').value.trim();
     if (!txt) return { etat: 'vide' };
-    if (!ADR || ADR.label !== txt) return { etat: 'choisir', nom: txt };   // adresse tapée mais pas choisie dans la liste
+    if (!ADR || ADR.label !== txt) {
+      // 10/12 : la VILLE suffit (l'adresse exacte est demandée à la confirmation) ; on accepte aussi « 12 rue …, Pélissanne » tapé sans choisir
+      const v = villeDansTexte(txt);
+      if (!v) return { etat: 'choisir', nom: txt };
+      if (VILLES[v] > LIVR.maxKm) return { etat: 'loin', nom: v, km: VILLES[v] };
+      const pv = prixLivr(VILLES[v], v);
+      return { etat: 'ok', nom: v, ville: v, km: VILLES[v], prix: pv.prix, demi: pv.demi, offert: pv.offert, villeSeule: true, tape: txt };
+    }
     if (ADR.calcul) return { etat: 'calcul', nom: ADR.label };
     const zone = VILLES[ADR.ville] != null ? VILLES[ADR.ville] <= LIVR.maxKm : ADR.km != null && ADR.km <= LIVR.maxKm + 2;
     if (!zone) return { etat: 'loin', nom: ADR.ville || ADR.label, km: VILLES[ADR.ville] != null ? VILLES[ADR.ville] : Math.round(ADR.km) };
@@ -2610,14 +2708,13 @@
     const l = livraison(), t = $('bk-livr-txt');
     const eu = x => enEuros(x).replace(',00', '');
     const bareme = 'Livraison, installation et reprise : ' + eu(LIVR.salon) + ' dans Salon ; ailleurs ' + eu(LIVR.base) + ' + ' + enEuros(LIVR.km) + ' par km, jusqu\'à ' + LIVR.maxKm + ' km. Dès ' + LIVR.demi + ' € de location : offerte jusqu\'à ' + LIVR.gratuitKm + ' km, moitié prix au-delà.';
-    t.textContent = l.etat === 'ok' ? '✅ Livraison, installation et reprise (' + String(l.km).replace('.', ',') + ' km de Salon) : ' + (l.offert ? 'offerte 🎉 (location de ' + LIVR.demi + ' € ou plus)' : enEuros(l.prix) + (l.demi ? ' (moitié prix 🎉)' : '')) + '.'
+    t.textContent = l.etat === 'ok' ? '✅ ' + (l.villeSeule ? l.nom + ' · ' : '') + 'Livraison, installation et reprise (' + String(l.km).replace('.', ',') + ' km de Salon) : ' + (l.offert ? 'offerte 🎉 (location de ' + LIVR.demi + ' € ou plus)' : enEuros(l.prix) + (l.demi ? ' (moitié prix 🎉)' : '')) + '.' + (l.villeSeule ? ' L\'adresse exacte, on te la demande à la confirmation.' : '')
                   : l.etat === 'calcul' ? 'Calcul de la distance…'
                   : l.etat === 'loin' ? 'Désolé, on livre jusqu\'à ' + LIVR.maxKm + ' km de Salon, et ' + l.nom + ' est à ' + l.km + ' km.' + (RETRAIT ? ' Le retrait à ' + villeRetrait() + ' reste gratuit.' : '')
-                  : l.etat === 'choisir' && adrAucun ? 'Adresse pas trouvée : écris le numéro, la rue PUIS la ville (ex. 12 rue des Lilas, Pélissanne).'
-                  : l.etat === 'choisir' && document.activeElement === $('bk-lieu') ? 'Continue d\'écrire puis choisis ton adresse dans la liste.'
-                  : l.etat === 'choisir' ? 'Choisis ton adresse dans la liste qui s\'affiche (tape le numéro, la rue et la ville).'
+                  : l.etat === 'choisir' && document.activeElement === $('bk-lieu') ? 'Écris le nom de ta ville (ex. Pélissanne) : ça suffit pour le prix.'
+                  : l.etat === 'choisir' ? 'On ne reconnaît pas cette ville : écris juste le nom de ta commune (ex. Pélissanne, Istres…).'
                   : l.etat === 'devis' ? 'On n\'a pas pu calculer la distance : on te confirme le prix de livraison au téléphone.'
-                  : bareme;
+                  : 'La ville suffit pour le prix (l\'adresse exacte, on te la demande à la confirmation). ' + bareme;
     const rouge = l.etat === 'loin' || (l.etat === 'choisir' && document.activeElement !== $('bk-lieu'));
     t.style.color = rouge ? 'var(--pink)' : ''; t.style.fontWeight = rouge || l.etat === 'ok' ? '700' : '';
     const loc0 = prixLocation(p), rem = remiseSur(loc0), loc = loc0 == null ? null : Math.round((loc0 - rem) * 100) / 100, box = $('bk-devis');
@@ -2633,6 +2730,7 @@
         ligne('Total', l.etat === 'ok' ? enEuros(loc + l.prix) : enEuros(loc) + (l.etat === 'devis' ? ' + livraison' : ''), 'tot') +
         '<small>' + (p.nuits > 1 ? 'Plusieurs soirées : la plus chère au prix plein, puis ' + texteDegressif() + '. ' : '') +
         'Vendredi et samedi soir : tarif week-end ; dimanche → jeudi : tarif semaine. Prix confirmé avec toi par téléphone ou WhatsApp.</small>' +
+        '<div class="rien-payer">✅ <b>Rien à payer pour réserver.</b> On te confirme d\'abord par message, tu paies ensuite (carte ou espèces).</div>' +
         (cautionOffre() ? '<div class="caution-info">🔒 <b>Caution à prévoir : ' + enEuros(cautionOffre()) + '</b> par carte (bloquée, rien n\'est débité) ou en espèces, rendue au retour du matériel.</div>' : '');
       // le total « saute » quand il change
       const tb = box.querySelector('.tot b');
@@ -2705,8 +2803,8 @@
     if (n === 2) {
       if (!$('bk-heure').value) return { el: $('bk-heure'), txt: 'Choisis l\'heure de livraison.' };
       if (l.retrait && $('bk-fete-lieu').value.trim().length < 2) return { el: $('bk-fete-lieu'), txt: 'Indique où a lieu ta fête (la ville suffit).' };
-      if (l.etat === 'vide') return { el: $('bk-lieu'), txt: 'Indique l\'adresse de livraison (numéro, rue et ville).' };
-      if (l.etat === 'choisir') return { el: $('bk-lieu'), txt: 'Choisis ton adresse dans la liste des suggestions (sinon on ne peut pas calculer la livraison).' };
+      if (l.etat === 'vide') return { el: $('bk-lieu'), txt: 'Indique ta ville de livraison (la ville suffit).' };
+      if (l.etat === 'choisir') return { el: $('bk-lieu'), txt: 'On ne reconnaît pas cette ville : écris juste le nom de ta commune (ex. Pélissanne).' };
       if (l.etat === 'calcul') return { el: $('bk-lieu'), txt: 'Un instant, on calcule la distance…' };
       if (l.etat === 'loin') return { el: $('bk-lieu'), txt: 'On livre seulement jusqu\'à ' + LIVR.maxKm + ' km de Salon-de-Provence (' + l.nom + ' est à ' + l.km + ' km). Une question ? <a href="https://wa.me/33622123963" target="_blank" rel="noopener">Écris-nous sur WhatsApp</a>.' };
     }
@@ -2850,6 +2948,7 @@
     l.push('Ma question : ');
     return l.join('\n');
   }
+  window.texteAideResa = texteAide;
   $('aide-wa').addEventListener('click', () => { $('aide-wa').href = 'https://wa.me/33622123963?text=' + encodeURIComponent(texteAide()); });
   if ('IntersectionObserver' in window) new IntersectionObserver(e => { boutonVisible = e[0].isIntersecting; visibiliteBarre(); }).observe($('wiz-nav'));
   addEventListener('scroll', () => requestAnimationFrame(visibiliteBarre), { passive: true });
@@ -2947,15 +3046,15 @@
     if (!p) return message('Choisis d\'abord une date dans le calendrier.');
     const heure = $('bk-heure').value;
     if (!heure) { $('bk-heure').focus(); return message(l.retrait ? 'Choisis l\'heure de retrait.' : 'Choisis l\'heure de livraison (sous le calendrier).'); }
-    if (l.etat === 'vide') { $('bk-lieu').focus(); return message('Indique l\'adresse de livraison.'); }
+    if (l.etat === 'vide') { $('bk-lieu').focus(); return message('Indique ta ville de livraison.'); }
     if (l.retrait && $('bk-fete-lieu').value.trim().length < 2) { allerA(2); $('bk-fete-lieu').focus(); return message('Indique où a lieu ta fête (la ville suffit).'); }
-    if (l.etat === 'choisir' || l.etat === 'calcul') { $('bk-lieu').focus(); return message('Choisis ton adresse de livraison dans la liste des suggestions.'); }
+    if (l.etat === 'choisir' || l.etat === 'calcul') { $('bk-lieu').focus(); return message('Écris le nom de ta ville de livraison (ex. Pélissanne).'); }
     if (l.etat === 'loin') { $('bk-lieu').focus(); return message('On livre seulement jusqu\'à ' + LIVR.maxKm + ' km de Salon-de-Provence (' + l.nom + ' est à ' + l.km + ' km). Une question ? <a href="https://wa.me/33622123963" target="_blank" rel="noopener">Écris-nous sur WhatsApp</a>.'); }
     if (!nom || !tel) return message('Indique ton nom et ton téléphone.');
     if (!$('bk-ok').checked) return message('Coche la case d\'accord pour qu\'on puisse traiter ta demande.');
     const data = { nom, tel, email:$('bk-email').value.trim(), lieu: l.retrait ? l.nom : (l.ville || l.nom), mode: l.retrait ? 'retrait' : 'livraison', lieuFete: l.retrait ? $('bk-fete-lieu').value.trim() : '', invites:$('bk-invites').value,
-                   adresse: !l.retrait && ADR ? { label: ADR.label, ville: ADR.ville, lat: ADR.lat, lon: ADR.lon } : null,
-                   fete:$('bk-fete').value, message:(window.sansPrise ? '[Pas de prise électrique sur place] ' : '') + (window.avecFumee && window.parfum ? '[Fumée parfumée : ' + window.parfum + '] ' : '') + $('bk-message').value.trim(), date:p.start, nuits:p.nuits, veille:p.veille, heure, offre:offreSel.value,
+                   adresse: !l.retrait && ADR && !l.villeSeule ? { label: ADR.label, ville: ADR.ville, lat: ADR.lat, lon: ADR.lon } : null,
+                   fete:$('bk-fete').value, message:(window.sansPrise ? '[Pas de prise électrique sur place] ' : '') + (window.avecFumee && window.parfum ? '[Fumée parfumée : ' + window.parfum + '] ' : '') + (l.villeSeule && norme(l.tape) !== norme(l.ville) ? '[Adresse tapée : ' + l.tape + '] ' : '') + $('bk-message').value.trim(), date:p.start, nuits:p.nuits, veille:p.veille, heure, offre:offreSel.value,
                    consentement:true, site:$('bk-site').value, code: promoActif ? promoActif.code : '',
                    src: (() => { try { return sessionStorage.getItem('mistraloc_src') || ''; } catch (e) { return ''; } })(),
                    origine: (() => { try { return JSON.parse(localStorage.getItem('mistraloc_origine') || 'null'); } catch (e) { return null; } })(),
