@@ -830,6 +830,8 @@
   .seo-local{max-width:720px;margin:0 auto;color:var(--muted);font-size:15px;line-height:1.6;text-align:left}
   .seo-local h2{font-size:22px;margin:0 0 10px;color:var(--text);text-align:center}
   .seo-local a{color:var(--cyan);font-weight:700}
+  .offre-noel{margin:10px auto 0!important;padding:8px 14px;border-radius:999px;width:fit-content;max-width:94%;text-align:center;font-size:14px!important;background:color-mix(in srgb,#22C55E 16%,transparent);border:1px solid color-mix(in srgb,#22C55E 50%,transparent)}
+  .offre-noel[hidden]{display:none}
   .go-sous{margin:14px auto 0!important;font-size:14px!important;color:var(--muted);text-align:center}
   /* 10/11 (test « visiteurs ») : conseil selon le nombre d'invités, zone de livraison et téléphone visibles dès le haut */
   .go-plus{list-style:none;margin:16px auto 0;padding:0;max-width:600px;display:grid;grid-template-columns:1fr 1fr;gap:7px;text-align:left;font-size:13px;line-height:1.35;color:var(--muted)}
@@ -1073,6 +1075,7 @@
     <p class="hero-lead">Anniversaire, mariage ou soirée entre amis&nbsp;: réserve ton matériel en 2&nbsp;minutes, on s'occupe du reste.</p>
     <div class="ctas"><a class="btn btn-go" href="#trouver" data-esp-go>Réserver ma soirée →</a><a class="btn ghost" href="#materiel">Voir le matériel</a></div>
     <p class="go-sous">Dès <b data-prix-sem="apero">39,90 €</b> la soirée · réservation en 2 minutes</p>
+      <p class="offre-noel" id="offre-noel" hidden>🎁 <b>Livraison &amp; installation offertes</b> pour toute réservation avant le <b>20 décembre</b></p>
     <a class="fetes" id="fetes" href="#trouver" data-esp-go hidden><span id="fetes-l"></span><span class="fetes-go">Réserver →</span></a>
     <!-- 17/11 : bloc condensé (demande de l'utilisateur) : 6 pastilles courtes sur 2 colonnes -->
     <ul class="go-plus">
@@ -2527,9 +2530,16 @@
   // 27/11 : Salon à prix fixe ; dès LIVR.demi € de location : offerte jusqu'à LIVR.gratuitKm km, moitié prix au-delà (même calcul que le script)
   // 01/12 : le prix de la livraison annoncé dès l'étape « Ton pack » (78 % des visiteurs partaient juste après l'étape livraison)
   function majLivrPack(){ const el = document.getElementById('rLivr'); if (!el) return; const eu = v => enEuros(v).replace(',00', '');
-    el.innerHTML = '🚚 <b>Livré, installé et repris chez toi</b> : ' + eu(LIVR.salon) + ' dans Salon · ailleurs ' + eu(LIVR.base) + ' + ' + enEuros(LIVR.km) + '/km (jusqu’à ' + LIVR.maxKm + ' km). <b>Offert dès ' + LIVR.demi + ' €</b> de location jusqu’à ' + LIVR.gratuitKm + ' km. Le prix exact s’affiche avec ton adresse.'; }
+    el.innerHTML = '🚚 <b>Livré, installé et repris chez toi</b> : ' + eu(LIVR.salon) + ' dans Salon · ailleurs ' + eu(LIVR.base) + ' + ' + enEuros(LIVR.km) + '/km (jusqu’à ' + LIVR.maxKm + ' km). <b>Offert dès ' + LIVR.demi + ' €</b> de location jusqu’à ' + LIVR.gratuitKm + ' km. Le prix exact s’affiche avec ton adresse.'; 
+    if (window.offreLivrActive && window.offreLivrActive()) el.innerHTML = '🎁 <b>Livraison, installation et reprise OFFERTES</b> pour toute réservation avant le 20 décembre (jusqu’à ' + LIVR.maxKm + ' km de Salon).'; }
+  try { majLivrPack(); } catch (e) {}
+  // 10/12 : offre de fin d'année : livraison offerte pour toute demande envoyée avant le 20/12/2026 (heure de Paris) ; le script applique la même règle
+  const offreLivr = () => { try { return new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris' }).format(new Date()) < '2026-12-20'; } catch (e) { return new Date() < new Date('2026-12-20T00:00:00+01:00'); } };
+  window.offreLivrActive = offreLivr;
+  try { const on = document.getElementById('offre-noel'); if (on) on.hidden = !offreLivr(); } catch (e) {}
   try { majLivrPack(); } catch (e) {}
   function prixLivr(km, ville){
+    if (offreLivr()) return { prix: 0, demi: false, offert: true, noel: true };
     const p = periode(), l0 = p ? prixLocation(p) : null, loc = l0 == null ? null : l0 - remiseSur(l0);
     const plein = ville === 'Salon-de-Provence' ? LIVR.salon : LIVR.base + LIVR.km * km, rem = loc != null && loc >= (LIVR.demi || 150);
     const offert = rem && km <= (LIVR.gratuitKm || 0);
@@ -2708,7 +2718,7 @@
     const l = livraison(), t = $('bk-livr-txt');
     const eu = x => enEuros(x).replace(',00', '');
     const bareme = 'Livraison, installation et reprise : ' + eu(LIVR.salon) + ' dans Salon ; ailleurs ' + eu(LIVR.base) + ' + ' + enEuros(LIVR.km) + ' par km, jusqu\'à ' + LIVR.maxKm + ' km. Dès ' + LIVR.demi + ' € de location : offerte jusqu\'à ' + LIVR.gratuitKm + ' km, moitié prix au-delà.';
-    t.textContent = l.etat === 'ok' ? '✅ ' + (l.villeSeule ? l.nom + ' · ' : '') + 'Livraison, installation et reprise (' + String(l.km).replace('.', ',') + ' km de Salon) : ' + (l.offert ? 'offerte 🎉 (location de ' + LIVR.demi + ' € ou plus)' : enEuros(l.prix) + (l.demi ? ' (moitié prix 🎉)' : '')) + '.' + (l.villeSeule ? ' L\'adresse exacte, on te la demande à la confirmation.' : '')
+    t.textContent = l.etat === 'ok' ? '✅ ' + (l.villeSeule ? l.nom + ' · ' : '') + 'Livraison, installation et reprise (' + String(l.km).replace('.', ',') + ' km de Salon) : ' + (l.offert ? 'offerte 🎉 (' + (prixLivr(0, '').noel ? 'offre de fin d\'année : réserve avant le 20 décembre' : 'location de ' + LIVR.demi + ' € ou plus') + ')' : enEuros(l.prix) + (l.demi ? ' (moitié prix 🎉)' : '')) + '.' + (l.villeSeule ? ' L\'adresse exacte, on te la demande à la confirmation.' : '')
                   : l.etat === 'calcul' ? 'Calcul de la distance…'
                   : l.etat === 'loin' ? 'Désolé, on livre jusqu\'à ' + LIVR.maxKm + ' km de Salon, et ' + l.nom + ' est à ' + l.km + ' km.' + (RETRAIT ? ' Le retrait à ' + villeRetrait() + ' reste gratuit.' : '')
                   : l.etat === 'choisir' && document.activeElement === $('bk-lieu') ? 'Écris le nom de ta ville (ex. Pélissanne) : ça suffit pour le prix.'
