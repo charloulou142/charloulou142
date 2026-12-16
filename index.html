@@ -3666,7 +3666,11 @@
     };
     function retour(){
       if (phase === 'resa') { const p = pasResa(); if (p === 5 || p === 1) return fermer(); if (p === 2) return allerFq(4); return $e('wiz-prec').click(); }
-      if (fq === 4) return allerDate();
+      if (fq === 4) {   // 16/12 : un pack montré en grand → retour à la liste des packs (rechoisir), puis à la date
+        const R = document.querySelector('#trouver .result');
+        if (R && R.classList.contains('vue-pack')) { $e('rChanger').click(); window.scrollTo(0, 0); return; }
+        return allerDate();
+      }
       if (fq > 1) return allerFq(fq - 1);
       fermer();
     }
