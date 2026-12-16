@@ -2008,6 +2008,7 @@
     else if(cap===0&&c.micro&&!c.fumee) h='🎤 Les micros se branchent sur une PartyBox : prends une enceinte avec (ou utilise la tienne).'+voir;
     else if(cap===0) h='🔇 La machine à fumée ne fait pas de son : garde-la pour ta propre sono, ou prends une enceinte avec.'+voir;
     else if(!prise&&cap<besoin) h='⚠️ Pour <b>'+(n>=200?'200+':n)+' invités</b> sans prise, '+nomDe(k)+' risque d\'être <b>un peu juste</b>.'+(cap<40&&n<=40?deux310:' Au-delà de 40 personnes sans prise, appelle-nous : on cherchera une solution ensemble.');
+    else if(window.modePub&&!document.querySelector('#trouver .choice[aria-pressed="true"]')) h='';   // 16/12 : nombre d'invités pas demandé → pas d'alerte « un peu juste »
     else if(cap<140&&cap<besoin) h='⚠️ Pour <b>'+(n>=200?'200+':n)+' invités</b>'+(kind==='mariage'?' à un mariage':'')+', '+nomDe(k)+' risque d\'être <b>un peu juste</b>.'+(r!==k?' On te conseille plutôt le '+PACKS[r].name+'.'+voir:'');
     el.innerHTML=h; el.hidden=!h;
     majPlus(h);
