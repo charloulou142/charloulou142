@@ -808,6 +808,8 @@
   @media (min-width:720px){ .pf-choix{grid-template-columns:repeat(4,1fr)} }
   .esp-tete{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   .esp-tete[hidden]{display:none}
+  .bk-plus{margin:6px 0 10px}.bk-plus>summary{cursor:pointer;color:var(--muted);font-size:14px;padding:6px 0}.bk-plus[open]>summary{margin-bottom:6px}
+  .bk-rgpd{font-size:12.5px;color:var(--muted);margin:10px 0 0}
   .esp-tete .wrap{display:flex;align-items:center;gap:12px;height:62px}
   .esp-btn{width:42px;height:42px;flex:0 0 42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
   .esp-btn:hover{border-color:var(--pink)}
@@ -1227,15 +1229,12 @@
       <label class="veille"><input type="checkbox" id="bk-veille"> <span>Ma fête est <b>en journée</b> : livrez-moi la veille au soir (la veille compte comme une soirée en plus, avec la réduction plusieurs soirées).</span></label>
      </div>
      <div class="wiz-pas" data-pas="2" hidden>
-      <h3 id="bk-pas2-t">Livraison</h3>
+      <h3 id="bk-pas2-t">Où et comment te joindre ?</h3>
       <p class="sous" id="bk-pas2-date"></p>
       <div class="mode" id="bk-modes" role="radiogroup" aria-label="Livraison ou retrait" hidden>
         <label><input type="radio" name="bk-mode" value="livraison" checked><b>🚗 Livraison</b><small>Livrée et installée chez toi · <em>dès 5 €</em></small></label>
         <label id="bk-mode-retrait"><input type="radio" name="bk-mode" value="retrait"><b>📍 Retrait</b><small>Tu viens le chercher à <span class="ret-ville">Salon-de-Provence</span> · <em>gratuit</em></small></label>
       </div>
-      <div class="field"><label for="bk-heure" id="bk-heure-lbl">Heure de livraison *</label>
-        <select id="bk-heure" disabled><option value="">Choisis d'abord une date</option></select>
-        <small class="livr-txt" id="bk-heure-txt">On livre entre 17h00 et 19h30, et on reprend le matériel le lendemain de la dernière soirée, avant 12h00.</small></div>
       <div class="field" id="bk-lieu-champ"><label for="bk-lieu">Ta ville (ou ton adresse) *</label>
         <div class="adr-boite"><input id="bk-lieu" maxlength="120" placeholder="ex. Pélissanne" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="bk-adr-liste">
         <ul class="adr-liste" id="bk-adr-liste" role="listbox" hidden></ul></div>
@@ -1244,16 +1243,10 @@
       <div class="field" id="bk-fete-lieu-champ" hidden><label for="bk-fete-lieu">Où a lieu ta fête ? *</label>
         <input id="bk-fete-lieu" maxlength="120" list="bk-villes" placeholder="ex. Pélissanne, ou le nom de la salle" autocomplete="off">
         <small class="livr-txt">La ville suffit (ou le nom de la salle) : ça nous aide à préparer ta location.</small></div>
-      <div class="devis" id="bk-devis" hidden></div>
-     </div>
-     <div class="wiz-pas" data-pas="3" hidden>
-      <h3>Tes infos</h3>
-      <p class="sous" id="bk-infos-sous">Pour qu'on puisse te rappeler et confirmer. <a href="compte.html" class="lien-compte">Déjà client ? Connecte-toi</a></p>
       <div class="row2">
-        <div class="field"><label for="bk-nom">Nom et prénom *</label><input id="bk-nom" autocomplete="name" required maxlength="80"></div>
+        <div class="field"><label for="bk-nom">Ton prénom *</label><input id="bk-nom" autocomplete="given-name" required maxlength="80"></div>
         <div class="field"><label for="bk-tel">Téléphone *</label><input id="bk-tel" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30" placeholder="06 12 34 56 78"><small class="verif" id="bk-tel-verif" aria-live="polite"></small></div>
       </div>
-      <div class="field"><label for="bk-email">E-mail (facultatif, pour recevoir la confirmation)</label><input id="bk-email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="prenom@exemple.fr"><small class="verif" id="bk-email-verif" aria-live="polite"></small></div>
       <!-- e-mail ou téléphone déjà connu : on propose de se connecter (code par e-mail, sans mot de passe) -->
       <div class="deja-compte" id="bk-deja" hidden>
         <p id="bk-deja-txt"></p>
@@ -1261,26 +1254,38 @@
         <div class="deja-btns" id="bk-deja-saisie" hidden><input id="bk-deja-c" inputmode="numeric" maxlength="6" placeholder="Code à 6 chiffres" autocomplete="one-time-code" aria-label="Code reçu par e-mail"><button type="button" class="btn" id="bk-deja-ok">Me connecter</button></div>
         <small id="bk-deja-msg" aria-live="polite"></small>
       </div>
+      <details class="bk-plus" id="bk-plus"><summary>+ Heure, e-mail, message, code promo (facultatif)</summary>
+      <div class="field"><label for="bk-heure" id="bk-heure-lbl">Heure de livraison (facultatif)</label>
+        <select id="bk-heure" disabled><option value="">Choisis d'abord une date</option></select>
+        <small class="livr-txt" id="bk-heure-txt">On livre entre 17h00 et 19h30, et on reprend le matériel le lendemain de la dernière soirée, avant 12h00.</small></div>
+      <div class="field"><label for="bk-email">E-mail (pour recevoir la confirmation)</label><input id="bk-email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="prenom@exemple.fr"><small class="verif" id="bk-email-verif" aria-live="polite"></small></div>
+      <div class="field"><label for="bk-message">Un message ?</label><textarea id="bk-message" rows="3" maxlength="500" placeholder="Adresse de livraison, accès, questions…"></textarea></div>
+      <div class="promo" id="bk-promo-zone">
+        <label for="bk-promo">Un code promo ou un bon cadeau ?</label>
+        <div class="promo-ligne"><input id="bk-promo" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ex. CADEAU-7K3M9Q"><button type="button" class="retour" id="bk-promo-ok">Appliquer</button></div>
+        <small class="verif" id="bk-promo-txt" aria-live="polite"></small>
+      </div>
+      </details>
+      <div class="devis" id="bk-devis" hidden></div>
+      <p class="bk-rgpd">Rien à payer maintenant. En envoyant, tu acceptes qu'on utilise ces infos pour traiter ta demande (<a href="confidentialite.html">confidentialité</a>).</p>
+     </div>
+     <div class="wiz-pas" data-pas="3" hidden>
+      <h3>Tes infos</h3>
+      <p class="sous" id="bk-infos-sous" hidden>Pour qu'on puisse te rappeler et confirmer. <a href="compte.html" class="lien-compte">Déjà client ? Connecte-toi</a></p>
       <div class="row2" hidden><!-- rempli tout seul depuis « Trouve ton pack » -->
         <div class="field"><label for="bk-fete">Type de fête</label>
           <select id="bk-fete"><option value="">À préciser</option><option>Anniversaire</option><option>Soirée entre amis</option><option>Mariage</option><option>Fête de fin d'année</option><option>Événement pro</option><option>Autre</option></select></div>
         <div class="field"><label for="bk-invites">Invités (environ)</label><input id="bk-invites" type="number" min="1" max="1000"></div>
       </div>
-      <div class="field"><label for="bk-message">Message (facultatif)</label><textarea id="bk-message" rows="3" maxlength="500" placeholder="Adresse de livraison, accès, questions…"></textarea></div>
       <div class="hp" aria-hidden="true"><label>Site <input id="bk-site" tabindex="-1" autocomplete="off"></label></div>
      </div>
      <div class="wiz-pas" data-pas="4" hidden>
       <h3>On vérifie ensemble</h3>
       <p class="sous">Relis ta demande : tu peux encore tout modifier.</p>
       <div class="resume" id="bk-resume"></div>
-      <div class="promo" id="bk-promo-zone">
-        <label for="bk-promo">Un code promo ou un bon cadeau ?</label>
-        <div class="promo-ligne"><input id="bk-promo" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ex. CADEAU-7K3M9Q"><button type="button" class="retour" id="bk-promo-ok">Appliquer</button></div>
-        <small class="verif" id="bk-promo-txt" aria-live="polite"></small>
-      </div>
       <label class="consent" id="bk-compte-zone" hidden><input type="checkbox" id="bk-compte"> <span>Créer mon compte Mistraloc avec <b id="bk-compte-mail"></b> pour retrouver mes réservations (connexion avec un code reçu par e-mail, sans mot de passe).</span></label>
       <label class="consent" id="bk-offres-zone" hidden><input type="checkbox" id="bk-offres"> <span>Recevoir les offres et codes promo par e-mail (modifiable à tout moment dans mon compte).</span></label>
-      <label class="consent"><input type="checkbox" id="bk-ok"> <span>J'accepte que Mistraloc utilise ces informations pour traiter ma demande. <a href="confidentialite.html">Politique de confidentialité</a></span></label>
+      <label class="consent" hidden><input type="checkbox" id="bk-ok" checked> <span>J'accepte que Mistraloc utilise ces informations pour traiter ma demande. <a href="confidentialite.html">Politique de confidentialité</a></span></label>
      </div>
      <div class="wiz-pas merci" data-pas="5" hidden>
       <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><path d="M30 52l13 13 27-29"/></svg>
@@ -2147,6 +2152,7 @@
     else if (k === 'perso') el.textContent = '🛠️ Compose ta soirée : choisis chaque appareil ci-dessous.';
     else if (window.packVoulu === k) el.textContent = '✅ Le pack que tu as choisi :';
     else if (window.effetVoulu && !window.effetManuel) el.textContent = '🎬 Le pack de la vidéo, pour ta fête (' + nb + ') :';
+    else if (window.modePub) el.textContent = '✅ Ton pack :';
     else if (estReco(k) && !window.effetManuel) el.textContent = '👉 Pour ta fête (' + nb + '), on te conseille :';
     else el.textContent = '✅ Ta formule :';
     const inv = k && k !== 'perso' ? capacite(k) : 0, ri = document.getElementById('rInv');
@@ -2160,7 +2166,8 @@
     if (on) { try { majFleches(); centrerCarte(false); } catch (e) {} }
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
   }
-  window.vuePack = () => vueChoix(false);
+  window.vuePack = () => { if (window.modePub && !window.packVoulu && !window.effetVoulu && !window.packTouche) { window.introDispo = '👇 Choisis ton pack (on te dit s’il est libre ce jour-là) :'; vueChoix(true); document.getElementById('rChanger').hidden = true; majIntro(); } else vueChoix(false); };
+  RES.addEventListener('click', e => { if (e.target.closest('.cp')) window.packTouche = true; }, true);
   // 02/12 : la date est demandée AVANT le pack → chaque pack dit s'il est libre ce jour-là ; un pack déjà réservé ne peut pas être choisi
   window.offresVisibles = () => CARTES.filter(c => !CACHES.has(c[0]) && c[0] !== 'perso' && c[0] !== 'creer' && PACKS[c[0]]).map(c => PACKS[c[0]].name);
   const DISPO = {};
@@ -2519,7 +2526,7 @@
   // 27/11 : affiche ou cache le choix « Retrait » selon le réglage de l'admin
   window.majModes = function () {
     const on = !!RETRAIT; window.RETRAIT_ON = on;
-    $('bk-modes').hidden = !on; $('bk-pas2-t').textContent = on ? 'Livraison ou retrait' : 'Livraison';
+    $('bk-modes').hidden = !on; $('bk-pas2-t').textContent = 'Où et comment te joindre ?';
     document.querySelectorAll('.ret-ville').forEach(e => { e.textContent = villeRetrait(); });
     if (!on) { const l = document.querySelector('input[name="bk-mode"][value="livraison"]'); if (l) l.checked = true; }
   };
@@ -2758,8 +2765,7 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   function etapeSuivante(){
     if (pas === 1) return { txt: periode() ? 'Continuer' : 'Choisir ma date' };
-    if (pas === 3) return { txt: 'Voir le récap' };
-    if (pas === 4) return { txt: 'Envoyer ma demande', envoyer: true };
+    if (pas === 2) return { txt: 'Envoyer ma demande', envoyer: true };   // 16/12 : parcours simplifié, plus d'étape « Tes infos » ni « Récap »
     return { txt: 'Continuer' };
   }
   // ---- vérificateur téléphone / e-mail ----
@@ -2811,14 +2817,14 @@
     if (n === 1 && !periode()) return { el: $('cal'), txt: 'Choisis d\'abord ta date dans le calendrier.' };
     if (n === 2 && $('bk-heure').value && periode() && heuresPossibles(periode().start).indexOf(Number($('bk-heure').value.slice(0, 2)) * 60 + Number($('bk-heure').value.slice(3))) < 0) return { el: $('bk-heure'), txt: 'Cette heure est trop proche (il faut au moins 2 h) : choisis-en une autre ou appelle-nous au 06 22 12 39 63.' };
     if (n === 2) {
-      if (!$('bk-heure').value) return { el: $('bk-heure'), txt: 'Choisis l\'heure de livraison.' };
+      if (!$('bk-heure').value && periode() && periode().start === isoJ(new Date())) return { el: $('bk-heure'), txt: 'Pour aujourd\'hui, choisis l\'heure de livraison.' };
       if (l.retrait && $('bk-fete-lieu').value.trim().length < 2) return { el: $('bk-fete-lieu'), txt: 'Indique où a lieu ta fête (la ville suffit).' };
       if (l.etat === 'vide') return { el: $('bk-lieu'), txt: 'Indique ta ville de livraison (la ville suffit).' };
       if (l.etat === 'choisir') return { el: $('bk-lieu'), txt: 'On ne reconnaît pas cette ville : écris juste le nom de ta commune (ex. Pélissanne).' };
       if (l.etat === 'calcul') return { el: $('bk-lieu'), txt: 'Un instant, on calcule la distance…' };
       if (l.etat === 'loin') return { el: $('bk-lieu'), txt: 'On livre seulement jusqu\'à ' + LIVR.maxKm + ' km de Salon-de-Provence (' + l.nom + ' est à ' + l.km + ' km). Une question ? <a href="https://wa.me/33622123963" target="_blank" rel="noopener">Écris-nous sur WhatsApp</a>.' };
     }
-    if (n === 3) {
+    if (n === 2) {
       if (!$('bk-nom').value.trim()) return { el: $('bk-nom'), txt: 'Indique ton nom et ton prénom.' };
       if (!verifTel(true)) return { el: $('bk-tel'), txt: 'Numéro de téléphone incomplet.' };
       if (!verifEmail(true)) return { el: $('bk-email'), txt: 'Adresse e-mail incomplète.' };
@@ -2839,8 +2845,8 @@
     $('wiz-etapes').style.setProperty('--av', Math.min(n - 1, 3) / 3);
     $('wiz-etapes').querySelectorAll('li').forEach(li => { const k = +li.dataset.pas; li.classList.toggle('fait', k < n); li.classList.toggle('actif', k === n); li.querySelector('button').setAttribute('aria-current', k === n ? 'step' : 'false'); });
     $('wiz-prec').hidden = n === 1 || n === 5;
-    $('wiz-suiv').hidden = n >= 4;
-    $('bk-submit').hidden = n !== 4;
+    $('wiz-suiv').hidden = n >= 2;
+    $('bk-submit').hidden = n !== 2;
     $('wiz-nav').hidden = n === 5;
     $('wiz-suiv').textContent = etapeSuivante().txt + ' →';
     // garder le haut de la carte à l'écran (sous le menu)
@@ -2880,7 +2886,7 @@
       signaler(m.el);
       return false;
     }
-    if (pas < 4) allerA(pas + 1, true);
+    if (pas < 2) allerA(pas + 1, true); else if (pas === 2) $('bk-form').requestSubmit();
     return true;
   }
   // récap de l'étape 4, avec « Modifier » pour revenir à la bonne étape
@@ -3048,28 +3054,26 @@
 
   $('bk-form').addEventListener('submit', async e=>{
     e.preventDefault();
-    if (pas < 4) { wizSuivant(); return; }   // Entrée dans un champ = étape suivante
-    if (pas !== 4) return;
-    for (let n = 1; n <= 3; n++) { const m = manque(n); if (m) { allerA(n); setTimeout(() => wizSuivant(), 450); return; } }
-    if (!$('bk-ok').checked) { $('bk-msg').hidden = true; signaler($('bk-ok')); return; }
+    if (pas < 2) { wizSuivant(); return; }   // Entrée dans un champ = étape suivante
+    if (pas !== 2) return;
+    { const m1 = manque(1); if (m1) { allerA(1); setTimeout(() => wizSuivant(), 450); return; } }
+    { const m2 = manque(2); if (m2) { $('bk-msg').hidden = true; if (/2 h/.test(m2.txt)) message(m2.txt); signaler(m2.el); return; } }
     const nom=$('bk-nom').value.trim(), tel=telNorme($('bk-tel').value) || $('bk-tel').value.trim(), p = periode(), l = livraison();
     if (!p) return message('Choisis d\'abord une date dans le calendrier.');
     const heure = $('bk-heure').value;
-    if (!heure) { $('bk-heure').focus(); return message(l.retrait ? 'Choisis l\'heure de retrait.' : 'Choisis l\'heure de livraison (sous le calendrier).'); }
     if (l.etat === 'vide') { $('bk-lieu').focus(); return message('Indique ta ville de livraison.'); }
     if (l.retrait && $('bk-fete-lieu').value.trim().length < 2) { allerA(2); $('bk-fete-lieu').focus(); return message('Indique où a lieu ta fête (la ville suffit).'); }
     if (l.etat === 'choisir' || l.etat === 'calcul') { $('bk-lieu').focus(); return message('Écris le nom de ta ville de livraison (ex. Pélissanne).'); }
     if (l.etat === 'loin') { $('bk-lieu').focus(); return message('On livre seulement jusqu\'à ' + LIVR.maxKm + ' km de Salon-de-Provence (' + l.nom + ' est à ' + l.km + ' km). Une question ? <a href="https://wa.me/33622123963" target="_blank" rel="noopener">Écris-nous sur WhatsApp</a>.'); }
-    if (!nom || !tel) return message('Indique ton nom et ton téléphone.');
-    if (!$('bk-ok').checked) return message('Coche la case d\'accord pour qu\'on puisse traiter ta demande.');
-    const data = { nom, tel, email:$('bk-email').value.trim(), lieu: l.retrait ? l.nom : (l.ville || l.nom), mode: l.retrait ? 'retrait' : 'livraison', lieuFete: l.retrait ? $('bk-fete-lieu').value.trim() : '', invites:$('bk-invites').value,
+    if (!nom || !tel) return message('Indique ton prénom et ton téléphone.');
+    const data = { nom, tel, email:$('bk-email').value.trim(), lieu: l.retrait ? l.nom : (l.ville || l.nom), mode: l.retrait ? 'retrait' : 'livraison', lieuFete: l.retrait ? $('bk-fete-lieu').value.trim() : '', invites: window.modePub && !document.querySelector('#trouver .choice[aria-pressed="true"]') ? '' : $('bk-invites').value,
                    adresse: !l.retrait && ADR && !l.villeSeule ? { label: ADR.label, ville: ADR.ville, lat: ADR.lat, lon: ADR.lon } : null,
-                   fete:$('bk-fete').value, message:(window.sansPrise ? '[Pas de prise électrique sur place] ' : '') + (window.avecFumee && window.parfum ? '[Fumée parfumée : ' + window.parfum + '] ' : '') + (l.villeSeule && norme(l.tape) !== norme(l.ville) ? '[Adresse tapée : ' + l.tape + '] ' : '') + $('bk-message').value.trim(), date:p.start, nuits:p.nuits, veille:p.veille, heure, offre:offreSel.value,
+                   fete: window.modePub && !document.querySelector('#trouver .choice[aria-pressed="true"]') ? '' : $('bk-fete').value, message:(window.sansPrise ? '[Pas de prise électrique sur place] ' : '') + (window.avecFumee && window.parfum ? '[Fumée parfumée : ' + window.parfum + '] ' : '') + (l.villeSeule && norme(l.tape) !== norme(l.ville) ? '[Adresse tapée : ' + l.tape + '] ' : '') + $('bk-message').value.trim(), date:p.start, nuits:p.nuits, veille:p.veille, heure, offre:offreSel.value,
                    consentement:true, site:$('bk-site').value, code: promoActif ? promoActif.code : '',
                    src: (() => { try { return sessionStorage.getItem('mistraloc_src') || ''; } catch (e) { return ''; } })(),
                    origine: (() => { try { return JSON.parse(localStorage.getItem('mistraloc_origine') || 'null'); } catch (e) { return null; } })(),
                    creerCompte: !$('bk-compte-zone').hidden && $('bk-compte').checked, offres: $('bk-offres').checked };
-    const wa = 'https://wa.me/33622123963?text='+encodeURIComponent('Bonjour Mistraloc, je voudrais réserver le '+data.offre+' : '+(l.retrait?'retrait':'livraison')+' le '+new Date(p.start+'T12:00').toLocaleDateString('fr-FR')+' à '+heure.replace(':','h')+', '+p.nuits+' soirée'+(p.nuits>1?'s':'')+(l.retrait?', retrait à '+villeRetrait():', à '+l.nom)+'. '+nom);
+    const wa = 'https://wa.me/33622123963?text='+encodeURIComponent('Bonjour Mistraloc, je voudrais réserver le '+data.offre+' : '+(l.retrait?'retrait':'livraison')+' le '+new Date(p.start+'T12:00').toLocaleDateString('fr-FR')+(heure?' à '+heure.replace(':','h'):'')+', '+p.nuits+' soirée'+(p.nuits>1?'s':'')+(l.retrait?', retrait à '+villeRetrait():', à '+l.nom)+'. '+nom);
     if (!API.startsWith('https://')) return message('La réservation en ligne arrive bientôt. En attendant, <a href="'+wa+'" target="_blank" rel="noopener">envoie ta demande sur WhatsApp</a>.');
     const btn=$('bk-submit'); btn.disabled=true; btn.textContent='Envoi en cours…';
     attente(true); const t0 = Date.now();
@@ -3582,6 +3586,7 @@
     const doux = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     const NOMS = ['Ta fête', 'Tes invités', 'Électricité sur place', 'Ta date', 'Ton pack', 'Livraison ou retrait', 'Tes infos', 'Récap'];   // 02/12 : la date avant le pack
     let ouvert = false, phase = 'pack', fq = 1, vu = false, passe = false, anime = false, scrollAccueil = 0;
+    window.modePub = true;   // 16/12 : on ne pose plus les questions fête / invités / prise (précisées plus tard par message)
     const rejouer = el => { passe = true; try { el.click(); } finally { passe = false; } };
     // aucune réponse cochée d'avance : le client choisit lui-même sa fête et la prise
     document.querySelectorAll('#trouver .choice, #trouver .choice-p').forEach(b => b.setAttribute('aria-pressed', 'false'));
@@ -3590,7 +3595,8 @@
     function entree(el, sens){ if (doux && el) el.animate([{ opacity: 0, transform: 'translateX(' + (36 * sens) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 360, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
     function majChoix(){
       const f = document.querySelector('#trouver .choice[aria-pressed="true"]'), g = $e('g'), p = document.querySelector('#trouver .choice-p[aria-pressed="true"]');
-      if (!f && window.modePub) { $e('esp-choix').innerHTML = '<span>🎉 Ta fête et tes invités : tu pourras les préciser plus tard</span>'; return; }
+      $e('esp-choix').hidden = !f && window.modePub;
+      if (!f && window.modePub) { $e('esp-choix').innerHTML = ''; return; }
       $e('esp-choix').innerHTML = '<span>🎉 ' + echap(f ? f.textContent.trim() : 'Fête') + '</span><span>👥 ' + (+g.value >= 200 ? '200+' : g.value) + ' invités</span>' +
         '<span>' + (p && p.dataset.prise === 'non' ? '🌳 Sans prise' : '🔌 Prise sur place') + '</span><button type="button" data-esp-fq="1">Modifier</button>';
     }
@@ -3606,11 +3612,13 @@
       } catch (e) {}
     }
     function majTete(){
+      // 16/12 : parcours simplifié en 3 étapes : 1 ta date · 2 ton pack · 3 où et comment te joindre (l'ancien n° d'étape reste envoyé au compteur)
       const p = pasResa(), fini = phase === 'resa' && p === 5, n = phase === 'pack' ? (fq === 4 ? 5 : fq) : p === 1 ? 4 : 4 + Math.min(p, 4);
+      const v3 = phase === 'pack' ? 2 : p === 1 ? 1 : 3;
       if (ouvert) etapeVue(fini ? 9 : n);
-      $e('esp-num').textContent = fini ? 'C\'est envoyé' : 'Étape ' + n + ' sur 8';
-      $e('esp-nom').textContent = fini ? 'Demande envoyée ✓' : n === 6 && !window.RETRAIT_ON ? 'Livraison' : NOMS[n - 1];
-      $e('esp-tete').style.setProperty('--av', (fini ? 100 : n / 8 * 100) + '%');
+      $e('esp-num').textContent = fini ? 'C\'est envoyé' : 'Étape ' + v3 + ' sur 3';
+      $e('esp-nom').textContent = fini ? 'Demande envoyée ✓' : ['Ta date', 'Ton pack', 'Tes coordonnées'][v3 - 1];
+      $e('esp-tete').style.setProperty('--av', (fini ? 100 : v3 / 3 * 100) + '%');
       $e('esp-retour').disabled = fini;
       B.dataset.phase = phase; B.dataset.fq = phase === 'resa' ? 4 : fq;
       if (window.majBarreEsp) window.majBarreEsp();
@@ -3628,7 +3636,7 @@
     // 02/12 : étape « Ta date » (calendrier, avant le pack) et suite après le pack (livraison)
     function allerDate(sil){ if (window.wizAller) window.wizAller(1); allerResa(sil); if (window.majModeDate) window.majModeDate(); }
     function apresPack(){ if (window.wizAller) window.wizAller(window.periodeChoisie && window.periodeChoisie() ? 2 : 1); allerResa(); }
-    const aller = (c, sil) => c === 'resa' ? allerResa(sil) : allerFq(c, sil);
+    const aller = (c, sil) => c === 'resa' ? allerResa(sil) : c < 4 ? allerDate(sil) : allerFq(c, sil);
     window.espResa = () => { if (ouvert) apresPack(); };
     window.espPack = () => { if (ouvert) allerFq(4); };
     // 18/11 : « Je veux ce pack » (fiche) / « Choisir ce pack » (catalogue) : on repart TOUJOURS de l'étape 1 (fête, invités, prise),
@@ -3638,11 +3646,12 @@
       window.packVoulu = k || null; window.effetVoulu = false; window.effetManuel = false; window.modePub = true;
       document.querySelectorAll('#trouver .choice, #trouver .choice-p').forEach(b => b.setAttribute('aria-pressed', 'false'));
       if (pasResa() === 5) $e('bk-encore').click();
-      const r2 = $e('bk-fete').closest('.row2'); if (r2) r2.hidden = false;   // fête / invités : facultatifs, à l'étape « Tes infos »
+      window.packTouche = false;
       $e('bk-fete').value = ''; $e('bk-invites').value = '';
       ouvrir('resa', x, y, () => { if (window.effetAuto) window.effetAuto(); if (window.wizAller) window.wizAller(1); if (window.majModeDate) window.majModeDate(); majTete(); });
     };
-    window.espDebut = (k, x, y) => {
+    window.espDebut = (k, x, y) => window.espDate(k, x, y);   // 16/12 : plus de questions fête / invités / prise
+    window.espDebutAncien = (k, x, y) => {
       if (anime) return;
       window.modePub = false; { const r2 = $e('bk-fete').closest('.row2'); if (r2) r2.hidden = true; }
       window.packVoulu = k || null; window.effetVoulu = false; window.effetManuel = false;
@@ -3656,7 +3665,7 @@
       return phase === 'resa' ? 'resa' : fq;
     };
     function retour(){
-      if (phase === 'resa') { const p = pasResa(); if (p === 5) return fermer(); if (p === 1) return allerFq(3); if (p === 2) return allerFq(4); return $e('wiz-prec').click(); }
+      if (phase === 'resa') { const p = pasResa(); if (p === 5 || p === 1) return fermer(); if (p === 2) return allerFq(4); return $e('wiz-prec').click(); }
       if (fq === 4) return allerDate();
       if (fq > 1) return allerFq(fq - 1);
       fermer();
@@ -3712,7 +3721,7 @@
     // bouton « retour » du téléphone : étape précédente, puis retour à l'accueil
     addEventListener('popstate', e => {
       if (!ouvert || anime) return;
-      if ((phase === 'pack' && fq === 1) || (phase === 'resa' && pasResa() === 5)) return fermer(true);
+      if ((phase === 'pack' && fq === 1) || (phase === 'resa' && (pasResa() === 5 || pasResa() === 1))) return fermer(true);
       retour();
       if (!(e.state && e.state.esp)) { try { history.pushState({ esp: 1 }, '', location.pathname + location.search); } catch (er) {} }
     });
