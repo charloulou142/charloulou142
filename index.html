@@ -2014,6 +2014,7 @@
     majPlus(h);
   }
   // lumières sans fumée : on propose la machine à fumée (seulement s'il y a une prise et pas déjà d'alerte)
+  const LUM_UP={apero:'pamb',p310:'pamb',soiree:'psshow',p710:'psshow',club:'pclas',pult:'pults',pcult:'pmar'};
   function majPlus(alerte){
     const el=document.getElementById('rPlus'), k=current, c=compoDe(k);
     let h='';
@@ -2031,17 +2032,31 @@
     const nInv=+g.value, besoinInv=kind==='mariage'?nInv*2:nInv;
     if(k==='club'&&!alerte&&prise&&besoinInv>=70&&!CACHES.has('pcult'))
       h='🔥 Grande fête ? Passe au <b>Pack Club Ultimate</b> : 2 PartyBox Ultimate (2 × 1100 W) au lieu de 2 × 710, dès '+enEuros(semNum('pcult'))+'. <button type="button" data-plus="pcult">Voir le Pack Club Ultimate</button>'+(h?'<br>'+h:'');
+    // 16/12 (demande de Mistraloc) : sous un pack « son seul », option « + lumières et fumée » = le même son dans le pack avec trépied et fumée
+    const up=LUM_UP[k];
+    let libre=true; try{ libre=!(typeof DISPO!=='undefined'&&DISPO[up]==='complet'); }catch(x){}
+    if(up&&PACKS[up]&&!CACHES.has(up)&&libre){
+      const d=Math.max(0,Math.round((semNum(up)-semNum(k))*100)/100);
+      h='<label class="opt-micros opt-lum"><input type="checkbox" data-lum="on"><span>✨ Ajouter les <b>lumières et la fumée</b> (trépied 6 têtes mobiles, lasers, machine à fumée'+(up==='pults'||up==='pmar'?', + les 2 micros':'')+') : <b>+'+enEuros(d)+'</b> en semaine</span></label>'+h;
+    } else if(window.avantLum&&LUM_UP[window.avantLum]===k){
+      h='<label class="opt-micros opt-lum"><input type="checkbox" data-lum="off" checked><span>✨ <b>Lumières et fumée ajoutées</b> (décoche pour revenir au '+VU(PACKS[window.avantLum].name)+')</span></label>'+h;
+    }
     el.innerHTML=h; el.hidden=!h;
   }
   document.getElementById('rAlerte').addEventListener('click',e=>{const b=e.target.closest('button[data-go]'); if(!b) return;
     if(b.dataset.go==='2x310'){ Object.keys(panier).forEach(a=>panier[a]=0); panier.p310=Math.min(2,STOCK.p310); if(current==='perso'){majPanier();majAlerte();} else show('perso',false); return; }
     show(b.dataset.go,b.dataset.go===recommend());});
   document.getElementById('rPlus').addEventListener('change',e=>{
+    const lu=e.target.dataset&&e.target.dataset.lum;
+    if(lu==='on'){ const k0=current; window.avantLum=k0; window.packVoulu=LUM_UP[k0]; show(LUM_UP[k0],false); return; }
+    if(lu==='off'){ const k0=window.avantLum; window.avantLum=null; window.packVoulu=k0; show(k0,false); return; }
     if(e.target.id!=='cb-micros') return;
     avecMicros=e.target.checked;
     if(current&&current!=='perso'){ window.packChoisi=optionOffre(nomOffre(current)); if(window.bkSync) window.bkSync(); }
   });
   document.getElementById('rPlus').addEventListener('click',e=>{const b=e.target.closest('button[data-plus]'); if(!b) return;
+    if(b.dataset.plus==='lum'){ const k0=current; window.avantLum=k0; window.packVoulu=LUM_UP[k0]; show(LUM_UP[k0],false); return; }
+    if(b.dataset.plus==='sanslum'){ const k0=window.avantLum; window.avantLum=null; window.packVoulu=k0; show(k0,false); return; }
     if(b.dataset.plus==='soiree'||b.dataset.plus==='pcult'){ show(b.dataset.plus,b.dataset.plus===recommend()); return; }
     if(b.dataset.plus==='perso-trep'){ const pk=current; Object.keys(panier).forEach(a=>panier[a]=0); Object.assign(panier,COMPO_K[pk]); SLOTS=(SLOTS_PACK[pk]||[]).slice(); accChoisie=null; show('perso',false); return; }
     if(current!=='perso'){ Object.keys(panier).forEach(a=>panier[a]=0); Object.assign(panier,COMPO_K[current]); }
