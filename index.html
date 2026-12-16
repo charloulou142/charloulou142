@@ -1811,6 +1811,12 @@
     document.getElementById('rDes').hidden=!bas;
     document.getElementById('rUnite').textContent=bas?'/ soirée en semaine (dim. → jeu.)':'/ soirée';
     document.getElementById('rSem').textContent=bas?PACKS[key].price+' le week-end (ven. et sam.)':'';
+    const pd=window.prixPourDate&&window.prixPourDate(key,avecMicros&&microsPossibles(key));   // 16/12 : date déjà choisie → le vrai prix
+    if(pd){
+      document.getElementById('rPrice').textContent=enEuros(pd.total); document.getElementById('rDes').hidden=true;
+      document.getElementById('rUnite').textContent=pd.nuits>1?' pour tes '+pd.nuits+' soirées (dès le '+pd.jour+', réduction comprise)':' pour ta soirée du '+pd.jour;
+      document.getElementById('rSem').textContent=window.offreLivrActive&&window.offreLivrActive()?'🎁 Livraison, installation et reprise offertes : c\'est le total.':'+ la livraison (selon ta ville, calculée à l\'étape suivante)';
+    }
     majCartes();
     const c=PACK_COMPO[key], eco=document.getElementById('rEco');
     if(c){const unite=Object.keys(c).reduce((t,k)=>t+c[k]*prixNum(k),0), gain=unite-prixNum(key);
@@ -1954,6 +1960,8 @@
   function majCartes(){
     rail.querySelectorAll('.cp').forEach(c=>{
       const k=c.dataset.pack, we=prixNum(k), se=semNum(k), bas=se>0&&se<we?se:we;
+      const pd=k!=='perso'&&k!=='creer'&&window.prixPourDate&&window.prixPourDate(k,false);
+      if(pd){ c.querySelector('.cp-p').innerHTML='<strong>'+enEuros(pd.total)+'</strong> '+(pd.nuits>1?'les '+pd.nuits+' soirées':'ce jour-là'); return; }
       c.querySelector('.cp-p').innerHTML=k==='creer'?'dès <strong>'+enEuros(semNum('trep'))+'</strong>':k==='perso'&&!we?'à composer':'dès <strong>'+enEuros(bas)+'</strong>';
     });
   }
@@ -2022,6 +2030,7 @@
   }
   // lumières sans fumée : on propose la machine à fumée (seulement s'il y a une prise et pas déjà d'alerte)
   const LUM_UP={apero:'pamb',p310:'pamb',soiree:'psshow',p710:'psshow',club:'pclas',pult:'pults',pcult:'pmar'};
+  window.majPrixDate=()=>{ try{ if(current&&current!=='perso'){ majPrixPack(current); majAlerte(); } else majCartes(); }catch(x){} };
   window.choixInvites=function(){   // 16/12 : après « Combien d'invités ? » (+ lumières) : on montre le pack conseillé
     window.invChoisi=true; window.packTouche=false; window.packVoulu=null; window.effetVoulu=false; window.effetManuel=false;
     const r=recommend(), lum=document.getElementById('cbLumQ').checked, up=LUM_UP[r];
@@ -2037,8 +2046,9 @@
     // micros : proposés avec une enceinte (dans un Pack Soirée / Club, on les ajoute sur demande pour garder le prix du pack)
     if((!alerte||microsPossibles(k))&&STOCK.micro>0&&!c.micro&&(c.p310||c.p710||c.pult)){   // la case micros reste visible même avec une alerte (sinon des micros cochés seraient cachés)
       const pm=enEuros(semNum('micro')), pw=PACKS.micro.price;
+      const ma=window.prixPourDate&&window.prixPourDate(k,true), mb=window.prixPourDate&&window.prixPourDate(k,false);   // 16/12 : écart réel pour la date choisie
       h+=(h?'<br>':'')+(microsPossibles(k)
-        ? '<label class="opt-micros"><input type="checkbox" id="cb-micros"'+(avecMicros?' checked':'')+'><span>🎤 Ajouter les <b>2 micros sans fil</b> (discours, karaoké) : <b>+'+pm+'</b> en semaine, +'+pw+' le week-end</span></label>'
+        ? '<label class="opt-micros"><input type="checkbox" id="cb-micros"'+(avecMicros?' checked':'')+'><span>🎤 Ajouter les <b>2 micros sans fil</b> (discours, karaoké) : '+(ma&&mb?'<b>+'+enEuros(Math.round((ma.total-mb.total)*100)/100)+'</b>':'<b>+'+pm+'</b> en semaine, +'+pw+' le week-end')+'</span></label>'
         : '🎤 Ajoute les <b>2 micros sans fil</b> pour les discours ou le karaoké : <b>+'+pm+'</b> en semaine. <button type="button" data-plus="micro">Ajouter les micros</button>');
     }
     const nInv=+g.value, besoinInv=kind==='mariage'?nInv*2:nInv;
@@ -2048,8 +2058,9 @@
     const up=LUM_UP[k];
     let libre=true; try{ libre=!(typeof DISPO!=='undefined'&&DISPO[up]==='complet'); }catch(x){}
     if(up&&PACKS[up]&&!CACHES.has(up)&&libre){
-      const d=Math.max(0,Math.round((semNum(up)-semNum(k))*100)/100);
-      h='<label class="opt-micros opt-lum"><input type="checkbox" data-lum="on"><span>✨ Ajouter les <b>lumières et la fumée</b> (trépied 6 têtes mobiles, lasers, machine à fumée'+(up==='pults'||up==='pmar'?', + les 2 micros':'')+') : <b>+'+enEuros(d)+'</b> en semaine</span></label>'+h;
+      const pa=window.prixPourDate&&window.prixPourDate(up,false), pb=window.prixPourDate&&window.prixPourDate(k,false);
+      const d=Math.max(0,Math.round(((pa&&pb?pa.total-pb.total:semNum(up)-semNum(k)))*100)/100);
+      h='<label class="opt-micros opt-lum"><input type="checkbox" data-lum="on"><span>✨ Ajouter les <b>lumières et la fumée</b> (trépied 6 têtes mobiles, lasers, machine à fumée'+(up==='pults'||up==='pmar'?', + les 2 micros':'')+') : <b>+'+enEuros(d)+'</b>'+(pa&&pb?'':' en semaine')+'</span></label>'+h;
     } else if(window.avantLum&&LUM_UP[window.avantLum]===k){
       h='<label class="opt-micros opt-lum"><input type="checkbox" data-lum="off" checked><span>✨ <b>Lumières et fumée ajoutées</b> (décoche pour revenir au '+VU(PACKS[window.avantLum].name)+')</span></label>'+h;
     }
@@ -2064,7 +2075,7 @@
     if(lu==='off'){ const k0=window.avantLum; window.avantLum=null; window.packVoulu=k0; show(k0,false); return; }
     if(e.target.id!=='cb-micros') return;
     avecMicros=e.target.checked;
-    if(current&&current!=='perso'){ window.packChoisi=optionOffre(nomOffre(current)); if(window.bkSync) window.bkSync(); }
+    if(current&&current!=='perso'){ window.packChoisi=optionOffre(nomOffre(current)); if(window.bkSync) window.bkSync(); try{ majPrixPack(current); }catch(x){} }
   });
   document.getElementById('rPlus').addEventListener('click',e=>{const b=e.target.closest('button[data-plus]'); if(!b) return;
     if(b.dataset.plus==='lum'){ const k0=current; window.avantLum=k0; window.packVoulu=LUM_UP[k0]; show(LUM_UP[k0],false); return; }
@@ -2681,6 +2692,15 @@
     if (l.some(v => !(v > 0))) return null;
     return l.sort((a, b) => b - a);
   }
+  // 16/12 : prix d'une formule pour la période choisie (soirées semaine / week-end + réduction plusieurs soirées), sans code promo
+  window.prixPourDate = (k, mic) => {
+    const p = periode(); if (!p || !k || !PACKS[k] || k === 'perso' && !(prixNum('perso') > 0)) return null;
+    const l = [];
+    for (let i = 0; i < p.nuits; i++) { const j = new Date(plusJ(p.start, i) + 'T12:00').getDay(); l.push(j === 5 || j === 6 ? prixNum(k) + (mic ? prixNum('micro') : 0) : semNum(k) + (mic ? semNum('micro') : 0)); }
+    if (l.some(v => !(v > 0))) return null;
+    l.sort((a, b) => b - a);
+    return { total: Math.round(l.reduce((t, v, i) => t + v * (1 - remiseRang(i)), 0) * 100) / 100, nuits: p.nuits, jour: jourTxt(p.start) };
+  };
   function prixLocation(p){
     const l = prixSoirees(p); if (!l) return null;
     return Math.round(l.reduce((t, v, i) => t + v * (1 - remiseRang(i)), 0) * 100) / 100;
@@ -2964,7 +2984,7 @@
     const nom = $('bk-recap-nom').textContent;
     $('bt-quoi').textContent = nom + (p ? ' · ' + p.nuits + ' soirée' + (p.nuits > 1 ? 's' : '') : '');
     $('bt-prix').textContent = p && loc != null
-      ? (l.etat === 'ok' ? 'Total ' + enEuros(loc + l.prix) : enEuros(loc) + (l.etat !== 'loin' ? ' + livraison' : ''))
+      ? (l.etat === 'ok' ? 'Total ' + enEuros(loc + l.prix) : offreLivr() ? 'Total ' + enEuros(loc) + ' · livraison offerte' : enEuros(loc) + (l.etat !== 'loin' ? ' + livraison' : ''))
       : k && PACKS[k] && prixNum(k) > 0 ? 'dès ' + (PACKS[k].sem && semNum(k) < prixNum(k) ? PACKS[k].sem : PACKS[k].price) + ' / soirée' : 'Compose ton panier';
     $('bt-btn').textContent = etapeSuivante().txt;
     $('wiz-suiv').textContent = etapeSuivante().txt + ' →';
@@ -3662,6 +3682,7 @@
       phase = 'pack'; fq = n; majTete(); window.scrollTo(0, 0);
       if (n === 4 && window.effetAuto) window.effetAuto();
       if (n === 4 && window.vuePack) window.vuePack();
+      if (n === 4 && window.majPrixDate) window.majPrixDate();
       if (n === 4 && window.majDispoPacks) window.majDispoPacks(true);
       if (!sil) entree(n === 4 ? document.querySelector('#trouver .result') : document.querySelector('#trouver .fq[data-fq="' + n + '"]'), sens);
     }
