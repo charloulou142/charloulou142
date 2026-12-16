@@ -812,6 +812,11 @@
   .esp-tete{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   .esp-tete[hidden]{display:none}
   .bk-plus{margin:6px 0 10px}.bk-plus>summary{cursor:pointer;color:var(--muted);font-size:14px;padding:6px 0}.bk-plus[open]>summary{margin-bottom:6px}
+  .opt-lum-q{display:flex;gap:14px;align-items:center;margin:4px 0 22px;padding:12px;border-radius:16px;border:2px solid var(--line);background:color-mix(in srgb,var(--cyan) 6%,transparent);cursor:pointer;text-align:left}
+  .opt-lum-q:has(input:checked){border-color:var(--cyan);background:color-mix(in srgb,var(--cyan) 14%,transparent)}
+  .opt-lum-q video{width:96px;aspect-ratio:9/16;object-fit:cover;border-radius:12px;flex:none;background:#000}
+  .opt-lum-q span{display:block;font-size:16px;line-height:1.35}.opt-lum-q input{width:20px;height:20px;vertical-align:-4px;margin:0 4px 0 0;accent-color:var(--cyan)}
+  .opt-lum-q small{display:block;margin-top:6px;font-size:13px;color:var(--muted);font-weight:400}
   .bk-rgpd{font-size:12.5px;color:var(--muted);margin:10px 0 0}
   .esp-tete .wrap{display:flex;align-items:center;gap:12px;height:62px}
   .esp-btn{width:42px;height:42px;flex:0 0 42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
@@ -1138,7 +1143,9 @@
         <div class="scale"><span>5</span><span>100</span><span>200+</span></div>
       </div>
       <p class="esp-astuce">Fais glisser le curseur, à peu près suffit.</p>
-      <button type="button" class="btn esp-suite" data-esp-suite="3">Continuer →</button>
+      <label class="opt-lum-q" id="optLumQ"><video muted loop playsinline preload="none" poster="videos/effet.jpg" aria-label="Démo des lumières et de la fumée"><source src="videos/effet.mp4" type="video/mp4"></video>
+        <span><input type="checkbox" id="cbLumQ"> <b>✨ Je veux aussi les lumières et la fumée</b><small>Trépied 6 têtes mobiles, lasers et machine à fumée, pilotés depuis ton téléphone. Le prix s'affiche juste après.</small></span></label>
+      <button type="button" class="btn esp-suite" data-esp-suite="inv">Continuer →</button>
       </div>
       <div class="fq" data-fq="3">
       <h3 style="margin-top:26px"><small>03</small>Une prise électrique sur place ?</h3>
@@ -2008,13 +2015,18 @@
     else if(cap===0&&c.micro&&!c.fumee) h='🎤 Les micros se branchent sur une PartyBox : prends une enceinte avec (ou utilise la tienne).'+voir;
     else if(cap===0) h='🔇 La machine à fumée ne fait pas de son : garde-la pour ta propre sono, ou prends une enceinte avec.'+voir;
     else if(!prise&&cap<besoin) h='⚠️ Pour <b>'+(n>=200?'200+':n)+' invités</b> sans prise, '+nomDe(k)+' risque d\'être <b>un peu juste</b>.'+(cap<40&&n<=40?deux310:' Au-delà de 40 personnes sans prise, appelle-nous : on cherchera une solution ensemble.');
-    else if(window.modePub&&!document.querySelector('#trouver .choice[aria-pressed="true"]')) h='';   // 16/12 : nombre d'invités pas demandé → pas d'alerte « un peu juste »
+    else if(window.modePub&&!window.invChoisi&&!document.querySelector('#trouver .choice[aria-pressed="true"]')) h='';   // 16/12 : nombre d'invités pas demandé → pas d'alerte « un peu juste »
     else if(cap<140&&cap<besoin) h='⚠️ Pour <b>'+(n>=200?'200+':n)+' invités</b>'+(kind==='mariage'?' à un mariage':'')+', '+nomDe(k)+' risque d\'être <b>un peu juste</b>.'+(r!==k?' On te conseille plutôt le '+PACKS[r].name+'.'+voir:'');
     el.innerHTML=h; el.hidden=!h;
     majPlus(h);
   }
   // lumières sans fumée : on propose la machine à fumée (seulement s'il y a une prise et pas déjà d'alerte)
   const LUM_UP={apero:'pamb',p310:'pamb',soiree:'psshow',p710:'psshow',club:'pclas',pult:'pults',pcult:'pmar'};
+  window.choixInvites=function(){   // 16/12 : après « Combien d'invités ? » (+ lumières) : on montre le pack conseillé
+    window.invChoisi=true; window.packTouche=false; window.packVoulu=null; window.effetVoulu=false; window.effetManuel=false;
+    const r=recommend(), lum=document.getElementById('cbLumQ').checked, up=LUM_UP[r];
+    if(lum&&up&&PACKS[up]&&!CACHES.has(up)){ window.avantLum=r; show(up,true); } else { window.avantLum=null; show(r,true); }
+  };
   function majPlus(alerte){
     const el=document.getElementById('rPlus'), k=current, c=compoDe(k);
     let h='';
@@ -2171,6 +2183,7 @@
     else if (k === 'perso') el.textContent = '🛠️ Compose ta soirée : choisis chaque appareil ci-dessous.';
     else if (window.packVoulu === k) el.textContent = '✅ Le pack que tu as choisi :';
     else if (window.effetVoulu && !window.effetManuel) el.textContent = '🎬 Le pack de la vidéo, pour ta fête (' + nb + ') :';
+    else if (window.invChoisi && !window.packTouche && (estReco(k) || (window.avantLum && estReco(window.avantLum)))) el.textContent = '👉 Pour ' + nb + ', on te conseille :';
     else if (window.modePub) el.textContent = '✅ Ton pack :';
     else if (estReco(k) && !window.effetManuel) el.textContent = '👉 Pour ta fête (' + nb + '), on te conseille :';
     else el.textContent = '✅ Ta formule :';
@@ -2185,7 +2198,7 @@
     if (on) { try { majFleches(); centrerCarte(false); } catch (e) {} }
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
   }
-  window.vuePack = () => { if (window.modePub && !window.packVoulu && !window.effetVoulu && !window.packTouche) { window.introDispo = '👇 Choisis ton pack (on te dit s’il est libre ce jour-là) :'; vueChoix(true); document.getElementById('rChanger').hidden = true; majIntro(); } else vueChoix(false); };
+  window.vuePack = () => { if (window.modePub && !window.invChoisi && !window.packVoulu && !window.effetVoulu && !window.packTouche) { window.introDispo = '👇 Choisis ton pack (on te dit s’il est libre ce jour-là) :'; vueChoix(true); document.getElementById('rChanger').hidden = true; majIntro(); } else vueChoix(false); };
   RES.addEventListener('click', e => { if (e.target.closest('.cp')) window.packTouche = true; }, true);
   // 02/12 : la date est demandée AVANT le pack → chaque pack dit s'il est libre ce jour-là ; un pack déjà réservé ne peut pas être choisi
   window.offresVisibles = () => CARTES.filter(c => !CACHES.has(c[0]) && c[0] !== 'perso' && c[0] !== 'creer' && PACKS[c[0]]).map(c => PACKS[c[0]].name);
@@ -2888,9 +2901,9 @@
   function wizSuivant(){
     if (calTous()) {   // 02/12 : la date est choisie → on passe au choix du pack (packs déjà réservés grisés)
       const m = manque(1);
-      if (m && periode()) { if (window.espPack) window.espPack(); return true; }
+      if (m && periode()) { if (window.espInv) window.espInv(); return true; }
       if (m) { $('bk-msg').hidden = true; aide(m.txt); signaler(m.el); return false; }
-      if (window.espPack) window.espPack(); return true;
+      if (window.espInv) window.espInv(); return true;
     }
     if (pas === 1 && trepVide() && periode()) {
       let b = $('bk-trep-vide');
@@ -3085,7 +3098,7 @@
     if (l.etat === 'choisir' || l.etat === 'calcul') { $('bk-lieu').focus(); return message('Écris le nom de ta ville de livraison (ex. Pélissanne).'); }
     if (l.etat === 'loin') { $('bk-lieu').focus(); return message('On livre seulement jusqu\'à ' + LIVR.maxKm + ' km de Salon-de-Provence (' + l.nom + ' est à ' + l.km + ' km). Une question ? <a href="https://wa.me/33622123963" target="_blank" rel="noopener">Écris-nous sur WhatsApp</a>.'); }
     if (!nom || !tel) return message('Indique ton prénom et ton téléphone.');
-    const data = { nom, tel, email:$('bk-email').value.trim(), lieu: l.retrait ? l.nom : (l.ville || l.nom), mode: l.retrait ? 'retrait' : 'livraison', lieuFete: l.retrait ? $('bk-fete-lieu').value.trim() : '', invites: window.modePub && !document.querySelector('#trouver .choice[aria-pressed="true"]') ? '' : $('bk-invites').value,
+    const data = { nom, tel, email:$('bk-email').value.trim(), lieu: l.retrait ? l.nom : (l.ville || l.nom), mode: l.retrait ? 'retrait' : 'livraison', lieuFete: l.retrait ? $('bk-fete-lieu').value.trim() : '', invites: window.invChoisi ? $('g').value : window.modePub && !document.querySelector('#trouver .choice[aria-pressed="true"]') ? '' : $('bk-invites').value,
                    adresse: !l.retrait && ADR && !l.villeSeule ? { label: ADR.label, ville: ADR.ville, lat: ADR.lat, lon: ADR.lon } : null,
                    fete: window.modePub && !document.querySelector('#trouver .choice[aria-pressed="true"]') ? '' : $('bk-fete').value, message:(window.sansPrise ? '[Pas de prise électrique sur place] ' : '') + (window.avecFumee && window.parfum ? '[Fumée parfumée : ' + window.parfum + '] ' : '') + (l.villeSeule && norme(l.tape) !== norme(l.ville) ? '[Adresse tapée : ' + l.tape + '] ' : '') + $('bk-message').value.trim(), date:p.start, nuits:p.nuits, veille:p.veille, heure, offre:offreSel.value,
                    consentement:true, site:$('bk-site').value, code: promoActif ? promoActif.code : '',
@@ -3633,11 +3646,12 @@
     function majTete(){
       // 16/12 : parcours simplifié en 3 étapes : 1 ta date · 2 ton pack · 3 où et comment te joindre (l'ancien n° d'étape reste envoyé au compteur)
       const p = pasResa(), fini = phase === 'resa' && p === 5, n = phase === 'pack' ? (fq === 4 ? 5 : fq) : p === 1 ? 4 : 4 + Math.min(p, 4);
-      const v3 = phase === 'pack' ? 2 : p === 1 ? 1 : 3;
+      const v3 = phase === 'pack' ? (fq === 4 ? 3 : 2) : p === 1 ? 1 : 4;   // 16/12 : 1 date · 2 invités (+ lumières) · 3 pack · 4 coordonnées
       if (ouvert) etapeVue(fini ? 9 : n);
-      $e('esp-num').textContent = fini ? 'C\'est envoyé' : 'Étape ' + v3 + ' sur 3';
-      $e('esp-nom').textContent = fini ? 'Demande envoyée ✓' : ['Ta date', 'Ton pack', 'Tes coordonnées'][v3 - 1];
-      $e('esp-tete').style.setProperty('--av', (fini ? 100 : v3 / 3 * 100) + '%');
+      $e('esp-num').textContent = fini ? 'C\'est envoyé' : 'Étape ' + v3 + ' sur 4';
+      $e('esp-nom').textContent = fini ? 'Demande envoyée ✓' : ['Ta date', 'Tes invités', 'Ton pack', 'Tes coordonnées'][v3 - 1];
+      $e('esp-tete').style.setProperty('--av', (fini ? 100 : v3 / 4 * 100) + '%');
+      const vq = document.querySelector('#optLumQ video'); if (vq) { if (phase === 'pack' && fq === 2) { vq.play().catch(() => {}); } else vq.pause(); }
       $e('esp-retour').disabled = fini;
       B.dataset.phase = phase; B.dataset.fq = phase === 'resa' ? 4 : fq;
       if (window.majBarreEsp) window.majBarreEsp();
@@ -3658,6 +3672,7 @@
     const aller = (c, sil) => c === 'resa' ? allerResa(sil) : c < 4 ? allerDate(sil) : allerFq(c, sil);
     window.espResa = () => { if (ouvert) apresPack(); };
     window.espPack = () => { if (ouvert) allerFq(4); };
+    window.espInv = () => { if (!ouvert) return; if (window.packVoulu) return allerFq(4); allerFq(2); };
     // 18/11 : « Je veux ce pack » (fiche) / « Choisir ce pack » (catalogue) : on repart TOUJOURS de l'étape 1 (fête, invités, prise),
     // aucune réponse cochée d'avance ; à l'étape 4 le pack voulu est mis en avant (le client peut en changer)
     window.espDate = (k, x, y) => {
@@ -3685,11 +3700,12 @@
     };
     function retour(){
       if (phase === 'resa') { const p = pasResa(); if (p === 5 || p === 1) return fermer(); if (p === 2) return allerFq(4); return $e('wiz-prec').click(); }
-      if (fq === 4) {   // 16/12 : un pack montré en grand → retour à la liste des packs (rechoisir), puis à la date
+      if (fq === 4) {   // 16/12 : un pack montré en grand → retour à la liste des packs (rechoisir), puis aux invités, puis à la date
         const R = document.querySelector('#trouver .result');
         if (R && R.classList.contains('vue-pack')) { $e('rChanger').click(); window.scrollTo(0, 0); return; }
-        return allerDate();
+        return window.packVoulu ? allerDate() : allerFq(2);
       }
+      if (fq === 2) return allerDate();
       if (fq > 1) return allerFq(fq - 1);
       fermer();
     }
@@ -3796,12 +3812,12 @@
     document.querySelectorAll('#trouver .choice').forEach(c => c.addEventListener('click', () => { if (ouvert && phase === 'pack' && fq === 1) setTimeout(() => allerFq(2), 260); }));
     document.querySelectorAll('#trouver .choice-p').forEach(c => c.addEventListener('click', () => { if (ouvert && phase === 'pack' && fq === 3) setTimeout(() => allerDate(), 260); }));
     document.addEventListener('click', e => {
-      const s = e.target.closest('[data-esp-suite]'); if (s) { allerFq(+s.dataset.espSuite); return; }
+      const s = e.target.closest('[data-esp-suite]'); if (s) { if (s.dataset.espSuite === 'inv') { if (window.choixInvites) window.choixInvites(); allerFq(4); return; } allerFq(+s.dataset.espSuite); return; }
       const m = e.target.closest('[data-esp-fq]'); if (m) allerFq(+m.dataset.espFq);
     });
     $e('esp-retour').addEventListener('click', retour);
     $e('esp-fermer').addEventListener('click', () => fermer());
-    $e('bk-encore').addEventListener('click', () => { if (ouvert) allerFq(1); });
+    $e('bk-encore').addEventListener('click', () => { if (ouvert) allerDate(); });
     new MutationObserver(() => { if (ouvert) majTete(); }).observe($e('bk-form'), { subtree: true, attributes: true, attributeFilter: ['hidden'] });
     // arrivée depuis une autre page (./#reserver, ./#trouver) : on ouvre l'espace directement
     // 03/12 : lien de pub avec ?pack=<clé> (ex. ?src=meta&pack=ppres) : l'espace de réservation s'ouvre tout de suite,
